@@ -66,7 +66,8 @@ export function withResearch(saved, base) {
   }
   const changes = {
     ...(saved.edition >= 2 ? {} : base.previousFields),
-    ...base.edition3Fields,
+    ...(saved.edition >= 3 ? {} : base.edition3Fields),
+    ...base.edition4Fields,
   }
   for (const [id, fields] of Object.entries(changes)) {
     if (!saved.people[id]) continue

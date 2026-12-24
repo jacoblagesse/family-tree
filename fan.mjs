@@ -1,4 +1,4 @@
-export const years = p => {
+export const years = (p) => {
   const birth = p.born?.slice(0, 4)
   const death = p.died?.slice(0, 4)
   if (birth && death) return birth + ' – ' + death
@@ -126,16 +126,36 @@ export function fan(people, root, levels) {
     if (q) for (let k = 0; k < 2; k++) draw(q.parents[k], d + 1, i * 2 + k, id)
   }
   for (let k = 0; k < 2; k++) draw(p.parents[k], 1, k, root)
+  const brothers = ['jacob', 'shane']
+  const shared =
+    brothers.includes(root) &&
+    brothers.every(
+      (id) =>
+        people[id]?.parents.length === p.parents.length &&
+        p.parents.every((k) => people[id].parents.includes(k)),
+    )
+  const center = (shared ? brothers : [root])
+    .map((id, i) => {
+      const member = people[id]
+      const dx = shared ? (i ? 39 : -39) : 0
+      const radius = shared ? 36 : 49
+      const label = shared ? member.name.split(' ')[0] : member.name
+      return `<g class="center" tabindex="0" role="button" data-do="person" data-id="${id}"
+      aria-label="${esc(member.name)}" transform="translate(${dx} 0)">
+      <circle r="${radius}" fill="${i ? '#566c60' : '#354f42'}" cy="-6"/>
+      <circle r="${radius - 4}" cy="-6" fill="none" stroke="#c7d0ba"/>
+      <text y="3" fill="white" font-size="${shared ? 25 : 32}" font-style="italic">${esc(initials(member))}</text>
+      <text y="${shared ? 57 : 73}" font-size="${shared ? 21 : 26}">${esc(label)}</text></g>`
+    })
+    .join('')
+  const surname = p.name.split(' ').at(-1)
+  const sameLast =
+    shared &&
+    brothers.every((id) => people[id].name.split(' ').at(-1) === surname)
   return (
     out +
-    '<g tabindex="0" role="button" data-do="person" data-id="' +
-    root +
-    '" aria-label="' +
-    esc(p.name) +
-    '"><circle r="49" fill="#354f42" cy="-12"/><circle cy="-12" r="44" stroke="#afbfaa" fill="none"/><text y="-1" fill="white" font-size="32" font-style="italic">' +
-    esc(initials(p)) +
-    '</text><text y="73" font-size="26">' +
-    esc(p.name) +
-    '</text></g></svg>'
+    center +
+    (sameLast ? `<text y="84" font-size="23">${esc(surname)}</text>` : '') +
+    '</svg>'
   )
 }

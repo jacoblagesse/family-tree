@@ -98,3 +98,43 @@ test('updating Kansas edition preserves local choices', () => {
   assert.equal(next.people.ulric.parents[0], 'toussaint')
   assert.equal(next.records.length, data.records.length)
 })
+
+import { fullTree } from './full-tree.mjs'
+test('both brothers share the fan while collateral relatives stay off it', () => {
+  for (const id of ['jacob', 'shane']) {
+    const svg = fan(data.people, id, 5)
+    for (const k of ['jacob', 'shane', 'bernS', 'davidL'])
+      assert.match(svg, new RegExp('data-id="' + k + '"'))
+    assert.doesNotMatch(svg, /data-id="(kathy|steph|carol|richardK)"/)
+  }
+  assert.doesNotMatch(fan(data.people, 'laura', 5), /data-id="shane"/)
+})
+test('full tree places each person once below their parents and includes unattached additions', () => {
+  const people = { ...data.people, extra: { name: '<A>', parents: [] } }
+  const { html, positions } = fullTree(people)
+  assert.equal(positions.size, Object.keys(people).length)
+  assert.equal(html.match(/data-do="person"/g).length, positions.size)
+  assert.match(html, /&lt;A&gt;/)
+  assert.doesNotMatch(html, /NaN|undefined/)
+  for (const [id, pos] of positions) {
+    for (const parent of people[id].parents)
+      assert.ok(positions.get(parent).y < pos.y)
+    for (const [other, p] of positions)
+      if (other !== id && pos.y === p.y) assert.ok(Math.abs(pos.x - p.x) >= 166)
+  }
+})
+test('edition four adds the two Kansas families without replacing local links', () => {
+  const old = structuredClone(data)
+  old.edition = 3
+  old.people.george.parents = ['john']
+  old.people.george.inferred = []
+  old.people.fj.parents = []
+  delete old.people.fj.inferred
+  delete old.people.davidL
+  old.people.will.died = '1983'
+  const next = withResearch(old, data)
+  assert.deepEqual(next.people.george.parents, ['john'])
+  assert.deepEqual(next.people.fj.inferred, ['davidL', 'sophiaL'])
+  assert.equal(next.people.will.died, '1983')
+  validate(next, va)
+})

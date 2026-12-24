@@ -1,3 +1,4 @@
+import { fullTree } from './full-tree.mjs'
 import { validate, withResearch, ancestry } from './model.mjs'
 import { fan, years, initials, esc } from './fan.mjs'
 const $ = (s) => document.querySelector(s),
@@ -8,7 +9,9 @@ const va = await fetch('assets/va.json').then((r) => r.json())
 const base = await fetch('family.json').then((r) => r.json())
 let data = withResearch(JSON.parse(localStorage.getItem(key)), base)
 let { people: P, records: R } = data
-let directory = false
+let mode = 'fan',
+  chart,
+  centerFull = true
 let root = 'jacob',
   view = 'Tree',
   levels = 5,
@@ -150,23 +153,76 @@ function render() {
     .join('')
   $('#controls').innerHTML = ''
   main.scrollTop = 0
-  if (view === 'Tree' && directory) {
+  $('#modes').innerHTML =
+    view === 'Tree'
+      ? Object.entries({ fan: 'Fan', full: 'Full tree', list: 'List' })
+          .map(([id, label]) =>
+            button('mode', label, id, id === mode ? 'active' : ''),
+          )
+          .join('')
+      : ''
+  if (view === 'Tree' && mode === 'full') {
+    chart = fullTree(P)
+    main.innerHTML = `<div class="stage"><div class="world full" style="width:${chart.width}px;height:${chart.height}px">${chart.html}</div></div>`
+    $('#controls').innerHTML =
+      '<div>' +
+      button('center', 'Center') +
+      '</div><div>' +
+      button('minus', '−') +
+      '<span></span>' +
+      button('plus', '+') +
+      '</div><div>' +
+      button('fit', '⛶') +
+      '</div>'
+    $('[data-do="fit"]').title = 'Fit everyone'
+    const highlight = (e) => {
+      const id = e.target.closest('.relative')?.dataset.id
+      for (const group of main.querySelectorAll('[data-family]')) {
+        group.classList.toggle(
+          'trace',
+          group.dataset.family.split(' ').includes(id),
+        )
+      }
+    }
+    const world = $('.world')
+    world.onpointerover = world.onfocusin = highlight
+    world.onpointerleave = world.onfocusout = () => highlight({ target: world })
+    if (centerFull) {
+      const pos = chart.positions.get(root)
+      zoom = Math.min(
+        1,
+        innerWidth / 425,
+        Math.max(0.5, (innerHeight - (innerWidth <= 1080 ? 300 : 225)) / 610),
+      )
+      const sibling = chart.positions.get('shane')
+      const focusX =
+        root === 'jacob' &&
+        sibling.y === pos.y &&
+        Math.abs(sibling.x - pos.x) < 200
+          ? (pos.x + sibling.x) / 2
+          : pos.x
+      x = (chart.width / 2 - focusX) * zoom
+      y =
+        (chart.height / 2 - pos.y) * zoom +
+        (pos.y === chart.height - 55
+          ? Math.min(zoom * 262, innerHeight * 0.27)
+          : 0)
+      centerFull = false
+    }
+    transform()
+  } else if (view === 'Tree' && mode === 'list') {
     main.innerHTML =
       '<section class="narrow">' +
       head('Family members', Object.keys(P).length + ' people') +
       list(Object.keys(P).sort((a, b) => P[a].name.localeCompare(P[b].name))) +
       '</section>'
-    $('#controls').innerHTML =
-      '<div>' + button('toggle', 'Fan chart', '', 'switch') + '</div>'
   } else if (view === 'Tree') {
     main.innerHTML =
       '<div class="stage"><div class="world">' +
       fan(P, root, levels) +
       '</div></div>'
     $('#controls').innerHTML =
-      '<div>' +
-      button('toggle', 'List', '', 'switch') +
-      '</div><div><select aria-label="Generations">' +
+      '<div><select aria-label="Generations">' +
       [2, 3, 4, 5, 6]
         .map(
           (n) =>
@@ -264,7 +320,10 @@ function render() {
       '<p>In Ferguson, a newspaper notice and a local history index bring two sisters together. Lena and Elizabeth appear alongside their brother John, whose obituary names his parents as John E. and Minnie Epple. The link from Lena to the couple remains an inference.</p>' +
       sourceByKey('builder') +
       sourceByKey('ferguson') +
-      '<h2>Two towns in Kansas</h2><p>In this portrait, the girl at the far left in the back row is Louise Meitl. Her parents, Joseph and Eve, sit in front. Louise would marry George Schroer in Leoville. Their seventh child was Odelia Kathryn, known to the family as Dee.</p>' +
+      '<p>The cemetery register spells William’s surname Buehlre. In section 2, lot 119, the graves run from John E. Epple to William to Lena. The Missouri index gives William and Lena’s death dates, each three days before burial.</p>' +
+      sourceByKey('lot119') +
+      sourceByKey('moBuehrle') +
+      '<h2>The Kansas families</h2><p>In this portrait, the girl at the far left in the back row is Louise Meitl. Her parents, Joseph and Eve, sit in front. Louise would marry George Schroer in Leoville. Their seventh child was Odelia Kathryn, known to the family as Dee.</p>' +
       '<img src="assets/meitl-family.jpg" alt="The Meitl family with Louise at the upper left">' +
       sourceByKey('meitl') +
       sourceByKey('register') +
@@ -272,6 +331,10 @@ function render() {
       sourceByKey('census') +
       sourceByKey('plainmemory') +
       sourceByKey('doctor') +
+      '<p>Two census pages offer clues about the generation before them. In Prairie Dog Township, George appears in the second of two neighboring Schroer households. In Clyde, seven-year-old Frank J. has the birth month and year of a Francis J. La Gesse in the draft index. Both identifications are provisional.</p>' +
+      sourceByKey('prairie1900') +
+      sourceByKey('clyde1900') +
+      sourceByKey('cloudDraft') +
       '<h2>From La Rochelle to Chambly</h2><p>On April 29, 1665, a widowed farm worker named Jean Sabourin married Mathurine Renou in La Rochelle. Their names stand in the left margin of the parish register. The couple probably crossed the Atlantic around 1669.</p>' +
       '<img loading="lazy" src="assets/rochelle-1665.png" alt="The 1665 wedding entry for Jean and Mathurine">' +
       sourceByKey('rochelle') +
@@ -301,25 +364,32 @@ function transform() {
   $('#controls span').textContent = Math.round(zoom * 100) + '%'
 }
 function reset() {
-  zoom = 1
+  zoom =
+    mode === 'full' && chart
+      ? Math.min(
+          (innerWidth - 35) / chart.width,
+          (innerHeight - 260) / chart.height,
+          1,
+        )
+      : 1
   x = y = 0
   render()
 }
 function scale(f) {
-  let z = Math.min(5, Math.max(0.35, zoom * f))
+  let z = Math.min(5, Math.max(mode === 'full' ? 0.025 : 0.35, zoom * f))
   x *= z / zoom
   y *= z / zoom
   zoom = z
   transform()
 }
 main.onwheel = (e) => {
-  if (view === 'Tree' && !directory) {
+  if (view === 'Tree' && mode !== 'list') {
     e.preventDefault()
     scale(Math.exp(-e.deltaY * 0.002))
   }
 }
 main.onpointerdown = (e) => {
-  if (view === 'Tree' && !directory)
+  if (view === 'Tree' && mode !== 'list')
     drag = [e.clientX - x, e.clientY - y, e.clientX, e.clientY]
 }
 main.onpointermove = (e) => {
@@ -757,12 +827,19 @@ function go(a, id = '') {
       view = id
       render()
       break
-    case 'toggle':
-      directory = !directory
+    case 'mode':
+      mode = id
+      centerFull = true
+      reset()
+      if (mode === 'fan' && innerWidth < 650) scale(1.5)
+      break
+    case 'center':
+      centerFull = true
       render()
       break
     case 'focus':
-      directory = false
+      if (mode === 'list') mode = 'full'
+      centerFull = true
       root = id
       view = 'Tree'
       modal.close()

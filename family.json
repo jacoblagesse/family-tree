@@ -140,7 +140,7 @@
       "place": "",
       "story": "Named as Jean’s father in her obituary.",
       "born": "",
-      "died": "",
+      "died": "1984-07-25",
       "alias": ""
     },
     "lena": {
@@ -152,7 +152,7 @@
       "place": "Ferguson",
       "story": "Lena appears under her birth surname in the Ferguson history index, with the married initials W. E. Her brother’s obituary gives the names of their likely parents. A cemetery transcription places her in the same lot as John E. Epple.",
       "born": "",
-      "died": "",
+      "died": "1985-04-17",
       "alias": "Lena Buehrle",
       "inferred": [
         "john",
@@ -285,7 +285,14 @@
       "born": "1883",
       "died": "1943-11-30",
       "alias": "",
-      "parents": []
+      "parents": [
+        "johnS",
+        "bernS"
+      ],
+      "inferred": [
+        "johnS",
+        "bernS"
+      ]
     },
     "louise": {
       "name": "Louise Meitl",
@@ -474,7 +481,14 @@
       "born": "",
       "died": "",
       "alias": "Jake · F. J. · Francis Jacob",
-      "parents": []
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "inferred": [
+        "davidL",
+        "sophiaL"
+      ]
     },
     "josephine": {
       "name": "Josephine M. Catudal",
@@ -844,6 +858,122 @@
         "sylvestre",
         "judith"
       ]
+    },
+    "johnS": {
+      "name": "John Schroer",
+      "place": "Prairie Dog Township",
+      "story": "The 1900 schedule shows an October 1839 birth in Germany. His age fits the elder John George in the Leoville cemetery survey. His full given names remain uncertain.",
+      "born": "1839",
+      "died": "",
+      "alias": "",
+      "parents": []
+    },
+    "bernS": {
+      "name": "Bernadina Goebert",
+      "place": "Prairie Dog Township",
+      "story": "Recorded as John’s wife of 31 years in 1900. The Goebert surname comes from a compiled profile matching her dates in the cemetery survey. Her burial location differs between sources.",
+      "born": "1844",
+      "died": "",
+      "alias": "",
+      "parents": []
+    },
+    "davidL": {
+      "name": "David LaGesse",
+      "place": "Clyde",
+      "story": "Carpenter in Elk Township. The head’s first name is difficult to read. The identification as David rests on Sophia, their children Julia and Archie and the marriage duration.",
+      "born": "1850",
+      "died": "",
+      "alias": "",
+      "parents": []
+    },
+    "sophiaL": {
+      "name": "Sophia E. Valcourt",
+      "place": "Clyde",
+      "story": "The census gives July 1852 and French Canada. Valcourt comes from a compiled marriage entry and still needs confirmation in the original register.",
+      "born": "1852",
+      "died": "",
+      "alias": "",
+      "parents": []
+    },
+    "christopher": {
+      "name": "Christopher Dobson",
+      "place": "",
+      "story": "Stephanie’s obituary identifies Christopher as her brother. Shared motherhood is inferred.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "kathy"
+      ],
+      "inferred": [
+        "kathy"
+      ]
+    },
+    "shannon": {
+      "name": "Shannon Townsend",
+      "place": "",
+      "story": "Stephanie’s obituary identifies Shannon as her sister. Shared motherhood is inferred.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "kathy"
+      ],
+      "inferred": [
+        "kathy"
+      ]
+    },
+    "kerry": {
+      "name": "Kerry Jean Weber",
+      "place": "",
+      "story": "Named as Stephanie’s cousin and Mary Beth’s niece. The Weber surname suggests Barbara’s branch, pending a direct parent record.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "barb"
+      ],
+      "inferred": [
+        "barb"
+      ]
+    },
+    "willJr": {
+      "name": "William Buehrle",
+      "parents": [
+        "will",
+        "lena"
+      ],
+      "place": "Sharon, Connecticut",
+      "story": "Jean’s notice calls him her brother. Shared parents are inferred.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "inferred": [
+        "will",
+        "lena"
+      ]
+    },
+    "robertK": {
+      "name": "Robert A. Kimpling",
+      "parents": [
+        "jean"
+      ],
+      "place": "St. Charles",
+      "story": "Jean’s son and a first cousin of Laura and Carol through Betty.",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "richardK": {
+      "name": "Richard W. Kimpling",
+      "parents": [
+        "jean"
+      ],
+      "place": "Gainesville, Georgia",
+      "story": "Jean’s son and a first cousin of Laura and Carol through Betty.",
+      "born": "",
+      "died": "",
+      "alias": ""
     }
   },
   "records": [
@@ -1638,9 +1768,134 @@
       "year": "1634",
       "quote": "",
       "event": "1634-08-07"
+    },
+    {
+      "key": "prairie1900",
+      "title": "Two Schroer households, one page",
+      "kind": "Census",
+      "by": "US Census · Decatur County · ED 11, sheet 6A",
+      "ids": [
+        "george",
+        "johnS",
+        "bernS"
+      ],
+      "note": "June 13, Prairie Dog Township, Kansas. Lines 6–11 show John, Bernadina, John B., Elizabeth, George and Bernard. George is listed as a son born in Nebraska in January 1883. His birth year and county agree with the Leoville burial and the family profile. The household above has different children. A baptism or marriage entry could confirm that this George married Louise.",
+      "url": "https://archive.org/download/12thcensusofpopu477unit/12thcensusofpopu477unit.pdf#page=781",
+      "year": "1900",
+      "quote": "",
+      "image": "assets/schroer-1900.jpg"
+    },
+    {
+      "key": "clyde1900",
+      "title": "Frank J. in the Clyde household",
+      "kind": "Census",
+      "by": "US Census · Cloud County · ED 19, sheet 8A",
+      "ids": [
+        "fj",
+        "davidL",
+        "sophiaL"
+      ],
+      "note": "Lines 5–9, family 172. Frank J., a son born February 1893 in Kansas, appears with Sophia, Julia and Archie. The draft index matches month, year and county. Another Frank in Clyde on film page 154 was born in April 1891. The younger Frank fits the age of Josephine’s husband in Plainville in 1950. A record connecting the towns is still needed.",
+      "url": "https://archive.org/download/12thcensusofpopu475unit/12thcensusofpopu475unit.pdf#page=162",
+      "year": "1900",
+      "quote": "",
+      "image": "assets/clyde-1900.jpg"
+    },
+    {
+      "key": "cloudDraft",
+      "title": "Francis J. La Gesse in Jewell County",
+      "kind": "Draft index",
+      "by": "FamilySearch · World War I registrations",
+      "ids": [
+        "fj"
+      ],
+      "note": "The searchable index gives February 10, 1893 in Cloud County, Kansas, for Francis J. La Gesse. Registration took place in Jewell County. No parent is named. The link opens surname results, which may change.",
+      "url": "https://www.familysearch.org/en/search/discovery/results/?q.surname=lagesse&tab=preview",
+      "year": "1917",
+      "quote": ""
+    },
+    {
+      "key": "valcourt",
+      "title": "Sophia and David in Illinois",
+      "kind": "Compiled tree",
+      "by": "Geneanet · monartque",
+      "ids": [
+        "davidL",
+        "sophiaL",
+        "fj"
+      ],
+      "note": "A January 31, 1875 marriage in Kankakee agrees with 25 years married on the census. Julia and Archie also match. The tree does not list Frank and cannot by itself establish that link.",
+      "url": "https://gw.geneanet.org/monartque?lang=en&n=lagesse&oc=4&p=david",
+      "year": "1875",
+      "quote": ""
+    },
+    {
+      "key": "dobsonFamily",
+      "title": "Stephanie’s siblings and cousin",
+      "kind": "Obituary",
+      "by": "Dignity Memorial · Cape Coral",
+      "ids": [
+        "steph",
+        "christopher",
+        "shannon",
+        "kathy",
+        "barb",
+        "kerry",
+        "mary"
+      ],
+      "note": "The notice names Stephanie’s parents Patrick and Kathleen (LaGesse) Dobson, siblings Christopher and Shannon, aunt Barbara Weber and cousin Kerry Jean Weber. Mary Beth’s notice also names Kerry as a niece. These notices establish kinship but leave individual parent links to verify.",
+      "url": "https://www.dignitymemorial.com/obituaries/cape-coral-fl/stephanie-dobson-11108719",
+      "year": "2023",
+      "quote": ""
+    },
+    {
+      "key": "moBuehrle",
+      "title": "William and Lena in the Missouri death index",
+      "by": "Missouri Department of Health · Reclaim The Records",
+      "kind": "Death index",
+      "year": "1984",
+      "ids": [
+        "will",
+        "lena"
+      ],
+      "quote": "WILLIAM,E,BUEHRLE,07/25/1984\nLENA,E,BUEHRLE,04/17/1985",
+      "note": "Two rows from the 1980–1989 file. Each date precedes the matching St. Peter’s burial by three days. The shared cemetery lot and the names in Jean’s notice support these identifications. The index itself does not identify parents.",
+      "url": "https://archive.org/details/Missouri_Death_Index_-_1980-1989"
+    },
+    {
+      "key": "lot119",
+      "title": "Two spellings in lot 119",
+      "kind": "Burial register",
+      "by": "St. Peter’s Cemetery · Normandy, Missouri · Interment.net",
+      "year": "1985",
+      "ids": [
+        "will",
+        "lena",
+        "john"
+      ],
+      "quote": "BUEHLRE, William E Sr · BUEHRLE, Lena",
+      "note": "Section 2, lot 119. William, age 80, was buried July 28, 1984 in grave 4, beside Lena, age 79, buried April 20, 1985 in grave 5. John E. Epple occupies grave 3. William’s age suggests a birth between July 1903 and July 1904. Look for his funeral notice in the July 26–28 St. Louis newspapers before linking a childhood household.",
+      "url": "https://www.interment.net/data/us/mo/stlouis/st-peters-cemetery/records-bub-bys.htm"
+    },
+    {
+      "key": "jeanChildren",
+      "title": "Betty’s brother and nephews",
+      "kind": "Obituary",
+      "by": "Baue Funeral Homes · Jean Louise Kimpling",
+      "year": "2024",
+      "ids": [
+        "willJr",
+        "jean",
+        "betty",
+        "robertK",
+        "richardK"
+      ],
+      "note": "The same notice used for Jean’s parents identifies her siblings William of Sharon and Betty Stanton of Chesterfield, as well as her two sons Robert A. and Richard W. It does not separately name William’s parents.",
+      "quote": "",
+      "url": "https://www.baue.com/obituaries/jean-kimpling"
     }
   ],
-  "edition": 3,
+  "edition": 4,
   "previousFields": {
     "bob": {
       "parents": [],
@@ -1671,6 +1926,20 @@
     "roseb": {
       "died": "",
       "alias": ""
+    }
+  },
+  "edition4Fields": {
+    "george": {
+      "parents": []
+    },
+    "fj": {
+      "parents": []
+    },
+    "will": {
+      "died": ""
+    },
+    "lena": {
+      "died": ""
     }
   }
 }
