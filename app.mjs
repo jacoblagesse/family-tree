@@ -1,3 +1,4 @@
+import { openLedger } from './ledgers.mjs'
 import { fullTree } from './full-tree.mjs'
 import { validate, withResearch, ancestry } from './model.mjs'
 import { fan, years, initials, esc } from './fan.mjs'
@@ -68,6 +69,19 @@ const placeGroups = [
     -73.4,
     45.5,
     'Napierville',
+    'Baie-Saint-Paul',
+    'Petite-Rivière-Saint-François',
+    'Saint-Philippe',
+    'L’Ange-Gardien',
+    'Montréal',
+    'Québec',
+    'Sainte-Croix',
+    'Longueuil',
+    'L’Acadie',
+    'Île d’Orléans',
+    'Varennes',
+    'Château-Richer',
+    'Saint-Cyprien-de-Léry',
     'La Prairie',
     'Beloeil',
     'Saint-Hilaire',
@@ -75,12 +89,20 @@ const placeGroups = [
     'Pointe-aux-Trembles',
   ],
   [
-    'Western France',
+    'France',
+
     null,
     null,
     'Saint-Hilaire-de-Riez',
     'La Rochelle',
     'Montalembert',
+    'Tourouvre',
+    'Dieppe',
+    'Rouen',
+    'Chênehutte',
+    'Mortagne-au-Perche',
+    'Villers-sous-Saint-Leu',
+    'Sauvelade',
   ],
   ['Western Kansas', -100, 39.4, 'Leoville', 'Plainville'],
   ['San Jose', -121.9, 37.3],
@@ -250,6 +272,11 @@ function render() {
     main.innerHTML =
       '<section>' +
       head('Family artifacts', R.length + ' sources') +
+      '<div class="archive-links">' +
+      sourceByKey('clanHome') +
+      sourceByKey('clanVolumes') +
+      sourceByKey('clanDiaries') +
+      '</div>' +
       button('source', '+ Add source', '', 'pill') +
       '<br><br><div class="grid">' +
       R.map((r, i) => ({ r, i }))
@@ -312,11 +339,19 @@ function render() {
       ) +
       '<div class="prose"><p>For Jacob and Shane, the two sides of the family meet in a pair of Missouri cities. Laura’s family comes from St. Louis. Across the Missouri River, David grew up in St. Charles, one of eight children.</p>' +
       rec(R[8]) +
+      '<h2>Bob and Dee’s family archive</h2><img loading="lazy" src="assets/bob-dee-wedding.jpg" alt="Bob and Dee’s wedding party in 1946"><p>Bob and Dee married in 1946. In the 1960s, Dee began keeping a record of daily life. In 1968 Bob captured his father Jake’s voice, with family members joining in.</p>' +
+      sourceByKey('clanHome') +
+      sourceByKey('clanJake') +
+      sourceByKey('deeJournal0') +
+      '<h2>From St. Louis to Ferguson</h2>' +
       '<img src="assets/st-louis.jpg" alt="St. Louis in 1870">' +
       rec(R[6]) +
       '<p>Two family notices carry the story back another generation. Father Bill’s obituary names his brother and two nieces. Jean Kimpling’s family remembered her sister Betty. Together those notices suggest four great-grandparents.</p>' +
       rec(R[2]) +
       rec(R[3]) +
+      sourceByKey('frankBirth') +
+      sourceByKey('brotherDeaths') +
+      sourceByKey('stlLookups') +
       '<p>In Ferguson, a newspaper notice and a local history index bring two sisters together. Lena and Elizabeth appear alongside their brother John, whose obituary names his parents as John E. and Minnie Epple. The link from Lena to the couple remains an inference.</p>' +
       sourceByKey('builder') +
       sourceByKey('ferguson') +
@@ -335,6 +370,29 @@ function render() {
       sourceByKey('prairie1900') +
       sourceByKey('clyde1900') +
       sourceByKey('cloudDraft') +
+      '<h2>Across the prairie with David III</h2><p>Three generations of Davids connect Québec to Illinois. The youngest kept the accounts. On the way to Kansas, he noted the cost of crossing a river and buying feed. The family’s annotated ledger traces 579 miles from Ashkum to Clifton. It dates the trip to 1880, while the family introduction says 1881.</p>' +
+      sourceByKey('ledger1') +
+      sourceByKey('ledger7') +
+      sourceByKey('jakeBridge') +
+      '<p>In La Prairie in 1784, Dominique’s father signed the marriage register as J Dagest, according to a transcription. The spelling helps connect the family to a soldier from Béarn. The line through Dominique’s wife leads to the Boucher family of the Perche.</p>' +
+      sourceByKey('dag1784') +
+      sourceByKey('mortagne1611') +
+      sourceByKey('dieppe1628') +
+      (paths.has('jacLiger')
+        ? button(
+            'lineage',
+            'Trace the proposed Mallet line',
+            'jacLiger',
+            'soft',
+          )
+        : '') +
+      '<h2>Before the Atlantic crossing</h2><p>Marguerite Dumas married David I in 1822. Her proposed line through the Tremblay and Roussin families leads to Barbe Guyon. Her father Jean was baptized in Tourouvre in 1592. In 1634, he signed a three-year contract to work in New France. The scans document the early family. Several intervening links still rely on compilations.</p>' +
+      sourceByKey('guyon1592') +
+      sourceByKey('guyon1617') +
+      sourceByKey('contract1634') +
+      (paths.has('jacGuy')
+        ? button('lineage', 'Trace the proposed Guyon line', 'jacGuy', 'soft')
+        : '') +
       '<h2>From La Rochelle to Chambly</h2><p>On April 29, 1665, a widowed farm worker named Jean Sabourin married Mathurine Renou in La Rochelle. Their names stand in the left margin of the parish register. The couple probably crossed the Atlantic around 1669.</p>' +
       '<img loading="lazy" src="assets/rochelle-1665.png" alt="The 1665 wedding entry for Jean and Mathurine">' +
       sourceByKey('rochelle') +
@@ -500,8 +558,21 @@ function lineage(target) {
       const inference = child?.inferred?.includes(id)
       const documents = linked(id).filter(
         (r) =>
-          r.image &&
+          (r.image ||
+            [
+              'jakeBridge',
+              'marg1822',
+              'dumas1803',
+              'den1776',
+              'louis1739',
+              'louis1716',
+              'pierre1685',
+              'paradis1667',
+              'barbe1632',
+              'henry1849',
+            ].includes(r.key)) &&
           (r.ids[0] === id ||
+            (r.ids.includes(id) && child && r.ids.includes(path[i - 1])) ||
             (r.ids[1] === id && r.kind === 'Marriage register')),
       )
       const details = [
@@ -607,6 +678,65 @@ function profile(id) {
     'side',
   )
 }
+function lookupRequests() {
+  const leads = [
+    [
+      'Rose M. Stanton',
+      'December 9, 1991',
+      'Her husband may have been Frank L. Stanton Sr. Please include any mention of Haas relatives or a son who was a priest.',
+    ],
+    [
+      'Frank L. Stanton Sr.',
+      'November 23, 1980',
+      'He may be listed as the husband of Rose and father of Rev. William Stanton.',
+    ],
+    [
+      'William E. Buehrle Sr.',
+      'July 25, 1984',
+      'His wife was Lena. His burial is indexed as Buehlre at St. Peter’s Cemetery in Normandy.',
+    ],
+    [
+      'Frank Lawrence Stanton Jr.',
+      'October 6, 2016',
+      'His wife was Elizabeth (Betty) Buehrle and his brother was Rev. William J. Stanton.',
+    ],
+  ]
+  return (
+    '<h3>Newspaper requests</h3><p>Choose a name and copy the text into the <a href="https://www.slcl.org/lookup-request" target="_blank" rel="noopener">library form ↗</a>. Nothing is sent automatically.</p>' +
+    leads
+      .map(
+        ([name, date, clue]) =>
+          `<details><summary>${name} · ${date}</summary><p>Could you please check the St. Louis Post-Dispatch for a death notice or obituary for ${name}, who died ${date}? ${clue} I would appreciate a scan including any family names and the publication date and page. Thank you.</p></details>`,
+      )
+      .join('')
+  )
+}
+const volumes = Array.from({ length: 7 }, (_, i) => 'ledger' + (i + 1))
+const journals = Array.from({ length: 4 }, (_, i) => 'deeJournal' + i)
+function collectionLinks(key) {
+  const entries =
+    key === 'clanHome'
+      ? [
+          'clanVolumes',
+          'clanDiaries',
+          'clanFilms',
+          'clanPhoto',
+          'clanJake',
+          'clanBook',
+        ]
+      : key === 'clanVolumes'
+        ? volumes
+        : key === 'clanDiaries'
+          ? journals
+          : volumes.includes(key)
+            ? ['clanVolumes']
+            : journals.includes(key)
+              ? ['clanDiaries']
+              : []
+  return entries.length
+    ? '<h3>Explore the collection</h3>' + entries.map(sourceByKey).join('')
+    : ''
+}
 function record(i) {
   const r = R[i]
   const stableId = recordKey(r, i)
@@ -619,6 +749,7 @@ function record(i) {
       (r.key === 'census'
         ? '<small>Sheet 27 · Lines 4–6</small><div class="census-detail"><img alt="LaGesse household, names and relationships" src="assets/plainville-1950.jpg"></div>'
         : '') +
+      (volumes.includes(r.key) ? '<div class="ledger"></div>' : '') +
       (r.image
         ? '<img data-do="enlarge" alt="Source image" src="' +
           esc(r.image) +
@@ -670,14 +801,26 @@ function record(i) {
           esc(r.url) +
           '">Open original source ↗</a>'
         : '') +
+      collectionLinks(r.key) +
+      (r.key === 'stlLookups' ? lookupRequests() : '') +
       '<h3>Related people</h3>' +
       list(r.ids),
     'wide',
   )
+  if (volumes.includes(r.key))
+    openLedger(
+      modal.querySelector('.ledger'),
+      volumes.indexOf(r.key) + 1,
+      volumes.map((k) => R.find((entry) => entry.key === k)?.title || k),
+    )
 }
 function persist(next) {
   delete next.previousFields
   delete next.edition3Fields
+  delete next.edition4Fields
+  delete next.edition5Fields
+  delete next.edition6Fields
+  delete next.previousValcourtNote
   try {
     validate(next, va)
     localStorage.setItem(key, JSON.stringify(next))

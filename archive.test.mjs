@@ -28,10 +28,10 @@ test('reject broken links, loops and invalid citations', () => {
 })
 
 import { withResearch } from './model.mjs'
-test('both brothers reach 13 generations on the paternal side and five on the maternal side', () => {
+test('both brothers reach 16 generations on the paternal side and five on the maternal side', () => {
   const depth = (id) => 1 + Math.max(0, ...data.people[id].parents.map(depth))
   for (const id of ['jacob', 'shane'])
-    assert.deepEqual(data.people[id].parents.map(depth), [12, 4])
+    assert.deepEqual(data.people[id].parents.map(depth), [15, 4])
   assert.equal(data.people.joseph.born, '')
   assert.deepEqual(data.people.lena.inferred, ['john', 'minnie'])
 })
@@ -137,4 +137,98 @@ test('edition four adds the two Kansas families without replacing local links', 
   assert.deepEqual(next.people.fj.inferred, ['davidL', 'sophiaL'])
   assert.equal(next.people.will.died, '1983')
   validate(next, va)
+})
+test('Stanton update keeps family edits and leaves unverified grandparents open', () => {
+  const old = structuredClone(data)
+  old.edition = 4
+  old.people.frank.born = ''
+  old.people.frank.died = '2016'
+  old.people.george.parents = []
+  old.people.george.inferred = []
+  const updated = withResearch(old, data)
+  assert.equal(updated.people.frank.born, '1929-02-05')
+  assert.equal(updated.people.frank.died, '2016')
+  for (const id of ['george', 'fs', 'rose', 'will'])
+    assert.deepEqual(updated.people[id].parents, [])
+  validate(updated, va)
+})
+
+import { findPages } from './ledgers.mjs'
+test('ledger transcripts resolve to real local volumes and pages', () => {
+  const books = read('assets/ledgers/pages.json')
+  assert.deepEqual(
+    books.map((b) => b.length),
+    [1, 16, 12, 51, 39, 6, 51],
+  )
+  books.forEach((_, i) =>
+    assert.equal(
+      readFileSync(
+        new URL('assets/ledgers/' + (i + 1) + '.pdf', import.meta.url),
+      )
+        .subarray(0, 5)
+        .toString(),
+      '%PDF-',
+    ),
+  )
+  assert.deepEqual(
+    findPages(books, '579 MILES', 1).map((h) => [h.book, h.page]),
+    [[7, 3]],
+  )
+  assert.equal(findPages(books, '', 3).length, 12)
+  assert.equal(findPages(books, 'diaper pins', 3)[0].page, 43)
+})
+test('ledger edition preserves personal changes while joining the three Davids', () => {
+  const old = structuredClone(data)
+  old.edition = 5
+  Object.assign(old.people.davidL, data.edition6Fields.davidL, {
+    story: 'A family memory',
+  })
+  delete old.people.davidII
+  old.records = old.records.filter((r) => r.key !== 'ledger1')
+  const next = withResearch(old, data)
+  validate(next, va)
+  assert.equal(next.people.davidL.story, 'A family memory')
+  assert.deepEqual(ancestry(next.people, 'jacob').get('antoineDages'), [
+    'jacob',
+    'david',
+    'bob',
+    'fj',
+    'davidL',
+    'davidII',
+    'davidI',
+    'domDages',
+    'jeanDages',
+    'antoineDages',
+  ])
+  assert.equal(next.records.filter((r) => r.key === 'ledger1').length, 1)
+  assert.deepEqual(next.people.perrine.inferred, ['pierreMal', 'jacLiger'])
+  assert.equal(
+    new Set(data.records.map((r) => r.key).filter(Boolean)).size,
+    data.records.filter((r) => r.key).length,
+  )
+})
+
+test('the Guyon path remains flagged and the old Valcourt note is corrected only when unchanged', () => {
+  for (const root of ['jacob', 'shane']) {
+    const path = ancestry(data.people, root).get('jacGuy')
+    assert.equal(path.length, 16)
+    assert.deepEqual(path.slice(-5), [
+      'marRous',
+      'madParad',
+      'barbeG',
+      'jeanGuy',
+      'jacGuy',
+    ])
+    assert.ok(data.people.jeanGuy.inferred.includes('jacGuy'))
+  }
+  const saved = structuredClone(data)
+  saved.edition = 4
+  const r = saved.records.find((r) => r.key === 'valcourt')
+  r.note = data.previousValcourtNote
+  const note = () =>
+    withResearch(saved, data).records.find((entry) => entry.key === 'valcourt')
+      .note
+  assert.match(note(), /Frank Jacob/)
+  r.note = 'My copy'
+  assert.equal(note(), r.note)
 })

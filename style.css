@@ -727,3 +727,64 @@ article img {
 .full g path {
   filter: drop-shadow(0 1.5px 0 #f8f8f3) drop-shadow(0 -1.5px 0 #f8f8f3);
 }
+.archive-links {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  margin: 20px 0;
+  gap: 10px;
+}
+.archive-links .item {
+  background: #eff1e8;
+  border-radius: 14px;
+  padding: 16px;
+}
+.ledger {
+  margin: 0 0 20px;
+  text-align: left;
+  min-width: 0;
+}
+.ledger input {
+  width: 100%;
+  margin: 12px 0;
+  background: var(--paper);
+}
+.booknav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.booknav select {
+  flex: 1;
+  min-width: 0;
+  margin: 0;
+}
+.booknav button {
+  border: 1px solid var(--line);
+  font-size: 18px;
+  padding: 6px 12px;
+  background: var(--paper);
+}
+.booknav button:disabled {
+  opacity: 0.4;
+}
+.pageinfo {
+  font-size: 13px;
+  margin: 12px 0;
+  color: var(--green);
+}
+.ledger pre {
+  white-space: pre-wrap;
+  overflow: auto;
+  overflow-wrap: anywhere;
+  max-height: 38vh;
+  font:
+    16px/1.6 Georgia,
+    serif;
+  background: #fffcf2;
+  padding: 16px;
+  border-left: 3px solid #d1b68e;
+}
+.ledger a {
+  color: var(--green);
+  font-weight: 600;
+}

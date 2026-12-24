@@ -92,9 +92,9 @@
       ],
       "place": "St. Louis",
       "story": "Bill’s obituary identifies Frank as his brother. Their shared parents are inferred from Bill’s family notice.",
-      "born": "",
-      "died": "",
-      "alias": "",
+      "born": "1929-02-05",
+      "died": "2016-10-06",
+      "alias": "Frank Lawrence Stanton Jr.",
       "inferred": [
         "fs",
         "rose"
@@ -169,7 +169,7 @@
       "story": "Bill grew up on the south side of St. Louis. Ordained in 1956, he spent six decades serving parishes across southern Missouri.",
       "born": "1931-05-28",
       "died": "2017-01-18",
-      "alias": "Bill"
+      "alias": "Bill · William Joseph Stanton"
     },
     "jean": {
       "name": "Jean Louise Buehrle",
@@ -477,10 +477,10 @@
     "fj": {
       "name": "Francis J. LaGesse",
       "place": "Plainville",
-      "story": "The 1950 census records F. J., 57, as a grocery salesman. The search index expands his name to Francis Jacob. Jacob recognized Jake and Josephine’s family. A record naming Bob directly would add independent support.",
-      "born": "",
-      "died": "",
-      "alias": "Jake · F. J. · Francis Jacob",
+      "story": "The family identifies Jake as Bob’s father in the description of the 1968 recording. His draft index and the Geneanet entry agree on February 10, 1893 and Cloud County. Geneanet names his wife Josephine Catudal and both parents. The 1900 census supports this match. His 1950 Plainville household includes Josephine and Yvonne. A direct birth or marriage record would give primary evidence for his parents.",
+      "born": "1893-02-10",
+      "died": "1980",
+      "alias": "Jake · F. J. · Francis Jacob · Frank Jacob",
       "parents": [
         "davidL",
         "sophiaL"
@@ -878,21 +878,24 @@
       "parents": []
     },
     "davidL": {
-      "name": "David LaGesse",
+      "name": "David LaGesse III",
       "place": "Clyde",
-      "story": "Carpenter in Elk Township. The head’s first name is difficult to read. The identification as David rests on Sophia, their children Julia and Archie and the marriage duration.",
-      "born": "1850",
+      "story": "Born in Aurora, Illinois. By November 1851 the family lived in L’Erable. David kept accounts from his teens, played violin at dances and married Sophie Valcourt in 1875. His ledgers trace a covered wagon journey to Kansas. The 1900 Clyde household matches the couple and their daughter Julia.",
+      "born": "1850-08-02",
       "died": "",
-      "alias": "",
-      "parents": []
+      "alias": "David Lagesse Jr. · D. Lagesse",
+      "parents": [
+        "davidII",
+        "rosalieHubert"
+      ]
     },
     "sophiaL": {
       "name": "Sophia E. Valcourt",
       "place": "Clyde",
-      "story": "The census gives July 1852 and French Canada. Valcourt comes from a compiled marriage entry and still needs confirmation in the original register.",
+      "story": "The family history names her Sophie Valcourt. David recorded the wedding expense on January 31, 1875. Their first three children were born in the L’Erable and Beaverville area. The Clyde census gives her birthplace as French Canada.",
       "born": "1852",
       "died": "",
-      "alias": "",
+      "alias": "Sophie Valcourt · Valcour",
       "parents": []
     },
     "christopher": {
@@ -973,6 +976,1399 @@
       "story": "Jean’s son and a first cousin of Laura and Carol through Betty.",
       "born": "",
       "died": "",
+      "alias": ""
+    },
+    "davidII": {
+      "name": "David LaGesse II",
+      "parents": [
+        "davidI",
+        "margDumas"
+      ],
+      "place": "Saint-Cyprien-de-Léry",
+      "born": "1824-11-05",
+      "died": "",
+      "story": "He married Rosalie Hubert in 1849. They had ten children. By 1850 he was in Illinois. Both are buried in L’Erable.",
+      "alias": "David Pierre Dagesse"
+    },
+    "rosalieHubert": {
+      "name": "Rosalie Hubert",
+      "parents": [],
+      "place": "L’Erable",
+      "born": "",
+      "died": "",
+      "story": "Married David II in 1849. Their second child was baptized at L’Erable by 1851.",
+      "alias": ""
+    },
+    "davidI": {
+      "name": "David LaGesse I",
+      "parents": [
+        "domDages",
+        "angesHoule"
+      ],
+      "place": "L’Acadie",
+      "born": "1797",
+      "died": "",
+      "story": "The family introduction gives April 24. A compiled tree gives August 24. Both agree on 1797, his parents, his wife and their February 1822 marriage. A baptismal entry could settle the month.",
+      "alias": "David Dagesse dit Lagesse"
+    },
+    "margDumas": {
+      "name": "Marguerite Dumas",
+      "parents": [
+        "nicDumas",
+        "julieT"
+      ],
+      "place": "La Prairie",
+      "born": "1805-10-25",
+      "died": "",
+      "story": "Seventeen children were born to Marguerite and David I in Québec. The family account places twelve with the couple in Will County, Illinois in 1850.",
+      "alias": "",
+      "inferred": [
+        "nicDumas",
+        "julieT"
+      ]
+    },
+    "domDages": {
+      "name": "Dominique LaGesse",
+      "parents": [
+        "jeanDages",
+        "anneDou"
+      ],
+      "place": "La Prairie",
+      "born": "1763-03-04",
+      "died": "1836-03-20",
+      "story": "The transcription of his 1784 marriage uses Dagest. His father signed J Dagest.",
+      "alias": "Dominique Dagest · Dagesse dit Lagesse",
+      "inferred": [
+        "jeanDages",
+        "anneDou"
+      ]
+    },
+    "angesHoule": {
+      "name": "Marie Desanges Houle",
+      "parents": [
+        "joeHoude",
+        "angesBiss"
+      ],
+      "place": "La Prairie",
+      "born": "",
+      "died": "1837-06-01",
+      "story": "Born about 1766. Her burial entry identifies her as Dominique’s widow.",
+      "alias": "Marie des Anges Houll · Houde",
+      "inferred": [
+        "joeHoude",
+        "angesBiss"
+      ]
+    },
+    "ameliaL": {
+      "name": "Amelia LaGesse",
+      "parents": [
+        "davidII",
+        "rosalieHubert"
+      ],
+      "place": "Kansas",
+      "born": "",
+      "died": "",
+      "story": "David III’s sister. She and her husband Joseph Ponton traveled west with their three children. Shared parents are inferred.",
+      "alias": "Amelia Ponton",
+      "inferred": [
+        "davidII",
+        "rosalieHubert"
+      ]
+    },
+    "ponton": {
+      "name": "Joseph Ponton",
+      "parents": [],
+      "place": "Kansas",
+      "born": "",
+      "died": "",
+      "story": "Husband of Amelia LaGesse. Their three children traveled with the LaGesse wagon party.",
+      "alias": ""
+    },
+    "emilieL": {
+      "name": "Marie Emilie LaGesse",
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "place": "Illinois",
+      "born": "1875-11-26",
+      "died": "",
+      "story": "The first child, identified in the ledger annotations.",
+      "alias": ""
+    },
+    "davidIV": {
+      "name": "David LaGesse IV",
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "place": "Clifton",
+      "born": "",
+      "died": "1881-03-10",
+      "story": "The family annotation gives his age as three years and nine months and places his grave in Clifton, Kansas.",
+      "alias": ""
+    },
+    "jeanGood": {
+      "name": "John Baptiste George LaGesse",
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "place": "Goodland",
+      "born": "1880-02-02",
+      "died": "",
+      "story": "His Indiana birth helps date the family move west.",
+      "alias": ""
+    },
+    "roseCloud": {
+      "name": "Rose Angeline LaGesse",
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "place": "St. Joseph, Kansas",
+      "born": "1882-02-26",
+      "died": "",
+      "story": "The family introduction places her birth in Cloud County, Kansas.",
+      "alias": ""
+    },
+    "juliaL": {
+      "name": "Julia Deneige LaGesse",
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "place": "Clyde",
+      "born": "1884-03-11",
+      "died": "",
+      "story": "The ledger annotation gives the date. Julia D. appears in the Clyde census with matching month and year.",
+      "alias": ""
+    },
+    "archieL": {
+      "name": "Archie P. LaGesse",
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "place": "Clyde",
+      "born": "1886",
+      "died": "",
+      "story": "Listed as a son alongside Julia and Frank in Clyde. Sophia is listed as the head’s wife.",
+      "alias": "",
+      "inferred": [
+        "davidL",
+        "sophiaL"
+      ]
+    },
+    "jeanDages": {
+      "name": "Jean Dagesse",
+      "parents": [
+        "antoineDages",
+        "jeanneC"
+      ],
+      "place": "Sauvelade",
+      "born": "",
+      "died": "1800-07-05",
+      "story": "Born about 1722 in Béarn. A soldier in the company of La Corne. The family appears under several names across the Atlantic.",
+      "alias": "Jean Dages · Dagest · Jean Baptiste Dagert",
+      "inferred": [
+        "antoineDages",
+        "jeanneC"
+      ]
+    },
+    "anneDou": {
+      "name": "Anne Drouillard",
+      "parents": [
+        "reneDou",
+        "marieDem"
+      ],
+      "place": "Montréal",
+      "born": "1735-12-06",
+      "died": "1809-04-07",
+      "story": "",
+      "alias": "Marie-Anne Douillard dite Laprise",
+      "inferred": [
+        "reneDou",
+        "marieDem"
+      ]
+    },
+    "antoineDages": {
+      "name": "Antoine Dages",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "Identified in accounts of Jean’s origins in Béarn.",
+      "alias": "Antoine Dagert",
+      "inferred": []
+    },
+    "jeanneC": {
+      "name": "Jeanne Cortedouat",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "joeHoude": {
+      "name": "Joseph Houde",
+      "parents": [
+        "pierreH",
+        "francoiseD"
+      ],
+      "place": "Sainte-Croix",
+      "born": "1740-04-10",
+      "died": "1807-03-01",
+      "story": "",
+      "alias": "Joseph Houll · Houle",
+      "inferred": [
+        "pierreH",
+        "francoiseD"
+      ]
+    },
+    "angesBiss": {
+      "name": "Marie des Anges Bissonnette",
+      "parents": [
+        "jbBiss",
+        "anneMeun"
+      ],
+      "place": "Varennes",
+      "born": "1745-10-10",
+      "died": "1800-04-15",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "jbBiss",
+        "anneMeun"
+      ]
+    },
+    "reneDou": {
+      "name": "René Douillard",
+      "parents": [
+        "reneSr",
+        "louiseF"
+      ],
+      "place": "Longueuil",
+      "born": "1707-05-04",
+      "died": "1761-08-06",
+      "story": "",
+      "alias": "René Douillard dit Laprise",
+      "inferred": [
+        "reneSr",
+        "louiseF"
+      ]
+    },
+    "marieDem": {
+      "name": "Marie-Anne Demers",
+      "parents": [
+        "robertDem",
+        "madJette"
+      ],
+      "place": "Montréal",
+      "born": "1706-02-20",
+      "died": "",
+      "story": "Buried June 7, 1745 in Montréal.",
+      "alias": "",
+      "inferred": [
+        "robertDem",
+        "madJette"
+      ]
+    },
+    "reneSr": {
+      "name": "René Douillard",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "1737-06-19",
+      "story": "Father of René, born in 1707.",
+      "alias": "",
+      "inferred": []
+    },
+    "louiseF": {
+      "name": "Louise Forestier",
+      "parents": [],
+      "place": "",
+      "born": "1677-10-12",
+      "died": "1737-04-17",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "robertDem": {
+      "name": "Robert Demers",
+      "parents": [
+        "andreDem",
+        "chefMarie"
+      ],
+      "place": "Montréal",
+      "born": "1671-01-11",
+      "died": "1741-05-22",
+      "story": "",
+      "alias": "Robert Dumais",
+      "inferred": [
+        "andreDem",
+        "chefMarie"
+      ]
+    },
+    "madJette": {
+      "name": "Madeleine Jetté",
+      "parents": [
+        "urbainJ",
+        "cathCharles"
+      ],
+      "place": "Montréal",
+      "born": "1673-12-10",
+      "died": "1737-07-09",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "urbainJ",
+        "cathCharles"
+      ]
+    },
+    "urbainJ": {
+      "name": "Urbain Jetté",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "cathCharles": {
+      "name": "Catherine Charles",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "andreDem": {
+      "name": "André Demers",
+      "parents": [
+        "jeanDum",
+        "barbem"
+      ],
+      "place": "Dieppe",
+      "born": "",
+      "died": "1711-07-17",
+      "story": "Baptized at Saint-Jacques on February 3, 1628. His marriage contract with Marie Chefdeville was drawn up in Montréal on December 11, 1653.",
+      "alias": "André Dumets · Dumay",
+      "inferred": [
+        "jeanDum",
+        "barbem"
+      ]
+    },
+    "chefMarie": {
+      "name": "Marie Chefdeville",
+      "parents": [
+        "chefJean",
+        "margG"
+      ],
+      "place": "Villers-sous-Saint-Leu",
+      "born": "",
+      "died": "1708-11-23",
+      "story": "Baptized June 5, 1631. The French register also records an older sister named Marie in 1622.",
+      "alias": "Marie Chetville",
+      "inferred": [
+        "chefJean",
+        "margG"
+      ]
+    },
+    "chefJean": {
+      "name": "Jean Chefdeville",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "margG": {
+      "name": "Marguerite Gesseaume",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "jeanDum": {
+      "name": "Jean Dumets",
+      "parents": [],
+      "place": "Dieppe",
+      "born": "",
+      "died": "",
+      "story": "His marriage to Barbe was his second.",
+      "alias": "Jean Dumais",
+      "inferred": []
+    },
+    "barbem": {
+      "name": "Barbe Mauger",
+      "parents": [],
+      "place": "Rouen",
+      "born": "1599",
+      "died": "1669-07-11",
+      "story": "Fichier Origine places her first marriage in Rouen in 1614 and her marriage to Jean in Dieppe in 1627.",
+      "alias": "Barbe Maugis",
+      "inferred": []
+    },
+    "pierreH": {
+      "name": "Pierre Houde",
+      "parents": [
+        "claudeH",
+        "madLem"
+      ],
+      "place": "Sainte-Croix",
+      "born": "1704-01-25",
+      "died": "1769-12-25",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "claudeH",
+        "madLem"
+      ]
+    },
+    "francoiseD": {
+      "name": "Marie-Françoise Dubois",
+      "parents": [
+        "frDub",
+        "anneLam"
+      ],
+      "place": "Sainte-Croix",
+      "born": "1716-03-04",
+      "died": "1753-03-29",
+      "story": "",
+      "alias": "Françoise Dubois dite Lafrance",
+      "inferred": [
+        "frDub",
+        "anneLam"
+      ]
+    },
+    "frDub": {
+      "name": "François Dubois",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "anneLam": {
+      "name": "Marie-Anne Lambert",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "jbBiss": {
+      "name": "Jean-Baptiste Bissonnette",
+      "parents": [
+        "alexBiss",
+        "genSen"
+      ],
+      "place": "La Prairie",
+      "born": "1721-03-11",
+      "died": "1793-05-04",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "alexBiss",
+        "genSen"
+      ]
+    },
+    "anneMeun": {
+      "name": "Anne Meunier",
+      "parents": [
+        "gervaisM",
+        "cathDavid"
+      ],
+      "place": "La Prairie",
+      "born": "1720-08-17",
+      "died": "1793-03-04",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "gervaisM",
+        "cathDavid"
+      ]
+    },
+    "alexBiss": {
+      "name": "Alexis Bissonnette",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "genSen": {
+      "name": "Geneviève Sénécal",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "gervaisM": {
+      "name": "Gervais Meunier",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "cathDavid": {
+      "name": "Catherine David",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "claudeH": {
+      "name": "Claude Houde",
+      "parents": [
+        "louisH",
+        "madBou"
+      ],
+      "place": "Île d’Orléans",
+      "born": "1671-07-11",
+      "died": "",
+      "story": "Baptized July 13 at Sainte-Famille. His death falls between a notarial reference in 1726 and his son’s marriage in 1728.",
+      "alias": "",
+      "inferred": [
+        "louisH",
+        "madBou"
+      ]
+    },
+    "madLem": {
+      "name": "Marie-Madeleine Lemay",
+      "parents": [
+        "michelLem",
+        "michelleO"
+      ],
+      "place": "",
+      "born": "1678",
+      "died": "1742-12-07",
+      "story": "A half-sister with the same given names married Louis Houde. The younger Madeleine married Claude.",
+      "alias": "",
+      "inferred": [
+        "michelLem",
+        "michelleO"
+      ]
+    },
+    "michelLem": {
+      "name": "Michel Lemay",
+      "parents": [
+        "frLem",
+        "gaschet"
+      ],
+      "place": "Chênehutte",
+      "born": "",
+      "died": "1684",
+      "story": "Baptized March 13, 1631. His daughter by Michelle Ouinville married Claude Houde.",
+      "alias": "",
+      "inferred": [
+        "frLem",
+        "gaschet"
+      ]
+    },
+    "michelleO": {
+      "name": "Michelle Ouinville",
+      "parents": [
+        "pierreO",
+        "antBon"
+      ],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "pierreO",
+        "antBon"
+      ]
+    },
+    "frLem": {
+      "name": "François Lemay",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "gaschet": {
+      "name": "Marie Gaschet",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "pierreO": {
+      "name": "Pierre Ouinville",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "antBon": {
+      "name": "Antoinette Bonnard",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "louisH": {
+      "name": "Louis Houde",
+      "parents": [
+        "noelH",
+        "anneLef"
+      ],
+      "place": "Québec",
+      "born": "",
+      "died": "",
+      "story": "Mason. Married Madeleine Boucher in Québec in 1655.",
+      "alias": "",
+      "inferred": [
+        "noelH",
+        "anneLef"
+      ]
+    },
+    "noelH": {
+      "name": "Noël Houde",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "anneLef": {
+      "name": "Anne Lefebvre",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "madBou": {
+      "name": "Madeleine Boucher",
+      "parents": [
+        "marinBou",
+        "perrine"
+      ],
+      "place": "Québec",
+      "born": "1641-08-04",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "marinBou",
+        "perrine"
+      ]
+    },
+    "marinBou": {
+      "name": "Marin Boucher",
+      "parents": [],
+      "place": "Mortagne-au-Perche",
+      "born": "",
+      "died": "1671",
+      "story": "A mason born about 1587. He married Julienne Baril in 1611 and, after her death, Perrine Mallet. Sources disagree on the exact March date of his death. His parents remain unknown.",
+      "alias": "",
+      "inferred": []
+    },
+    "perrine": {
+      "name": "Perrine Mallet",
+      "parents": [
+        "pierreMal",
+        "jacLiger"
+      ],
+      "place": "Château-Richer",
+      "born": "",
+      "died": "",
+      "story": "Born around 1604 in the Perche. Buried August 25, 1687. Her proposed parents come from a compiled profile. A French parish or notarial record is still needed.",
+      "alias": "",
+      "inferred": [
+        "pierreMal",
+        "jacLiger"
+      ]
+    },
+    "pierreMal": {
+      "name": "Pierre Mallet",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "jacLiger": {
+      "name": "Jacqueline Liger",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": []
+    },
+    "emmaL": {
+      "name": "Emma LaGesse",
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "place": "",
+      "born": "1878",
+      "died": "1879",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "davidL",
+        "sophiaL"
+      ]
+    },
+    "edwardL": {
+      "name": "Joseph Edward LaGesse",
+      "parents": [
+        "davidL",
+        "sophiaL"
+      ],
+      "place": "",
+      "born": "1889",
+      "died": "1892",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "davidL",
+        "sophiaL"
+      ]
+    },
+    "nicDumas": {
+      "name": "Nicolas Dumas",
+      "parents": [
+        "etDumas",
+        "mjPied"
+      ],
+      "place": "L’Acadie",
+      "born": "1780",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "etDumas",
+        "mjPied"
+      ]
+    },
+    "julieT": {
+      "name": "Julie Tremblay",
+      "parents": [
+        "denT",
+        "remMarie"
+      ],
+      "place": "L’Acadie",
+      "born": "1786-02-21",
+      "died": "1825-10-05",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "denT",
+        "remMarie"
+      ]
+    },
+    "etDumas": {
+      "name": "Étienne-Joseph Dumas",
+      "parents": [
+        "etDSr",
+        "felChaine"
+      ],
+      "place": "Chambly",
+      "born": "1737-03-18",
+      "died": "1803-09-10",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "etDSr",
+        "felChaine"
+      ]
+    },
+    "mjPied": {
+      "name": "Marie-Josephte Piedalue",
+      "parents": [
+        "julienP",
+        "felBou"
+      ],
+      "place": "Chambly",
+      "born": "1749-08-15",
+      "died": "1840-12-31",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "julienP",
+        "felBou"
+      ]
+    },
+    "etDSr": {
+      "name": "Étienne Dumas",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "felChaine": {
+      "name": "Félicité Chaine",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "julienP": {
+      "name": "Julien-Bertrand Piedalue",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "felBou": {
+      "name": "Félicité Bourassa",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "denT": {
+      "name": "Denis Tremblay",
+      "parents": [
+        "laT",
+        "ursSim"
+      ],
+      "place": "Saint-Philippe",
+      "born": "1753-08-24",
+      "died": "1834-11-04",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "laT",
+        "ursSim"
+      ]
+    },
+    "remMarie": {
+      "name": "Marie-Josèphe Rémillard",
+      "parents": [
+        "jmRem",
+        "clothDen"
+      ],
+      "place": "Saint-Philippe",
+      "born": "1758-04-08",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "jmRem",
+        "clothDen"
+      ]
+    },
+    "jmRem": {
+      "name": "Joseph-Marie Rémillard",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "clothDen": {
+      "name": "Marie-Clothilde Denis",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "laT": {
+      "name": "Louis-André Tremblay",
+      "parents": [
+        "louT",
+        "madBonneau"
+      ],
+      "place": "Petite-Rivière-Saint-François",
+      "born": "1717-08-16",
+      "died": "1787-02-18",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "louT",
+        "madBonneau"
+      ]
+    },
+    "ursSim": {
+      "name": "Ursule Simard",
+      "parents": [
+        "etSim",
+        "rosBouch"
+      ],
+      "place": "Petite-Rivière-Saint-François",
+      "born": "1717-01-07",
+      "died": "1780-03-24",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "etSim",
+        "rosBouch"
+      ]
+    },
+    "etSim": {
+      "name": "Étienne Simard",
+      "parents": [
+        "noelS",
+        "madRac"
+      ],
+      "place": "Baie-Saint-Paul",
+      "born": "1669-03-04",
+      "died": "1750-11-14",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "noelS",
+        "madRac"
+      ]
+    },
+    "rosBouch": {
+      "name": "Rosalie Bouchard",
+      "parents": [
+        "clauB",
+        "louG"
+      ],
+      "place": "Baie-Saint-Paul",
+      "born": "1676-04-06",
+      "died": "1733-06-22",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "clauB",
+        "louG"
+      ]
+    },
+    "noelS": {
+      "name": "Noël Simard",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "madRac": {
+      "name": "Madeleine Racine",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "clauB": {
+      "name": "Claude Bouchard",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "louG": {
+      "name": "Louise Gagné",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "louT": {
+      "name": "Louis Tremblay",
+      "parents": [
+        "pierreT",
+        "marRous"
+      ],
+      "place": "Baie-Saint-Paul",
+      "born": "1695-02-23",
+      "died": "1772-10-22",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "pierreT",
+        "marRous"
+      ]
+    },
+    "madBonneau": {
+      "name": "Madeleine Bonneau",
+      "parents": [
+        "joeBon",
+        "madDuch"
+      ],
+      "place": "Baie-Saint-Paul",
+      "born": "1698",
+      "died": "1777-12-12",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "joeBon",
+        "madDuch"
+      ]
+    },
+    "joeBon": {
+      "name": "Joseph Bonneau",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "madDuch": {
+      "name": "Marie-Madeleine Duchesne",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "pierreT": {
+      "name": "Pierre Tremblay",
+      "parents": [
+        "pierreTSr",
+        "ozanne"
+      ],
+      "place": "L’Ange-Gardien",
+      "born": "1660-08-10",
+      "died": "1736-10-17",
+      "story": "Son of the immigrant with the same name. He married Marie Roussin.",
+      "alias": "",
+      "inferred": [
+        "pierreTSr",
+        "ozanne"
+      ]
+    },
+    "marRous": {
+      "name": "Marie Roussin",
+      "parents": [
+        "nicRous",
+        "madParad"
+      ],
+      "place": "Château-Richer",
+      "born": "",
+      "died": "",
+      "story": "Baptized November 25, 1669. The compilation calls her Marie-Madeleine but notes the registers use Marie.",
+      "alias": "",
+      "inferred": [
+        "nicRous",
+        "madParad"
+      ]
+    },
+    "pierreTSr": {
+      "name": "Pierre Tremblay",
+      "parents": [
+        "philibert",
+        "coignet"
+      ],
+      "place": "Québec",
+      "born": "",
+      "died": "",
+      "story": "Married Ozanne Achon in 1657. His son Pierre married Marie Roussin in 1685.",
+      "alias": "",
+      "inferred": [
+        "philibert",
+        "coignet"
+      ]
+    },
+    "ozanne": {
+      "name": "Ozanne Achon",
+      "parents": [
+        "jeanAch",
+        "helReg"
+      ],
+      "place": "Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "jeanAch",
+        "helReg"
+      ]
+    },
+    "philibert": {
+      "name": "Philibert Tremblay",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "coignet": {
+      "name": "Jeanne Coignet",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "jeanAch": {
+      "name": "Jean Achon",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "helReg": {
+      "name": "Hélène Regnaud",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "nicRous": {
+      "name": "Nicolas Roussin",
+      "parents": [
+        "jeanRous",
+        "madGig"
+      ],
+      "place": "",
+      "born": "1635",
+      "died": "1697",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "jeanRous",
+        "madGig"
+      ]
+    },
+    "madParad": {
+      "name": "Madeleine Paradis",
+      "parents": [
+        "pierreParad",
+        "barbeG"
+      ],
+      "place": "Québec",
+      "born": "",
+      "died": "",
+      "story": "Baptized July 3, 1653. Her burial on November 29, 1669 followed her daughter’s baptism by four days.",
+      "alias": "",
+      "inferred": [
+        "pierreParad",
+        "barbeG"
+      ]
+    },
+    "jeanRous": {
+      "name": "Jean Roussin",
+      "parents": [
+        "pierreRous",
+        "jeanneNye"
+      ],
+      "place": "Tourouvre",
+      "born": "1597",
+      "died": "",
+      "story": "A cooper. Nicolas belongs to his marriage with Madeleine Giguère.",
+      "alias": "",
+      "inferred": [
+        "pierreRous",
+        "jeanneNye"
+      ]
+    },
+    "madGig": {
+      "name": "Madeleine Giguère",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "pierreRous": {
+      "name": "Pierre Roussin",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "jeanneNye": {
+      "name": "Jeanne Nyeulle",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "pierreParad": {
+      "name": "Pierre Paradis",
+      "parents": [
+        "jacParad",
+        "micPelle"
+      ],
+      "place": "Mortagne-au-Perche",
+      "born": "",
+      "died": "",
+      "story": "Baptized July 20, 1604. Married Barbe Guyon in 1632.",
+      "alias": "",
+      "inferred": [
+        "jacParad",
+        "micPelle"
+      ]
+    },
+    "jacParad": {
+      "name": "Jacques Paradis",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "micPelle": {
+      "name": "Michelle Pellé",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "barbeG": {
+      "name": "Barbe Guyon",
+      "parents": [
+        "jeanGuy",
+        "mathRobin"
+      ],
+      "place": "Mortagne-au-Perche",
+      "born": "",
+      "died": "1700-11-27",
+      "story": "Baptized April 19, 1617. She and Pierre Paradis joined the Guyon family in New France.",
+      "alias": "",
+      "inferred": [
+        "jeanGuy",
+        "mathRobin"
+      ]
+    },
+    "jeanGuy": {
+      "name": "Jean Guyon",
+      "parents": [
+        "jacGuy",
+        "marHuet"
+      ],
+      "place": "Tourouvre",
+      "born": "",
+      "died": "1663-05-30",
+      "story": "Baptized September 18, 1592 at Saint-Aubin. A three-year contract signed with Robert Giffard in 1634 brought the mason to New France.",
+      "alias": "",
+      "inferred": [
+        "jacGuy",
+        "marHuet"
+      ]
+    },
+    "mathRobin": {
+      "name": "Mathurine Robin",
+      "parents": [
+        "eustRobin",
+        "mathAv"
+      ],
+      "place": "Mortagne-au-Perche",
+      "born": "",
+      "died": "1662-04-16",
+      "story": "",
+      "alias": "",
+      "inferred": [
+        "eustRobin",
+        "mathAv"
+      ]
+    },
+    "jacGuy": {
+      "name": "Jacques Guyon",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "marHuet": {
+      "name": "Marie Huet",
+      "parents": [],
+      "place": "Mortagne-au-Perche",
+      "born": "",
+      "died": "",
+      "story": "Buried February 26, 1626 according to the Guyon dossier.",
+      "alias": ""
+    },
+    "eustRobin": {
+      "name": "Eustache Robin",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
+      "alias": ""
+    },
+    "mathAv": {
+      "name": "Mathurine Avrard",
+      "parents": [],
+      "place": "",
+      "born": "",
+      "died": "",
+      "story": "",
       "alias": ""
     }
   },
@@ -1824,7 +3220,7 @@
         "sophiaL",
         "fj"
       ],
-      "note": "A January 31, 1875 marriage in Kankakee agrees with 25 years married on the census. Julia and Archie also match. The tree does not list Frank and cannot by itself establish that link.",
+      "note": "The January 31, 1875 marriage in Kankakee agrees with 25 years married on the census and David’s ledger. The full family listing includes Frank Jacob alongside Julia and Archie. The linked profile also names Josephine Catudal.",
       "url": "https://gw.geneanet.org/monartque?lang=en&n=lagesse&oc=4&p=david",
       "year": "1875",
       "quote": ""
@@ -1893,9 +3289,1124 @@
       "note": "The same notice used for Jean’s parents identifies her siblings William of Sharon and Betty Stanton of Chesterfield, as well as her two sons Robert A. and Richard W. It does not separately name William’s parents.",
       "quote": "",
       "url": "https://www.baue.com/obituaries/jean-kimpling"
+    },
+    {
+      "key": "frankBirth",
+      "title": "Frank’s middle name in two records",
+      "ids": [
+        "frank"
+      ],
+      "year": "1929",
+      "note": "The Missouri index spells the middle name Larwrence. The Jefferson Barracks record gives Lawrence in the veteran field and Jr. in the burial entry. Both give the same day of birth. Neither names his parents.",
+      "quote": "FRANK,LARWRENCE,STANTON,02/05/1929",
+      "url": "https://archive.org/details/Missouri_Birth_Index_-_1920-1929",
+      "kind": "Vital index",
+      "by": "Missouri · Reclaim The Records"
+    },
+    {
+      "key": "billBirth",
+      "title": "Father Bill and Jean in the birth index",
+      "ids": [
+        "bill",
+        "jean",
+        "betty"
+      ],
+      "year": "1931",
+      "note": "The dates match the obituaries of Father Bill and Jean Kimpling. A separate Elizabeth Ann Buehrle entry is a candidate for Betty. This statewide file contains no parent names, so her date remains unassigned.",
+      "quote": "WILLIAM,JOSEPH,STANTON,05/28/1931\nJEAN,LOUISE,BUEHRLE,07/19/1932",
+      "url": "https://archive.org/details/Missouri_Birth_Index_-_1930-1939",
+      "kind": "Vital index",
+      "by": "Missouri · Reclaim The Records"
+    },
+    {
+      "key": "brotherDeaths",
+      "title": "Frank and Bill, three months apart",
+      "ids": [
+        "frank",
+        "bill"
+      ],
+      "year": "2016",
+      "note": "Frank’s death date matches his VA entry. Bill’s date matches his obituary, which describes his brother Frank L. as recently deceased and identifies his sister-in-law and nieces. Jacob recognized the dates as plausible. These are index entries, not Frank’s obituary.",
+      "quote": "FRANK,L,STANTON,10/06/2016\nWILLIAM,JOSEPH,STANTON,01/18/2017",
+      "url": "https://archive.org/details/Missouri_Death_Index_-_2016-2019",
+      "kind": "Vital index",
+      "by": "Missouri · Reclaim The Records"
+    },
+    {
+      "key": "elderFrank",
+      "title": "The older Frank L. Stanton",
+      "ids": [
+        "fs",
+        "rose"
+      ],
+      "year": "1980",
+      "note": "The date matches the World War I Marine buried in section F, grave 698 with Rose. Their given names and Jr./Sr. pattern fit the family account. A notice naming Bill or Frank Jr. would connect the generations.",
+      "quote": "FRANK,L,STANTON,11/23/1980",
+      "url": "https://archive.org/details/Missouri_Death_Index_-_1980-1989",
+      "kind": "Vital index",
+      "by": "Missouri · Reclaim The Records"
+    },
+    {
+      "key": "roseDeaths",
+      "title": "Two Rose M. Stantons in Missouri",
+      "ids": [
+        "rose",
+        "fs"
+      ],
+      "year": "1991",
+      "note": "The December 1991 date matches the wife of Frank L. Stanton Sr. at Jefferson Barracks. A second person with the same name died in 1994. Neither line supplies the maiden name Haas.",
+      "quote": "ROSE,M,STANTON,12/09/1991\nROSE,M,STANTON,12/17/1994",
+      "url": "https://archive.org/details/Missouri_Death_Index_-_1990-1999",
+      "kind": "Vital index",
+      "by": "Missouri · Reclaim The Records"
+    },
+    {
+      "key": "stlRegisters",
+      "title": "Where to check the three birth households",
+      "ids": [
+        "fs",
+        "rose",
+        "will"
+      ],
+      "year": "",
+      "note": "If born in St. Louis City, check RBSL–11 under S for August 1897 (Frank), RBSL–14 under H for October 1903 (Rose Haas) and RBSL–14 and 15 under B for July 1903 through July 1904 (William Buehrle). Search later registrations too. These are candidate dates, and these rolls exclude St. Louis County. FamilySearch catalog 1062177.",
+      "quote": "",
+      "url": "https://www.slcl.org/research-learn/genealogy/st-louis-genealogy/birth-records/st-louis-city-record-births-1850-1910",
+      "kind": "Finding aid",
+      "by": "St. Louis County Library"
+    },
+    {
+      "key": "stlLookups",
+      "title": "Find the family death notices",
+      "ids": [
+        "frank",
+        "fs",
+        "rose",
+        "will"
+      ],
+      "year": "",
+      "note": "The library accepts an exact death date for obituary lookups on microfilm. Send one request at a time and wait for a reply. Check any named relatives against another document before adding parents.",
+      "quote": "",
+      "url": "https://www.slcl.org/lookups-other-services",
+      "kind": "Research guide",
+      "by": "St. Louis County Library"
+    },
+    {
+      "key": "clanHome",
+      "title": "Bob and Dee’s wedding",
+      "ids": [
+        "bob",
+        "odie"
+      ],
+      "year": "1946",
+      "note": "The family identifies Francis Robert LaGesse and Odelia Kathryn Schroer in this wedding portrait. Their descendants collected photographs, accounts, journals, films and a recording across more than a century.",
+      "url": "https://lagesse.net/",
+      "kind": "Wedding photograph",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": "",
+      "image": "assets/bob-dee-wedding.jpg"
+    },
+    {
+      "key": "clanPhoto",
+      "title": "A family wedding in 2012",
+      "ids": [
+        "mary",
+        "bob",
+        "odie"
+      ],
+      "year": "2012",
+      "note": "The family site labels the photograph as Mary Beth and Andy’s wedding in its filename. The clan now counts more than thirty descendants. No individual identifications have been guessed.",
+      "url": "https://lagesse.net/",
+      "kind": "Family photograph",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": "",
+      "image": "assets/clan-2012.jpg"
+    },
+    {
+      "key": "clanFilms",
+      "title": "Family photographs and Bob’s films",
+      "ids": [
+        "bob",
+        "odie"
+      ],
+      "year": "",
+      "note": "The shared album includes family photographs and transfers of Bob’s 8 mm films. The public album displays dates from 1926 to 2021. Follow the original link for additions.",
+      "url": "https://photos.app.goo.gl/nXfs65hYLomN8hXR6",
+      "kind": "Photo and film album",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": ""
+    },
+    {
+      "key": "clanJake",
+      "title": "Jake tells a story",
+      "ids": [
+        "fj",
+        "bob",
+        "odie",
+        "barb",
+        "robert"
+      ],
+      "year": "1968",
+      "note": "Bob recorded his father Jake. The family also identifies Bob, Dee, Barb and Robert on this recording. Listen in the original Drive player.",
+      "url": "https://drive.google.com/file/d/1JjwqgwxCvmaY_a4VBTxXYTCKhaq6xcFH/view?usp=sharing",
+      "kind": "Audio recording",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": ""
+    },
+    {
+      "key": "clanBook",
+      "title": "Illigitimi Non Carborundum",
+      "ids": [
+        "bob",
+        "odie"
+      ],
+      "year": "2006",
+      "note": "For Bob and Dee’s 60th anniversary the family gathered stories in a paperback. The link is a book listing. No claims here rely on unseen pages.",
+      "url": "https://www.amazon.com/Illigitimi-Non-Carborundum-LaGesse-History/dp/B08QLQ5MGF",
+      "kind": "Anniversary book",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": "",
+      "image": "assets/clan-book.png"
+    },
+    {
+      "key": "clanVolumes",
+      "title": "David III’s ledger collection",
+      "ids": [
+        "davidL",
+        "sophiaL"
+      ],
+      "year": "",
+      "note": "Seven PDFs include the family introduction and six books of accounts, with scans, transcriptions and later annotations. Different books overlap in time.",
+      "url": "https://drive.google.com/drive/folders/15du3M7PcBoX1jpV-smUFfXJWi0ThwKcl?usp=sharing",
+      "kind": "Family collection",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": ""
+    },
+    {
+      "key": "clanDiaries",
+      "title": "Dee’s five-year journals",
+      "ids": [
+        "odie",
+        "bob"
+      ],
+      "year": "1969",
+      "note": "Dee recorded family life in brief daily entries. Each spread pairs calendar dates across five years. Four files are listed, with a gap between the volumes labeled 1974–78 and 1984–88.",
+      "url": "https://drive.google.com/drive/folders/0B8faKofvl3lObEpKd3pTeUZTU2M?resourcekey=0-z8Ew1DeNx56HnaEWo90hlw&usp=sharing",
+      "kind": "Family collection",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": ""
+    },
+    {
+      "key": "deeJournal0",
+      "title": "Dee’s journal · 1969–1973",
+      "ids": [
+        "odie",
+        "bob",
+        "josephine"
+      ],
+      "year": "1969",
+      "note": "186 pages. On PDF pages 89–90, the 1971 entries for June 22–25 describe a call at 3 a.m. about Grandma L., travel, a rosary and a funeral. The timing fits Josephine’s June 21 death in the Plainville index. The diary does not spell out her name.",
+      "url": "https://drive.google.com/file/d/0B9V4uy70qTeVQVozOUlLSDlhNjQ/view?resourcekey=0-j5sEbQkFJcOwDH7eEnKMZQ",
+      "kind": "Journal",
+      "by": "Odelia Kathryn LaGesse",
+      "quote": ""
+    },
+    {
+      "key": "deeJournal1",
+      "title": "Dee’s journal · 1974–1978",
+      "ids": [
+        "odie",
+        "bob"
+      ],
+      "year": "1974",
+      "note": "The available file has only 18 scanned pages. The last spread shows January 30 and 31. The volume label does not imply complete coverage.",
+      "url": "https://drive.google.com/file/d/13ydUYju4DWamPyQU5k6ZcXI3ZqXOnWid/view",
+      "kind": "Journal",
+      "by": "Odelia Kathryn LaGesse",
+      "quote": ""
+    },
+    {
+      "key": "deeJournal2",
+      "title": "Dee’s journal · 1984–1988",
+      "ids": [
+        "odie",
+        "bob"
+      ],
+      "year": "1984",
+      "note": "186 scanned pages. The spread on PDF page 90 shows June 24 and 25. Follow the year down the page to compare entries.",
+      "url": "https://drive.google.com/file/d/0B8faKofvl3lOV1drZVU5V3FWNnM/view?resourcekey=0-Ai0Vv99BzovHy1K_E8uNbg",
+      "kind": "Journal",
+      "by": "Odelia Kathryn LaGesse",
+      "quote": ""
+    },
+    {
+      "key": "deeJournal3",
+      "title": "Dee’s journal · 1989–1993",
+      "ids": [
+        "odie",
+        "bob"
+      ],
+      "year": "1989",
+      "note": "186 scanned pages. The spread on PDF page 90 shows June 24 and 25 across the five years. Some days are blank.",
+      "url": "https://drive.google.com/file/d/0B9V4uy70qTeVdWtsZUwwc2xPV1E/view?resourcekey=0-kKZYJY6WdKsE3nh5YXrX-w",
+      "kind": "Journal",
+      "by": "Odelia Kathryn LaGesse",
+      "quote": ""
+    },
+    {
+      "key": "ledger1",
+      "title": "Three Davids, from Québec to Kansas",
+      "ids": [
+        "davidL",
+        "sophiaL",
+        "davidII",
+        "rosalieHubert",
+        "davidI",
+        "margDumas",
+        "domDages",
+        "angesHoule",
+        "ameliaL",
+        "ponton",
+        "jeanGood",
+        "roseCloud"
+      ],
+      "year": "1822",
+      "note": "David I married Marguerite Dumas on February 18, 1822. Their farm was near present-day Larry Power Road in Illinois. A winter journey by dogsled and an encounter with wolves are family lore. David II and Rosalie settled in L’Erable. The introduction puts David III’s move in 1881, a year later than the travel ledger.",
+      "url": "https://drive.google.com/file/d/1PKYv5UN6J94kO7kGPjs2mbgBdvj4jD7n/view",
+      "kind": "Family introduction",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": "",
+      "image": "assets/ledgers-intro.jpg",
+      "event": "1822-02-18"
+    },
+    {
+      "key": "ledger2",
+      "title": "Work, dances and a violin",
+      "ids": [
+        "davidL"
+      ],
+      "year": "1866",
+      "note": "The opening dates the book to January 1870. The contents reach back to the 1860s. On page 16 the editor describes David playing violin at local dances in 1877–78.",
+      "url": "https://drive.google.com/file/d/13Ldo-LPf9PSV-yNUGqSjVQpZNf-_P0lk/view",
+      "kind": "Ledger",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": ""
+    },
+    {
+      "key": "ledger3",
+      "title": "Days worked for J. Mount",
+      "ids": [
+        "davidL"
+      ],
+      "year": "1872",
+      "note": "A small account book records wages, corn cultivation and balances. Some transactions run beyond the years on its cover.",
+      "url": "https://drive.google.com/file/d/1H4o2T5KgWk2STdarE0g1zhW2GX4kAA7b/view",
+      "kind": "Ledger",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": ""
+    },
+    {
+      "key": "ledger4",
+      "title": "Five dollars for the priest",
+      "ids": [
+        "davidL",
+        "sophiaL",
+        "emilieL"
+      ],
+      "year": "1875",
+      "note": "Page 38 records the January 31 wedding expense. Page 48 identifies the first child, Marie Emilie, born November 26, 1875. The file is labeled 1872.",
+      "url": "https://drive.google.com/file/d/1ENFJXJTr6psmahEx99dkXArmRlwToRWP/view",
+      "kind": "Ledger",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": "",
+      "event": "1875-01-31"
+    },
+    {
+      "key": "ledger5",
+      "title": "Preparing to leave Illinois",
+      "ids": [
+        "davidL",
+        "sophiaL"
+      ],
+      "year": "1878",
+      "note": "David calls himself Jr. in this volume. Look at pages 28 and 38 for a Kansas ticket, the move and notes on scouting the route.",
+      "url": "https://drive.google.com/file/d/1ZmK0xaO2kN_94wnJozdQ0oeLSqRoMXDn/view",
+      "kind": "Ledger",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": ""
+    },
+    {
+      "key": "ledger6",
+      "title": "The horses at St. Mary",
+      "ids": [
+        "davidL"
+      ],
+      "year": "1878",
+      "note": "This six-page March ledger records horses, their ages and weights at St. Mary, the earlier name for Beaverville.",
+      "url": "https://drive.google.com/file/d/1UjEmT95LqKGqH5OCA266hP-0HQwAqr6h/view",
+      "kind": "Ledger",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": ""
+    },
+    {
+      "key": "ledger7",
+      "title": "579 miles by covered wagon",
+      "ids": [
+        "davidL",
+        "sophiaL",
+        "ameliaL",
+        "ponton",
+        "davidIV",
+        "juliaL"
+      ],
+      "year": "1880",
+      "note": "Pages 1–3 follow the wagon from Ashkum across the Mississippi at Keokuk to Clifton on October 12. The annotation counts 37 days. Page 8 records the loss of young David. Page 43 connects Julia’s birth to a three-dollar bill and six diaper pins.",
+      "url": "https://drive.google.com/file/d/1iFZzroQFL1xoEXFmRftRVOVt8lC6WcBr/view",
+      "kind": "Ledger",
+      "by": "The Bob & Dee LaGesse Clan",
+      "quote": "",
+      "image": "assets/ledger-road.jpg"
+    },
+    {
+      "key": "dagVariant",
+      "title": "From LaGesse to Dagesse",
+      "ids": [
+        "davidI",
+        "margDumas",
+        "davidII",
+        "domDages",
+        "angesHoule"
+      ],
+      "year": "1822",
+      "note": "The couple, marriage day and son born in 1824 match the family introduction. This tree uses Dagesse dit Lagesse and places the marriage at Saint-Philippe. It gives August instead of April for David’s birth.",
+      "url": "https://gw.geneanet.org/monartque?lang=en&n=dagesse+dit+lagesse&p=david",
+      "kind": "Compiled genealogy",
+      "by": "Geneanet · monartque",
+      "quote": ""
+    },
+    {
+      "key": "dag1784",
+      "title": "The signature J Dagest",
+      "ids": [
+        "domDages",
+        "angesHoule",
+        "jeanDages",
+        "anneDou",
+        "joeHoude",
+        "angesBiss"
+      ],
+      "year": "1784",
+      "note": "The La Prairie marriage transcription names both sets of parents. The groom’s father signs as Dagest. The bride’s surname appears as Houll. The compiler cites the 1755–1786 parish register, image 582. The original image has not been inspected.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Dagesse_Dominique&pid=1422103",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1784-07-12"
+    },
+    {
+      "key": "dag1758",
+      "title": "A soldier from Béarn",
+      "ids": [
+        "jeanDages",
+        "anneDou",
+        "antoineDages",
+        "jeanneC",
+        "domDages",
+        "reneDou",
+        "marieDem"
+      ],
+      "year": "1758",
+      "note": "This Montréal marriage profile names both sets of parents. It lists Dominique with his exact birth date and spouse, linking the soldier to the 1784 marriage. It cites PRDH for the immigrant’s origins.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Dagesse_Jean&pid=22403",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1758-01-16"
+    },
+    {
+      "key": "dagert",
+      "title": "A second spelling in Sauvelade",
+      "ids": [
+        "jeanDages",
+        "anneDou",
+        "antoineDages",
+        "jeanneC"
+      ],
+      "year": "1758",
+      "note": "The Dagert profile matches Jean’s spouse, marriage date, place of origin and death date. It agrees on Jeanne Cortedouat. The two trees may share an underlying source.",
+      "url": "https://ancestors.familysearch.org/en/KPW4-7PY/jean-baptiste-dagert-1722-1800",
+      "kind": "Compiled genealogy",
+      "by": "FamilySearch · KPW4-7PY",
+      "quote": ""
+    },
+    {
+      "key": "dou1732",
+      "title": "Anne’s parents in Montréal",
+      "ids": [
+        "anneDou",
+        "reneDou",
+        "marieDem",
+        "robertDem",
+        "madJette",
+        "reneSr",
+        "louiseF"
+      ],
+      "year": "1732",
+      "note": "The children include Anne, born December 6, 1735, with Jean Dagesse as husband. The couple’s parents are recorded above the marriage.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Demers_Marie-Anne&pid=94490",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1732-06-16"
+    },
+    {
+      "key": "dem1694",
+      "title": "The Demers and Jetté families",
+      "ids": [
+        "robertDem",
+        "madJette",
+        "andreDem",
+        "chefMarie",
+        "urbainJ",
+        "cathCharles",
+        "marieDem"
+      ],
+      "year": "1694",
+      "note": "Marie-Anne’s birth and spouse René Douillard distinguish her among the children. Both sets of parents are listed for Robert and Madeleine.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Demers_Robert&pid=29970",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1694-04-26"
+    },
+    {
+      "key": "dem1654",
+      "title": "Notre-Dame de Montréal",
+      "ids": [
+        "andreDem",
+        "chefMarie",
+        "jeanDum",
+        "barbem",
+        "chefJean",
+        "margG",
+        "robertDem"
+      ],
+      "year": "1654",
+      "note": "This family list ties Robert, born January 11, 1671, to Madeleine Jetté. Fichier Origine confirms the marriage of André and Marie and gives the French parish references.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Demers_Andre&pid=45702",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1654-01-07"
+    },
+    {
+      "key": "dieppe1628",
+      "title": "A baptism in Dieppe",
+      "ids": [
+        "andreDem",
+        "jeanDum",
+        "barbem",
+        "chefMarie"
+      ],
+      "year": "1628",
+      "note": "The Saint-Jacques baptism is dated February 3. Fichier Origine identifies André’s parents, the 1653 marriage contract and his 1654 wedding to Marie Chefdeville. The mother’s surname also appears as Maugis.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/dumets/-dumay/-demers-1",
+      "kind": "Baptism register",
+      "by": "Fichier Origine · 241202",
+      "quote": "",
+      "image": "assets/dumets-1628.jpg",
+      "event": "1628-02-03"
+    },
+    {
+      "key": "oise1618",
+      "title": "A wedding in the Oise",
+      "ids": [
+        "chefMarie",
+        "chefJean",
+        "margG",
+        "andreDem"
+      ],
+      "year": "1618",
+      "note": "The Saint-Denis register at Villers-sous-Saint-Leu places Jean and Marguerite’s marriage on November 25. The migrant profile links Marie’s baptism there in 1631 to her 1654 marriage in Montréal.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/chefdeville",
+      "kind": "Migration register",
+      "by": "Fichier Origine",
+      "quote": "",
+      "event": "1618-11-25"
+    },
+    {
+      "key": "hou1765",
+      "title": "Two generations of Marie des Anges",
+      "ids": [
+        "joeHoude",
+        "angesBiss",
+        "angesHoule",
+        "pierreH",
+        "francoiseD",
+        "jbBiss",
+        "anneMeun"
+      ],
+      "year": "1765",
+      "note": "The St-Joseph de Chambly marriage is cited on folio 168. The daughter born about 1766 is listed with spouse Dominique Dagesse. Mother and daughter shared a given name.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Houde_Joseph&pid=1183764",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1765-10-28"
+    },
+    {
+      "key": "biss1744",
+      "title": "Bissonnette and Meunier in La Prairie",
+      "ids": [
+        "jbBiss",
+        "anneMeun",
+        "angesBiss",
+        "alexBiss",
+        "genSen",
+        "gervaisM",
+        "cathDavid"
+      ],
+      "year": "1744",
+      "note": "The family listing pairs a daughter born October 10, 1745 with Joseph Houde. It names Jean-Baptiste and Anne’s parents. Anne’s additional given names remain uncertain.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Bissonnette_Jean-Baptiste&pid=22389",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1744-10-02"
+    },
+    {
+      "key": "hou1733",
+      "title": "Joseph’s parents in Sainte-Croix",
+      "ids": [
+        "pierreH",
+        "francoiseD",
+        "joeHoude",
+        "claudeH",
+        "madLem",
+        "frDub",
+        "anneLam"
+      ],
+      "year": "1733",
+      "note": "Joseph’s birth, death and marriage to Marie des Anges Bissonnette match the Chambly family. This is Pierre’s marriage to Françoise, before his later union with Marie-Anne Lemay.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Dubois_Marie-Francoise&pid=49686",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1733-07-06"
+    },
+    {
+      "key": "hou1696",
+      "title": "Claude and Marie-Madeleine",
+      "ids": [
+        "claudeH",
+        "madLem",
+        "pierreH",
+        "louisH",
+        "madBou",
+        "michelLem",
+        "michelleO"
+      ],
+      "year": "1696",
+      "note": "The pair married before March 31, 1696. No precise wedding date is assigned. Their son Pierre is identified by his January 1704 birth and spouse Françoise Dubois.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Houde_Claude&pid=36895",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": ""
+    },
+    {
+      "key": "lem1677",
+      "title": "Two sisters named Madeleine",
+      "ids": [
+        "michelLem",
+        "michelleO",
+        "madLem",
+        "frLem",
+        "gaschet",
+        "pierreO",
+        "antBon"
+      ],
+      "year": "1677",
+      "note": "The list distinguishes the daughter of Michelle Ouinville, married to Claude Houde, from the older daughter of Marie Duteau, married to Louis Houde. The profile names the four parents of the 1677 couple.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Lemay_Michel&pid=3710",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1677-04-12"
+    },
+    {
+      "key": "hou1655",
+      "title": "A wedding at Marin Boucher’s home",
+      "ids": [
+        "louisH",
+        "madBou",
+        "claudeH",
+        "noelH",
+        "anneLef",
+        "marinBou",
+        "perrine"
+      ],
+      "year": "1655",
+      "note": "The Québec marriage entry is described as taking place at Marin’s house. Son Claude is listed with the July 1671 birth and spouse Marie-Madeleine Lemay.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Houde_Louis&pid=5622",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1655-01-12"
+    },
+    {
+      "key": "perche",
+      "title": "The Boucher and Mallet family",
+      "ids": [
+        "perrine",
+        "marinBou",
+        "madBou",
+        "pierreMal",
+        "jacLiger"
+      ],
+      "year": "1630",
+      "note": "The couple had married by August 1630. Madeleine appears with Louis Houde. This compilation names Pierre Mallet and Jacqueline Liger as Perrine’s parents without giving a primary record for that link. Treat that last generation as provisional.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Mallet_Perrine&pid=777",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": ""
+    },
+    {
+      "key": "mortagne1611",
+      "title": "Marin’s first marriage in the Perche",
+      "ids": [
+        "marinBou",
+        "perrine",
+        "madBou"
+      ],
+      "year": "1611",
+      "note": "The scans show Marin Boucher’s marriage to Julienne Baril on February 7, 1611 and her burial in 1627. The migrant register identifies Perrine Mallet as his second wife. The line to Madeleine runs through Perrine. These scans document the first marriage only.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/boucher",
+      "kind": "Parish register",
+      "by": "Fichier Origine · 240491 · Nico Lefrançois",
+      "quote": "",
+      "event": "1611-02-07",
+      "image": "assets/boucher-1611.jpg"
+    },
+    {
+      "key": "jakeBridge",
+      "title": "Jake’s parents and his wife in one entry",
+      "ids": [
+        "fj",
+        "davidL",
+        "sophiaL",
+        "josephine",
+        "juliaL",
+        "archieL",
+        "emmaL",
+        "edwardL",
+        "davidIV",
+        "jeanGood",
+        "roseCloud",
+        "emilieL"
+      ],
+      "year": "1893",
+      "note": "The profile pairs Frank Jacob LaGesse with Josephine Catudal and names David and Sophia Valcourt. It matches the draft birth date and county, the Clyde siblings and the month of the 1980 Plainville newspaper listing. Its nine children of David and Sophia fit the census count of nine births. The profile does not resolve every child’s fate. This is a compilation, not a birth certificate.",
+      "url": "https://gw.geneanet.org/monartque?lang=en&n=lagesse&p=frank+jacob",
+      "kind": "Compiled genealogy",
+      "by": "Geneanet · monartque",
+      "quote": "",
+      "event": "1893-02-10"
+    },
+    {
+      "key": "sophieOrigin",
+      "title": "Where was Sophie born?",
+      "ids": [
+        "sophiaL",
+        "davidL",
+        "fj"
+      ],
+      "year": "1875",
+      "note": "The marriage date and names agree with the ledger. Geneanet gives Illinois for Sophie’s birthplace. The 1900 schedule gives French Canada. Both give July 1852. Her place of birth remains open.",
+      "url": "https://gw.geneanet.org/monartque?lang=en&n=valcourt&p=sophia",
+      "kind": "Compiled genealogy",
+      "by": "Geneanet · monartque",
+      "quote": "",
+      "event": "1875-01-31"
+    },
+    {
+      "key": "henry1849",
+      "title": "Henryville to L’Erable",
+      "ids": [
+        "davidII",
+        "rosalieHubert",
+        "davidL",
+        "ameliaL",
+        "davidI",
+        "margDumas"
+      ],
+      "year": "1849",
+      "note": "The compiled entry gives September 25 in Henryville for the 1849 marriage in the family history. The November 5, 1824 birth, parents, spouse and children David and Amelia match the family introduction. The list of children is shorter than the ten reported there.",
+      "url": "https://gw.geneanet.org/monartque?lang=en&n=dagesse+dit+lagesse&p=david+pierre",
+      "kind": "Compiled genealogy",
+      "by": "Geneanet · monartque",
+      "quote": "",
+      "event": "1849-09-25"
+    },
+    {
+      "key": "marg1822",
+      "title": "Marguerite’s side of the 1822 marriage",
+      "ids": [
+        "margDumas",
+        "davidI",
+        "nicDumas",
+        "julieT",
+        "domDages",
+        "angesHoule"
+      ],
+      "year": "1822",
+      "note": "The February 18 marriage matches the family introduction by day and couple. This entry gives both sets of parents, including Dominique Dagesse and Marie Desanges Houle. It estimates David’s birth around 1800. The family’s 1797 date is retained.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Dumas_Marguerite&pid=1764176",
+      "kind": "Compiled genealogy",
+      "by": "Fichier Origine",
+      "quote": ""
+    },
+    {
+      "key": "dumas1803",
+      "title": "The Dumas household at L’Acadie",
+      "ids": [
+        "nicDumas",
+        "julieT",
+        "margDumas",
+        "denT",
+        "remMarie",
+        "etDumas",
+        "mjPied"
+      ],
+      "year": "1803",
+      "note": "The daughter born October 25, 1805 is listed with spouse David Dagesse. The parent table connects Nicolas to the Dumas and Piedalue families and Julie to Tremblay and Rémillard.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Dumas_Nicolas&pid=1764172",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1803-01-10"
+    },
+    {
+      "key": "dumas1764",
+      "title": "The Dumas marriage in Chambly",
+      "ids": [
+        "etDumas",
+        "mjPied",
+        "etDSr",
+        "felChaine",
+        "julienP",
+        "felBou",
+        "nicDumas"
+      ],
+      "year": "1764",
+      "note": "The family list includes Nicolas, born in 1780, with spouse Julie Tremblay. The profile provides the two parent couples.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Dumas_Etienne-Joseph&pid=187426",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1764-10-09"
+    },
+    {
+      "key": "den1776",
+      "title": "Julie’s parents at Saint-Philippe",
+      "ids": [
+        "denT",
+        "remMarie",
+        "julieT",
+        "laT",
+        "ursSim",
+        "jmRem",
+        "clothDen"
+      ],
+      "year": "1776",
+      "note": "The listing for Julie matches her birth, death and husband Nicolas Dumas. Her father’s family leads to Charlevoix.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Tremblay_Denis&pid=39668",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1776-06-03"
+    },
+    {
+      "key": "louis1739",
+      "title": "Petite-Rivière-Saint-François",
+      "ids": [
+        "laT",
+        "ursSim",
+        "denT",
+        "louT",
+        "madBonneau",
+        "etSim",
+        "rosBouch"
+      ],
+      "year": "1739",
+      "note": "Denis appears with the August 1753 birth, November 1834 death and wife Marie-Josèphe Rémillard.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Tremblay_Louis-Andre&pid=873847",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1739-11-16"
+    },
+    {
+      "key": "urs1695",
+      "title": "Ursule’s parents in Charlevoix",
+      "ids": [
+        "etSim",
+        "rosBouch",
+        "ursSim",
+        "noelS",
+        "madRac",
+        "clauB",
+        "louG"
+      ],
+      "year": "1695",
+      "note": "The children include Ursule, born January 7, 1717, married to Louis-André Tremblay. The profile identifies both sets of grandparents.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Simard_Etienne&pid=1533",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1695-11-22"
+    },
+    {
+      "key": "louis1716",
+      "title": "Two generations named Louis",
+      "ids": [
+        "louT",
+        "madBonneau",
+        "laT",
+        "pierreT",
+        "marRous",
+        "joeBon",
+        "madDuch"
+      ],
+      "year": "1716",
+      "note": "The Baie-Saint-Paul couple’s son Louis-André is identified by his 1717 birth and spouse Ursule Simard.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Tremblay_Louis&pid=1363",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1716-06-25"
+    },
+    {
+      "key": "pierre1685",
+      "title": "Marie Roussin at L’Ange-Gardien",
+      "ids": [
+        "pierreT",
+        "marRous",
+        "louT",
+        "nicRous",
+        "madParad",
+        "pierreTSr",
+        "ozanne"
+      ],
+      "year": "1685",
+      "note": "The family list pairs Louis with Madeleine Bonneau and gives his February 1695 birth. The groom Pierre was the son of another Pierre and Ozanne Achon.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Roussin_Marie-Madeleine&pid=1335",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1685-11-15"
+    },
+    {
+      "key": "pierre1657",
+      "title": "Father and son named Pierre",
+      "ids": [
+        "pierreTSr",
+        "ozanne",
+        "pierreT",
+        "philibert",
+        "coignet",
+        "jeanAch",
+        "helReg"
+      ],
+      "year": "1657",
+      "note": "The couple married at Notre-Dame in Québec. Their son Pierre, born August 10, 1660, is listed with Marie-Madeleine Roussin.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Tremblay_Pierre&pid=1214",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1657-10-02"
+    },
+    {
+      "key": "immigrantT",
+      "title": "The elder Pierre in New France",
+      "ids": [
+        "pierreTSr",
+        "ozanne",
+        "philibert",
+        "coignet"
+      ],
+      "year": "1657",
+      "note": "Fichier Origine matches the Québec wedding day, Ozanne Achon and Pierre’s parents, recording several spellings of Jeanne’s name.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/tremblay",
+      "kind": "Compiled genealogy",
+      "by": "Fichier Origine",
+      "quote": ""
+    },
+    {
+      "key": "paradis1667",
+      "title": "Four days in November",
+      "ids": [
+        "madParad",
+        "nicRous",
+        "marRous",
+        "jeanRous",
+        "madGig",
+        "pierreParad",
+        "barbeG"
+      ],
+      "year": "1667",
+      "note": "The compilation cites a November 28 contract with notary Vachon. Marie’s baptism on November 25, 1669 and her mother’s burial on November 29 help distinguish the generations. The mother’s death date is not given.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Paradis_Madeleine&pid=5809",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": ""
+    },
+    {
+      "key": "rous1635",
+      "title": "The cooper’s son",
+      "ids": [
+        "jeanRous",
+        "madGig",
+        "nicRous",
+        "pierreRous",
+        "jeanneNye"
+      ],
+      "year": "1635",
+      "note": "Nicolas is identified with his spouse Madeleine Paradis and his parents Jean Roussin and Madeleine Giguère. Jean’s later marriage is shown separately.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Roussin_Jean&pid=4878",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": ""
+    },
+    {
+      "key": "barbe1632",
+      "title": "Barbe and Pierre in Mortagne",
+      "ids": [
+        "barbeG",
+        "pierreParad",
+        "madParad",
+        "jeanGuy",
+        "mathRobin",
+        "jacParad",
+        "micPelle"
+      ],
+      "year": "1632",
+      "note": "The daughter baptized July 3, 1653 is listed with Nicolas Roussin. The birth families of both spouses are recorded. Michelle’s surname also appears as LePelle.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Guyon_Barbe&pid=3543",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1632-02-11"
+    },
+    {
+      "key": "guyon1592",
+      "title": "Jean Guyon at Saint-Aubin",
+      "ids": [
+        "jeanGuy",
+        "jacGuy",
+        "marHuet",
+        "mathRobin"
+      ],
+      "year": "1592",
+      "note": "The Tourouvre baptism scan is cataloged under Guyon and Buisson. The migrant register names Jacques Guyon and Marie Huet and identifies Jean’s 1615 marriage to Mathurine Robin.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/guyon/-buisson-1",
+      "kind": "Parish register",
+      "by": "Fichier Origine",
+      "quote": "",
+      "event": "1592-09-18",
+      "image": "assets/guyon-1592.jpg"
+    },
+    {
+      "key": "paradis1604",
+      "title": "Pierre Paradis in the Perche",
+      "ids": [
+        "pierreParad",
+        "jacParad",
+        "micPelle",
+        "barbeG"
+      ],
+      "year": "1604",
+      "note": "The baptism and migration entry name Jacques Paradis and Michelle Pellé and connect Pierre to the February 1632 marriage.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/paradis-7",
+      "kind": "Parish register",
+      "by": "Fichier Origine",
+      "quote": "",
+      "event": "1604-07-20",
+      "image": "assets/paradis-1604.jpg"
+    },
+    {
+      "key": "guyon1617",
+      "title": "Barbe’s baptism in Mortagne",
+      "ids": [
+        "barbeG",
+        "jeanGuy",
+        "mathRobin",
+        "pierreParad"
+      ],
+      "year": "1617",
+      "note": "This baptism names Jean Guyon and Mathurine Robin. The migrant register links Barbe to Pierre Paradis by their 1632 marriage.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/guyon-1",
+      "kind": "Parish register",
+      "by": "Fichier Origine",
+      "quote": "",
+      "event": "1617-04-19",
+      "image": "assets/guyon-1617.jpg"
+    },
+    {
+      "key": "guyon1615",
+      "title": "Jean Guyon and Mathurine Robin",
+      "ids": [
+        "jeanGuy",
+        "mathRobin",
+        "jacGuy",
+        "marHuet",
+        "barbeG",
+        "eustRobin",
+        "mathAv"
+      ],
+      "year": "1615",
+      "note": "The family listing identifies Barbe by her baptism date and husband. It names the parents of both spouses at Saint-Jean in Mortagne-au-Perche.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Guyon_Jean&pid=3544",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "quote": "",
+      "event": "1615-06-02"
+    },
+    {
+      "key": "robinParents",
+      "title": "Mathurine’s parents",
+      "ids": [
+        "mathRobin",
+        "eustRobin",
+        "mathAv",
+        "jeanGuy"
+      ],
+      "year": "1615",
+      "note": "The Fichier Origine entry names Eustache Robin and Mathurine Avrard and pairs their daughter with Jean Guyon at the June 2 wedding.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/robin-3",
+      "kind": "Compiled genealogy",
+      "by": "Fichier Origine",
+      "quote": ""
+    },
+    {
+      "key": "contract1634",
+      "title": "A three-year contract for New France",
+      "ids": [
+        "jeanGuy",
+        "mathRobin",
+        "barbeG",
+        "marHuet"
+      ],
+      "year": "1634",
+      "note": "The dossier reproduces the baptism and marriage, then summarizes a contract with Robert Giffard recorded by Mathurin Roussel, Orne 4E125/12. It distinguishes the planned 1636 crossing for the family from a possible 1634 departure. Page two names Barbe and her husband.",
+      "url": "https://cdn.ca.yapla.com/company/CPYzTMIWcEgoOw4JBCqrGZfhP/crm/documents/241993-1793221196.pdf",
+      "kind": "Archival dossier",
+      "by": "Fichier Origine",
+      "quote": "",
+      "event": "1634-03-14",
+      "image": "assets/guyon-dossier.jpg"
     }
   ],
-  "edition": 4,
+  "edition": 6,
   "previousFields": {
     "bob": {
       "parents": [],
@@ -1941,5 +4452,35 @@
     "lena": {
       "died": ""
     }
-  }
+  },
+  "edition5Fields": {
+    "frank": {
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "bill": {
+      "alias": "Bill"
+    }
+  },
+  "edition6Fields": {
+    "davidL": {
+      "name": "David LaGesse",
+      "alias": "",
+      "born": "1850",
+      "parents": [],
+      "story": "Carpenter in Elk Township. The head’s first name is difficult to read. The identification as David rests on Sophia, their children Julia and Archie and the marriage duration."
+    },
+    "sophiaL": {
+      "alias": "",
+      "story": "The census gives July 1852 and French Canada. Valcourt comes from a compiled marriage entry and still needs confirmation in the original register."
+    },
+    "fj": {
+      "story": "The 1950 census records F. J., 57, as a grocery salesman. The search index expands his name to Francis Jacob. Jacob recognized Jake and Josephine’s family. A record naming Bob directly would add independent support.",
+      "born": "",
+      "died": "",
+      "alias": "Jake · F. J. · Francis Jacob"
+    }
+  },
+  "previousValcourtNote": "A January 31, 1875 marriage in Kankakee agrees with 25 years married on the census. Julia and Archie also match. The tree does not list Frank and cannot by itself establish that link."
 }

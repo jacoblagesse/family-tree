@@ -64,12 +64,18 @@ export function withResearch(saved, base) {
     ...structuredClone(base.people),
     ...structuredClone(saved.people),
   }
-  const changes = {
-    ...(saved.edition >= 2 ? {} : base.previousFields),
-    ...(saved.edition >= 3 ? {} : base.edition3Fields),
-    ...base.edition4Fields,
+  // A person may have corrections in multiple editions. Compare each
+  // field with its first bundled value after the user's last update.
+  const changes = new Map()
+  for (let edition = 2; edition <= base.edition; edition++) {
+    if (saved.edition >= edition) continue
+    const fields =
+      edition === 2 ? base.previousFields : base['edition' + edition + 'Fields']
+    for (const [id, values] of Object.entries(fields || {})) {
+      changes.set(id, { ...values, ...changes.get(id) })
+    }
   }
-  for (const [id, fields] of Object.entries(changes)) {
+  for (const [id, fields] of changes) {
     if (!saved.people[id]) continue
     for (const [key, old] of Object.entries(fields)) {
       if (JSON.stringify(people[id][key]) !== JSON.stringify(old)) continue
@@ -78,11 +84,23 @@ export function withResearch(saved, base) {
         people[id].inferred = base.people[id].inferred
     }
   }
+  const records = saved.records.map((r) =>
+    r.key === 'valcourt' &&
+    base.previousValcourtNote &&
+    r.note === base.previousValcourtNote
+      ? {
+          ...r,
+          note:
+            base.records.find((source) => source.key === 'valcourt')?.note ??
+            r.note,
+        }
+      : r,
+  )
   const keys = new Set(saved.records.map((r) => r.key))
   const additions = base.records.filter((r) => r.key && !keys.has(r.key))
   return {
     people,
-    records: [...saved.records, ...additions],
+    records: [...records, ...additions],
     edition: base.edition,
   }
 }
