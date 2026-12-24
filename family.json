@@ -1,0 +1,1676 @@
+{
+  "people": {
+    "jacob": {
+      "name": "Jacob LaGesse",
+      "parents": [
+        "david",
+        "laura"
+      ],
+      "place": "San Jose",
+      "story": "Jacob and his brother Shane started collecting these stories for Christmas.",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "shane": {
+      "name": "Shane LaGesse",
+      "parents": [
+        "david",
+        "laura"
+      ],
+      "place": "Virginia",
+      "story": "",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "david": {
+      "name": "David Alan LaGesse",
+      "parents": [
+        "bob",
+        "odie"
+      ],
+      "place": "St. Charles",
+      "story": "David grew up in a family of eight children. Family recollections also place the siblings in Denver and New York for a time.",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "laura": {
+      "name": "Laura Ann Stanton",
+      "parents": [
+        "frank",
+        "betty"
+      ],
+      "place": "St. Louis",
+      "story": "Laura and her sister Carol appear together in their uncle Bill’s obituary, which also names David LaGesse.",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "carol": {
+      "name": "Carol Stanton",
+      "parents": [
+        "frank",
+        "betty"
+      ],
+      "place": "St. Louis",
+      "story": "",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "bob": {
+      "name": "Francis Robert LaGesse",
+      "parents": [
+        "fj",
+        "josephine"
+      ],
+      "place": "Sarasota",
+      "story": "Known in the family as Bob. He served as a private first class in the US Army during World War II. He and Odelia are buried together in Section 7, Site 311. The Plainville index lists Robert Francis, born about 1922, with the given names reversed. Jacob recognized the Plainville family. This parentage rests on family testimony supported by the town index.",
+      "born": "1922-03-15",
+      "died": "2012-05-01",
+      "alias": "Bob"
+    },
+    "odie": {
+      "name": "Odelia Kathryn Schroer",
+      "parents": [
+        "george",
+        "louise"
+      ],
+      "place": "Sarasota",
+      "story": "Dee was the seventh of eleven children in the Meitl family register. It gives the same birth date as her VA record. Her sister Laura’s obituary calls her Dee LaGesse, the name Jacob remembers.",
+      "born": "1924-08-14",
+      "died": "2012-03-18",
+      "alias": "Dee · Odelia K. LaGesse"
+    },
+    "frank": {
+      "name": "Frank L. Stanton",
+      "parents": [
+        "fs",
+        "rose"
+      ],
+      "place": "St. Louis",
+      "story": "Bill’s obituary identifies Frank as his brother. Their shared parents are inferred from Bill’s family notice.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "inferred": [
+        "fs",
+        "rose"
+      ]
+    },
+    "betty": {
+      "name": "Elizabeth A. Buehrle",
+      "parents": [
+        "will",
+        "lena"
+      ],
+      "place": "Chesterfield",
+      "story": "Jean’s obituary calls her sister Elizabeth “Betty” Stanton. Bill’s obituary supplies the surname Buehrle.",
+      "born": "",
+      "died": "",
+      "alias": "Betty Stanton",
+      "inferred": [
+        "will",
+        "lena"
+      ]
+    },
+    "fs": {
+      "name": "Frank Stanton",
+      "parents": [],
+      "place": "St. Louis",
+      "story": "Named as Bill’s father. A separate record naming Frank L. as his son would confirm this branch.",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "rose": {
+      "name": "Rose Haas",
+      "parents": [],
+      "place": "St. Louis",
+      "story": "Bill’s obituary gives his mother’s birth surname as Haas.",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "will": {
+      "name": "William E. Buehrle",
+      "parents": [],
+      "place": "",
+      "story": "Named as Jean’s father in her obituary.",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "lena": {
+      "name": "Lena Epple",
+      "parents": [
+        "john",
+        "minnie"
+      ],
+      "place": "Ferguson",
+      "story": "Lena appears under her birth surname in the Ferguson history index, with the married initials W. E. Her brother’s obituary gives the names of their likely parents. A cemetery transcription places her in the same lot as John E. Epple.",
+      "born": "",
+      "died": "",
+      "alias": "Lena Buehrle",
+      "inferred": [
+        "john",
+        "minnie"
+      ]
+    },
+    "bill": {
+      "name": "William J. Stanton",
+      "parents": [
+        "fs",
+        "rose"
+      ],
+      "place": "St. Louis",
+      "story": "Bill grew up on the south side of St. Louis. Ordained in 1956, he spent six decades serving parishes across southern Missouri.",
+      "born": "1931-05-28",
+      "died": "2017-01-18",
+      "alias": "Bill"
+    },
+    "jean": {
+      "name": "Jean Louise Buehrle",
+      "parents": [
+        "will",
+        "lena"
+      ],
+      "place": "Chesterfield",
+      "story": "Jean Kimpling was the youngest of the Buehrle children.",
+      "born": "1932-07-19",
+      "died": "2024-05-24",
+      "alias": "Jean Kimpling"
+    },
+    "jackie": {
+      "name": "Jacqueline LaGesse",
+      "parents": [
+        "bob",
+        "odie"
+      ],
+      "place": "St. Charles",
+      "story": "",
+      "born": "",
+      "died": "",
+      "alias": "Jackie · Jacqueline Eilers"
+    },
+    "kathy": {
+      "name": "Kathleen LaGesse",
+      "parents": [
+        "bob",
+        "odie"
+      ],
+      "place": "St. Charles",
+      "story": "",
+      "born": "",
+      "died": "",
+      "alias": "Kathy · Kathleen Dobson"
+    },
+    "barb": {
+      "name": "Barbara LaGesse",
+      "parents": [
+        "bob",
+        "odie"
+      ],
+      "place": "St. Charles",
+      "story": "",
+      "born": "",
+      "died": "",
+      "alias": "Barbara Weber"
+    },
+    "robert": {
+      "name": "Robert LaGesse",
+      "parents": [
+        "bob",
+        "odie"
+      ],
+      "place": "St. Charles",
+      "story": "",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "rick": {
+      "name": "Richard LaGesse",
+      "parents": [
+        "bob",
+        "odie"
+      ],
+      "place": "St. Charles",
+      "story": "",
+      "born": "",
+      "died": "",
+      "alias": "Rick"
+    },
+    "kevin": {
+      "name": "Kevin LaGesse",
+      "parents": [
+        "bob",
+        "odie"
+      ],
+      "place": "St. Charles",
+      "story": "",
+      "born": "",
+      "died": "",
+      "alias": ""
+    },
+    "mary": {
+      "name": "Mary Elizabeth LaGesse",
+      "parents": [
+        "bob",
+        "odie"
+      ],
+      "place": "St. Charles",
+      "story": "Mary Beth, the youngest of eight, graduated from St. Charles High School. She spent about a decade in Colorado before settling in southwest Florida, where she worked as a bookkeeper.",
+      "born": "1964-10-21",
+      "died": "2024-11-22",
+      "alias": "Mary Beth Courtade"
+    },
+    "steph": {
+      "name": "Stephanie Lynne Dobson",
+      "parents": [
+        "kathy"
+      ],
+      "place": "Waukesha",
+      "story": "",
+      "born": "1984-06-22",
+      "died": "2023-01-14",
+      "alias": ""
+    },
+    "george": {
+      "name": "George Schroer",
+      "place": "Leoville",
+      "story": "George and Louise married in Leoville on August 3, 1909. The family register spells his name Schorer. The cemetery and his daughter Laura’s notice use Schroer.",
+      "born": "1883",
+      "died": "1943-11-30",
+      "alias": "",
+      "parents": []
+    },
+    "louise": {
+      "name": "Louise Meitl",
+      "place": "Leoville",
+      "story": "Born on the family farm in the Lund community of Decatur County, Kansas. The family portrait identifies her at the far left of the back row. She and George raised a family of eleven.",
+      "born": "1891-11-05",
+      "died": "1975-01-22",
+      "alias": "Louise Schroer",
+      "parents": [
+        "joseph",
+        "eve"
+      ]
+    },
+    "joseph": {
+      "name": "Joseph Meitl",
+      "place": "Leoville",
+      "story": "Joseph farmed near Oberlin and Dresden. His obituary describes an early move to Wisconsin and a later move to Kansas. His birth is disputed. The obituary says October 14, 1848 in Bavaria. A family account says October 17, 1846 in Kaltenbrunn, Bohemia. The cemetery gives 1848.",
+      "born": "",
+      "died": "1922-06-30",
+      "alias": "Joseph Meidl",
+      "parents": []
+    },
+    "eve": {
+      "name": "Eve Lunkenheimer",
+      "place": "Leoville",
+      "story": "Born in Peru, Illinois, Eve moved to Kansas as a child. She married Joseph Meitl on April 5, 1880. They settled in Decatur County with their first two children and eventually had ten.",
+      "born": "1860-01-03",
+      "died": "1938-12-08",
+      "alias": "Eve Meitl",
+      "parents": []
+    },
+    "theresa": {
+      "name": "Theresa Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1910-07-14",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "berls": {
+      "name": "Laura Mary Schroer",
+      "place": "Leoville",
+      "story": "Born near Leoville. Laura married Joseph Berls in 1932 and worked as a homemaker and nurse aide. Her obituary names Dee LaGesse among her surviving sisters.",
+      "born": "1913-06-10",
+      "died": "2003-04-20",
+      "alias": "Laura Mary Berls",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "rosina": {
+      "name": "Rosina Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1915-01-14",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "james": {
+      "name": "James Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1917-06-27",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "joe": {
+      "name": "Joseph George Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1920-10-04",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "albert": {
+      "name": "Albert Bernard Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1922-06-12",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "william": {
+      "name": "William Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1926-04-02",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "martin": {
+      "name": "George Martin Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1928-05-14",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "bernita": {
+      "name": "Bernita Louise Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1931-02-18",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "lawrence": {
+      "name": "Lawrence Robert Schroer",
+      "place": "Leoville",
+      "story": "Listed with Odelia in the family register under Louise Meitl. Leoville is the family connection. Individual birthplaces have not been established for all the children.",
+      "born": "1934-01-05",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "george",
+        "louise"
+      ]
+    },
+    "john": {
+      "name": "John E. Epple",
+      "place": "Ferguson",
+      "story": "John and his son founded a construction company in 1924. A John E. Epple was buried in Lena’s cemetery lot in December 1939. The register gives a burial date only.",
+      "born": "",
+      "died": "",
+      "alias": "John E. Epple Sr.",
+      "parents": []
+    },
+    "minnie": {
+      "name": "Wilhelmina Bangert",
+      "place": "Ferguson",
+      "story": "The Ferguson index records Minnie’s full first name and maiden surname. Her son’s obituary gives the names John E. and Minnie Epple.",
+      "born": "",
+      "died": "",
+      "alias": "Minnie Epple",
+      "parents": []
+    },
+    "builder": {
+      "name": "John A. Epple",
+      "place": "Ferguson",
+      "story": "Born in Ferguson, John later helped build the Memorial Union in Columbia. His obituary names sisters Elizabeth and Lena.",
+      "born": "1895",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "john",
+        "minnie"
+      ]
+    },
+    "fj": {
+      "name": "Francis J. LaGesse",
+      "place": "Plainville",
+      "story": "The 1950 census records F. J., 57, as a grocery salesman. The search index expands his name to Francis Jacob. Jacob recognized Jake and Josephine’s family. A record naming Bob directly would add independent support.",
+      "born": "",
+      "died": "",
+      "alias": "Jake · F. J. · Francis Jacob",
+      "parents": []
+    },
+    "josephine": {
+      "name": "Josephine M. Catudal",
+      "place": "Plainville",
+      "story": "A local biography names Josephine as the daughter of a Québec physician who settled in Kansas. Her obituary index supplies the married surname and date of death.",
+      "born": "",
+      "died": "1971-06-21",
+      "alias": "Josephine LaGesse · Josephine Marie Catudal",
+      "parents": [
+        "ulric",
+        "roseb"
+      ]
+    },
+    "ulric": {
+      "name": "Joseph Ulric Catudal",
+      "place": "Plainville",
+      "story": "Born in Saint-Cyprien, Québec. After studying medicine in Montréal, he came to Plainville in July 1885. He cared for families across western Kansas and helped establish a hospital in Hays.",
+      "born": "1860-11-14",
+      "died": "1941-01-07",
+      "alias": "Dr. J. U. Catudal · Joseph Narcisse Ulric",
+      "parents": [
+        "toussaint",
+        "marcelline"
+      ],
+      "inferred": [
+        "toussaint",
+        "marcelline"
+      ]
+    },
+    "roseb": {
+      "name": "Rose Berland",
+      "place": "Plainville",
+      "story": "Rose married Dr. Catudal in 1893. The local history distinguishes her from her sister Malvina, his first wife, and lists Josephine among Rose’s children.",
+      "born": "",
+      "died": "1963-03-24",
+      "alias": "Rose Ann Catudal",
+      "parents": []
+    },
+    "yvonne": {
+      "name": "Yvonne A. LaGesse",
+      "place": "Plainville",
+      "story": "The 1950 census lists Yvonne, 17, as F. J.’s daughter. Josephine is listed as his wife. The schedule defines relationships to the household head.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "fj",
+        "josephine"
+      ]
+    },
+    "arlene": {
+      "name": "Arlene R. LaGesse",
+      "place": "Plainville",
+      "story": "The Plainville index suggests a birth around 1924. The sibling link comes from family recollection together with the town index.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "fj",
+        "josephine"
+      ]
+    },
+    "bernard": {
+      "name": "Bernard J. LaGesse",
+      "place": "Plainville",
+      "story": "The Plainville index suggests a birth around 1927. The sibling link comes from family recollection together with the town index.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "fj",
+        "josephine"
+      ]
+    },
+    "theresaL": {
+      "name": "Theresa C. LaGesse",
+      "place": "Plainville",
+      "story": "The Plainville index suggests a birth around 1931. The sibling link comes from family recollection together with the town index.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "fj",
+        "josephine"
+      ]
+    },
+    "toussaint": {
+      "name": "Toussaint Catudal",
+      "place": "Napierville",
+      "story": "The Québec chart puts Joseph under Toussaint and Marcelline. It places Narcisse on a separate branch as Toussaint’s brother. Both branches used the name Narcisse.",
+      "born": "1823-12-28",
+      "died": "",
+      "alias": "Catudal dit St-Jean",
+      "parents": [
+        "j1794",
+        "plantier"
+      ],
+      "inferred": [
+        "j1794",
+        "plantier"
+      ]
+    },
+    "marcelline": {
+      "name": "Marcelline Poissant",
+      "place": "La Prairie",
+      "story": "Marcelline married Toussaint on February 4, 1856 at Saint-Philippe. Their son Joseph later settled in Kansas.",
+      "born": "1834-07-18",
+      "died": "",
+      "alias": "Marie Marcelline Poissant · Lasaline",
+      "parents": [
+        "alexis",
+        "perrier"
+      ],
+      "inferred": [
+        "alexis",
+        "perrier"
+      ]
+    },
+    "alexis": {
+      "name": "Alexis Poissant",
+      "place": "La Prairie",
+      "story": "Listed as Marcelline’s father in the compiled record for her marriage to Toussaint. La Prairie is their daughter’s birthplace.",
+      "born": "1801-12-20",
+      "died": "1885-03-07",
+      "alias": "",
+      "parents": []
+    },
+    "perrier": {
+      "name": "Marie-Louise Perrier",
+      "place": "La Prairie",
+      "story": "Listed as Marcelline’s mother. La Prairie is their daughter’s birthplace.",
+      "born": "1803-10-07",
+      "died": "",
+      "alias": "",
+      "parents": []
+    },
+    "j1794": {
+      "name": "Jacques Catudal",
+      "place": "Beloeil",
+      "story": "Born in Beloeil. He married Charlotte Plantier in 1818 and later married Julie Mayer in 1865. Their son Toussaint’s record identifies Charlotte as his mother.",
+      "born": "1794-09-04",
+      "died": "1873-04-24",
+      "alias": "",
+      "parents": [
+        "j1774",
+        "archange"
+      ],
+      "inferred": [
+        "j1774",
+        "archange"
+      ]
+    },
+    "plantier": {
+      "name": "Charlotte Plantier",
+      "place": "Saint-Hilaire",
+      "story": "The Québec chart records her wedding to Jacques on October 5, 1818 in Saint-Hilaire.",
+      "born": "1798-03-15",
+      "died": "1861-08-08",
+      "alias": "Marie Charlotte Plantier",
+      "parents": []
+    },
+    "j1774": {
+      "name": "Jacques Catudal",
+      "place": "Beloeil",
+      "story": "A farmer baptized under the name Jacques St-Jean. His marriage to Archange Paquet distinguishes him from his father and son, both also named Jacques.",
+      "born": "1774-02-18",
+      "died": "1853-04-26",
+      "alias": "Jacques St-Jean",
+      "parents": [
+        "j1735",
+        "genevieve"
+      ],
+      "inferred": [
+        "j1735",
+        "genevieve"
+      ]
+    },
+    "archange": {
+      "name": "Archange Paquet",
+      "place": "Beloeil",
+      "story": "Married Jacques Catudal in Beloeil on October 7, 1793. Compiled trees disagree on her birth year.",
+      "born": "",
+      "died": "",
+      "alias": "Marie Archange Paquet Lavallée",
+      "parents": []
+    },
+    "j1735": {
+      "name": "Jacques Catudal",
+      "place": "Chambly",
+      "story": "The oldest of three successive men named Jacques in this line. He was baptized in Chambly on August 20, 1735 and married Geneviève there on August 4, 1766.",
+      "born": "1735-08-20",
+      "died": "1790-04-18",
+      "alias": "Jacques St-Jean",
+      "parents": [
+        "soldier",
+        "angelique"
+      ],
+      "inferred": [
+        "soldier",
+        "angelique"
+      ]
+    },
+    "genevieve": {
+      "name": "Geneviève Villemaire",
+      "place": "Chambly",
+      "story": "Her name appears as Geneviève Villemaire and Marie Geneviève Drouard Villemaire. The Chambly marriage date and her son’s baptism help connect the variants. Sources disagree on her birth year.",
+      "born": "",
+      "died": "1813-09-05",
+      "alias": "Marie Geneviève Drouard Villemaire",
+      "parents": []
+    },
+    "soldier": {
+      "name": "Jean-Baptiste Catudal",
+      "place": "Chambly",
+      "story": "A soldier in the company of Duplessis at the time of his marriage. A 1738 sale describes the couple’s land beside the Richelieu, a thatched house with a clay chimney and a barn. His exact French origins remain uncertain.",
+      "born": "",
+      "died": "1775-11-29",
+      "alias": "Jean Catudal dit St-Jean",
+      "parents": []
+    },
+    "angelique": {
+      "name": "Angélique Sabourin",
+      "place": "Chambly",
+      "story": "Baptized May 25, 1705 at Pointe-aux-Trembles. The historical society traces ten children baptized at Chambly between 1727 and 1745. Her name appears at the foot of her marriage entry.",
+      "born": "",
+      "died": "1789-11-24",
+      "alias": "Marie Angélique Choinière Sabourin",
+      "parents": [
+        "jean1674",
+        "voyne"
+      ],
+      "inferred": [
+        "jean1674",
+        "voyne"
+      ]
+    },
+    "jean1674": {
+      "name": "Jean Sabourin",
+      "place": "Pointe-aux-Trembles",
+      "story": "Married Françoise on November 2, 1701. The 1728 register names a Jean Sabourin as the bride’s father. His 1674 birth separates him from his father and an older half-brother who shared his name.",
+      "born": "1674-11-23",
+      "died": "1756-07-16",
+      "alias": "Jean Sabourin dit Chaunier",
+      "parents": [
+        "jeanFrance",
+        "mathurine"
+      ],
+      "inferred": [
+        "jeanFrance",
+        "mathurine"
+      ]
+    },
+    "voyne": {
+      "name": "Françoise Voyne",
+      "place": "Pointe-aux-Trembles",
+      "story": "Baptized on October 19, 1681. The family index records a burial on August 5, 1734. Her surname also appears as Venne.",
+      "born": "",
+      "died": "",
+      "alias": "Marie-Françoise Venne",
+      "parents": [
+        "venne",
+        "provost"
+      ],
+      "inferred": [
+        "venne",
+        "provost"
+      ]
+    },
+    "venne": {
+      "name": "Jacques Venne",
+      "place": "Pointe-aux-Trembles",
+      "story": "The family index names Jacques and Marie-Marguerite as Françoise’s parents and identifies Jean Sabourin as her husband.",
+      "born": "",
+      "died": "1700-11-29",
+      "alias": "Jacques Voyne",
+      "parents": []
+    },
+    "provost": {
+      "name": "Marie-Marguerite Provost",
+      "place": "Pointe-aux-Trembles",
+      "story": "The Montréal historical demography project lists Marie-Marguerite and Jacques Venne among families of the Filles du roi, women who came to New France with royal assistance. The couple’s precise wedding date needs a parish record.",
+      "born": "",
+      "died": "1732-02-20",
+      "alias": "Marie-Marguerite Prevost",
+      "parents": []
+    },
+    "jeanFrance": {
+      "name": "Jean Sabourin",
+      "place": "La Rochelle",
+      "story": "A widowed farm worker when he married Mathurine in 1665. The migration register traces him to Montalembert and estimates arrival in New France in 1669. His earlier marriage to Marie Martinet also produced a son named Jean, baptized in 1659.",
+      "born": "",
+      "died": "1721-09-28",
+      "alias": "",
+      "parents": [
+        "jeanOld",
+        "pinaud"
+      ],
+      "inferred": [
+        "jeanOld",
+        "pinaud"
+      ]
+    },
+    "mathurine": {
+      "name": "Mathurine Renou",
+      "place": "La Rochelle",
+      "story": "From Saint-Hilaire-de-Riez in the Vendée. Mathurine married Jean in La Rochelle. Fichier Origine estimates that she crossed the Atlantic with her husband and a son in 1669. Jean, born in Québec in 1674, was a younger child.",
+      "born": "",
+      "died": "1681-04-14",
+      "alias": "Mathurine Renoux",
+      "parents": [
+        "sylvestre",
+        "judith"
+      ],
+      "inferred": [
+        "sylvestre",
+        "judith"
+      ]
+    },
+    "jeanOld": {
+      "name": "Jean Sabourin",
+      "place": "Montalembert",
+      "story": "Named with Antoinette Pinaud in the migration file for the Jean who married Mathurine. No individual birth or death date has been assigned.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": []
+    },
+    "pinaud": {
+      "name": "Antoinette Pinaud",
+      "place": "Montalembert",
+      "story": "The migration dossier ties the Pinaud and Sabourin families to Montalembert. It identifies Noël Fleury, a witness in 1665, as the husband of Antoinette’s sister Jeanne.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": []
+    },
+    "sylvestre": {
+      "name": "Sylvestre Renou",
+      "place": "Saint-Hilaire-de-Riez",
+      "story": "The La Rochelle wedding entry names him as Mathurine’s father. The Québec federation’s file dates his marriage to Judith to August 7, 1634.",
+      "born": "",
+      "died": "1668-12-07",
+      "alias": "Silvestre Renou",
+      "parents": []
+    },
+    "judith": {
+      "name": "Judith Lambredeau",
+      "place": "Saint-Hilaire-de-Riez",
+      "story": "Mathurine’s mother. The migration index uses Lambredeau, while Mariette Hogue’s reading of the wedding entry gives Laubertre. The baptism of Marie offers a second example of the handwriting.",
+      "born": "",
+      "died": "",
+      "alias": "Judith Laubertre",
+      "parents": []
+    },
+    "marieRenou": {
+      "name": "Marie Renou",
+      "place": "Saint-Hilaire-de-Riez",
+      "story": "The federation identifies this child as Mathurine’s sister. Her baptism took place on February 22, 1657. The birth date has not been assumed.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [
+        "sylvestre",
+        "judith"
+      ],
+      "inferred": [
+        "sylvestre",
+        "judith"
+      ]
+    }
+  },
+  "records": [
+    {
+      "title": "A shared resting place",
+      "by": "National Cemetery Administration",
+      "year": "2012",
+      "ids": [
+        "bob",
+        "odie"
+      ],
+      "note": "The same section and site, the explicit spousal relationship and the two given names link these records to the couple in Mary Beth’s notice.",
+      "url": "https://www.data.va.gov/dataset/National-Cemetery-Administration-Gravesite-Locator/3u66-fxug",
+      "quote": "",
+      "rows": [
+        0,
+        1
+      ]
+    },
+    {
+      "title": "Mary Beth Courtade",
+      "by": "Coral Ridge · Dignity Memorial",
+      "year": "2024",
+      "ids": [
+        "mary",
+        "jackie",
+        "kathy",
+        "barb",
+        "robert",
+        "david",
+        "rick",
+        "kevin",
+        "bob",
+        "odie",
+        "laura"
+      ],
+      "note": "The notice identifies Francis and Odelia as parents, accounts for all seven siblings including Barbara Weber, pairs David with Laura and describes Mary Beth’s St. Charles childhood.",
+      "url": "https://www.dignitymemorial.com/obituaries/cape-coral-fl/mary-courtade-12108354",
+      "quote": "She was preceded in death by her parents, Francis and Odelia LaGesse; a sister, Barbara Weber (Taylor)"
+    },
+    {
+      "title": "Remembering Father Bill",
+      "by": "St. Louis Post-Dispatch · Legacy",
+      "year": "2017",
+      "ids": [
+        "bill",
+        "fs",
+        "rose",
+        "frank",
+        "betty",
+        "laura",
+        "carol",
+        "david"
+      ],
+      "note": "Bill’s parents were Frank Stanton and Rose Haas. His brother Frank L., sister-in-law Elizabeth A. Buehrle and both nieces tie the notice to this household. The older couple’s link to Frank L. assumes the brothers shared both parents.",
+      "url": "https://www.legacy.com/us/obituaries/stltoday/name/william-stanton-obituary?id=3035087",
+      "quote": "Elizabeth A. (Buehrle) Stanton, and nieces Laura (David LaGesse) and Carol (Kirk Warner) Stanton."
+    },
+    {
+      "title": "Jean Louise Kimpling",
+      "by": "Baue Funeral Homes",
+      "year": "2024",
+      "ids": [
+        "jean",
+        "betty",
+        "will",
+        "lena"
+      ],
+      "note": "Jean was born a Buehrle. The notice names William E. Buehrle and Lena Epple as her parents. Her sister’s nickname, married name and Missouri location align with the Stanton notice and family account. Shared parentage remains an inference.",
+      "url": "https://www.baue.com/obituaries/jean-kimpling",
+      "quote": "sister, Elizabeth \"Betty\" Stanton of Chesterfield, Missouri"
+    },
+    {
+      "title": "Stephanie Lynne Dobson",
+      "by": "Echovita",
+      "year": "2023",
+      "ids": [
+        "steph",
+        "kathy",
+        "odie",
+        "bob",
+        "barb"
+      ],
+      "note": "The notice links Kathleen Dobson, Barbara Weber and both grandparents. It independently connects the Schroer name with the LaGesse family.",
+      "url": "https://www.echovita.com/us/obituaries/fl/cape-coral/stephanie-lynne-dobson-15835402",
+      "quote": "her grandparents, Odelia (Schroer), Francis LaGesse"
+    },
+    {
+      "title": "Francis Robert LaGesse",
+      "by": "Coral Ridge · Dignity Memorial",
+      "year": "2012",
+      "ids": [
+        "bob"
+      ],
+      "note": "The Cape Coral memorial gives the same full name and exact birth and death dates as the Sarasota entry.",
+      "url": "https://www.dignitymemorial.com/obituaries/cape-coral-fl/francis-lagesse-5091430",
+      "quote": "Francis Robert LaGesse was born on March 15, 1922 and passed away on May 1, 2012"
+    },
+    {
+      "title": "City of St. Louis",
+      "by": "Julius Hutawa · Library of Congress",
+      "year": "1870",
+      "ids": [
+        "laura",
+        "frank",
+        "betty",
+        "bill",
+        "carol"
+      ],
+      "note": "A map of the city associated with the Stanton family. It provides historical context only and does not establish any residence.",
+      "url": "https://www.loc.gov/item/2005625348/",
+      "quote": "",
+      "image": "assets/st-louis.jpg",
+      "kind": "Map"
+    },
+    {
+      "title": "Two Frank L. Stantons",
+      "by": "National Cemetery Administration",
+      "year": "1980–2016",
+      "ids": [
+        "frank",
+        "fs",
+        "rose"
+      ],
+      "note": "Research lead only. The younger Frank died shortly before Bill and the older Frank shares a site with Rose. The entries do not establish kinship between sites or identify Rose as Haas. Find the 2016 obituary or a marriage record before adopting these dates.",
+      "url": "https://www.data.va.gov/dataset/National-Cemetery-Administration-Gravesite-Locator/3u66-fxug",
+      "quote": "",
+      "rows": [
+        2,
+        3,
+        4
+      ],
+      "kind": "Unconfirmed lead"
+    },
+    {
+      "title": "The family as we know it",
+      "by": "Jacob LaGesse · Family account",
+      "year": "",
+      "ids": [
+        "jacob",
+        "shane",
+        "david",
+        "laura",
+        "carol",
+        "frank",
+        "betty",
+        "bob",
+        "odie",
+        "jackie",
+        "kathy",
+        "barb",
+        "robert",
+        "rick",
+        "kevin",
+        "mary"
+      ],
+      "note": "Jacob (25, San Jose) and Shane (22, Virginia) are the sons of David Alan LaGesse and Laura Ann Stanton. Laura and Carol are Frank and Betty’s daughters from the St. Louis family. David, Jackie, Kathy, Barbara, Robert, Rick, Kevin and Mary Beth are Bob and Odelia’s children. The family remembers St. Charles, Denver, New York and Florida. Ages are as reported, without inferred birth years.",
+      "url": "",
+      "quote": "",
+      "kind": "Family notes"
+    },
+    {
+      "key": "meitl",
+      "title": "The Meitl family portrait",
+      "kind": "Photograph",
+      "by": "Frank Knopp · Decatur County KSGenWeb",
+      "year": "",
+      "ids": [
+        "louise",
+        "eve",
+        "joseph"
+      ],
+      "note": "The printed caption places Louise at the far left of the back row. Her father Joseph sits left of center and Eve sits right of center. The caption uses the spelling Schorer. The archive gives no date for the photograph.",
+      "url": "https://www.ksgenweb.org/KSDecatur/photos/meitlfamily.html",
+      "quote": "",
+      "image": "assets/meitl-family.jpg"
+    },
+    {
+      "key": "register",
+      "title": "Eleven children in the Schroer family",
+      "kind": "Family register",
+      "by": "Frank Knopp · Decatur County KSGenWeb",
+      "year": "",
+      "ids": [
+        "george",
+        "louise",
+        "odie",
+        "joseph",
+        "eve",
+        "theresa",
+        "berls",
+        "rosina",
+        "james",
+        "joe",
+        "albert",
+        "william",
+        "martin",
+        "bernita",
+        "lawrence"
+      ],
+      "note": "Under Louise, the register gives the marriage to George in Leoville and lists eleven children. Odelia’s two given names and exact birthday agree with the initial and date on the VA entry. Laura, Albert and George Martin also match other records. Dates for the remaining siblings come from this compilation alone.",
+      "url": "https://www.ksgenweb.org/KSDecatur/photos/meitlfamily.html",
+      "quote": "Odelia Kathryn-14 Aug 1924"
+    },
+    {
+      "key": "portrait",
+      "title": "Eve and Joseph Meitl",
+      "kind": "Photograph",
+      "by": "Frank Knopp · Decatur County KSGenWeb",
+      "year": "",
+      "ids": [
+        "eve",
+        "joseph"
+      ],
+      "note": "The accompanying register identifies the couple and gives both death dates. It names an earlier generation, but the disagreement about Joseph’s birthplace and year needs to be resolved before extending this line.",
+      "url": "https://www.ksgenweb.org/KSDecatur/photos/meitlfamily.html",
+      "quote": "",
+      "image": "assets/meitl-couple.jpg"
+    },
+    {
+      "key": "census",
+      "title": "The LaGesse household on South Main",
+      "kind": "Federal census",
+      "by": "US Census Bureau · National Archives",
+      "year": "1950",
+      "ids": [
+        "fj",
+        "josephine",
+        "yvonne",
+        "bob"
+      ],
+      "note": "Plainville, Rooks County, Kansas. District 82-24, image 29, handwritten sheet 27, lines 4–6. Household 313 includes F. J. La Gesse, 57, his wife Josephine M., 56, and daughter Yvonne A., 17. All three were born in Kansas. Bob does not appear in this household.",
+      "url": "https://nara-1950-census.s3.us-east-2.amazonaws.com/1950census/43290879-Kansas/43290879-Kansas-225621/43290879-Kansas-225621-0029.jpg",
+      "quote": "",
+      "image": "assets/plainville-1950.jpg"
+    },
+    {
+      "key": "dee",
+      "title": "Dee’s sister Laura",
+      "kind": "Obituary",
+      "by": "Sheridan County KSGenWeb · Laura Mary Berls",
+      "year": "2003",
+      "ids": [
+        "berls",
+        "odie",
+        "george",
+        "louise",
+        "james"
+      ],
+      "note": "Laura’s birthplace near Leoville, her birth date, the names of both parents and her sister’s married name match the family register. Jacob confirmed the nickname Dee.",
+      "url": "https://www.ksgenweb.org/KSSheridan/obituaries1.html",
+      "quote": "daughter of George and Louise (Meitl) Schroer"
+    },
+    {
+      "key": "chase",
+      "title": "Dee and Robert in Florida",
+      "kind": "Genealogy index",
+      "by": "Chase County · USGenWeb",
+      "year": "",
+      "ids": [
+        "george",
+        "louise",
+        "berls",
+        "odie",
+        "bob"
+      ],
+      "note": "The Schroer entry explicitly places Dee among George and Louise’s children, identifies her husband as Robert LaGesse and places them in Florida. The entry cites Laura’s 2003 notice and may draw on the same reporting.",
+      "url": "https://www.usgenwebsites.org/NEChase/sur/s-sur-SCHJ-SCHV-02.htm",
+      "quote": "SCHROER, Dee; m LaGESSE, Robert"
+    },
+    {
+      "key": "memory",
+      "title": "Two towns and a nickname",
+      "kind": "Family notes",
+      "by": "Jacob LaGesse",
+      "year": "",
+      "ids": [
+        "bob",
+        "odie"
+      ],
+      "note": "Jacob recalled Kansas, especially Leoville and Plainville, and confirmed that Odelia went by Dee. These clues guided the search. They do not establish either birthplace.",
+      "url": "",
+      "quote": ""
+    },
+    {
+      "key": "eve",
+      "title": "Eve’s journey to Kansas",
+      "kind": "Obituary",
+      "by": "Oberlin Herald · December 15 · KSGenWeb",
+      "year": "1938",
+      "ids": [
+        "eve",
+        "joseph",
+        "louise"
+      ],
+      "note": "The notice names Louise Schroer among Eve’s ten children and gives Joseph’s name, the wedding date and the family’s move to Decatur County. It reports 69 grandchildren.",
+      "url": "https://www.ksgenweb.org/KSDecatur/obituaries/eve_meitl.htm",
+      "quote": "Frank Meitl, Louise Schroer, John Meitl, Margaret Heim and Anna Dempewolf all of Dresden"
+    },
+    {
+      "key": "joseph",
+      "title": "Joseph’s farm near Dresden",
+      "kind": "Obituary",
+      "by": "Oberlin Herald · July 27 · KSGenWeb",
+      "year": "1922",
+      "ids": [
+        "joseph",
+        "eve",
+        "louise"
+      ],
+      "note": "The transcription gives a Bavarian birthplace and October 14, 1848 birth date. The marriage details and children’s names appear in editorial brackets. Eve’s separate obituary confirms the couple and Louise.",
+      "url": "https://www.ksgenweb.org/KSDecatur/obituaries/joseph_meitl.htm",
+      "quote": "Joseph Meitl was born in Bavaria, Germany, October 14, 1848"
+    },
+    {
+      "key": "calvary",
+      "title": "Calvary Cemetery, Leoville",
+      "kind": "Cemetery register",
+      "by": "Phil and Sharleen Wurm · KSGenWeb",
+      "year": "2002",
+      "ids": [
+        "joseph",
+        "eve",
+        "george",
+        "louise",
+        "albert",
+        "martin"
+      ],
+      "note": "The cemetery survey lists Joseph Meitl (1848–1922), Eve Meitl (1860–1938), George Schroer (1883–1943) and Louise Schroer (1891–1975). Albert B. and George M. have the same birthdays recorded in the family register. The survey supports the dates but does not prove the relationships.",
+      "url": "https://www.ksgenweb.org/KSDecatur/cemeteries/leovillecalvarycemetery.htm",
+      "quote": ""
+    },
+    {
+      "key": "builder",
+      "title": "The builder from Ferguson",
+      "kind": "Newspaper obituary",
+      "by": "Missouri Digital Heritage · Columbia newspaper archive",
+      "year": "",
+      "ids": [
+        "builder",
+        "john",
+        "minnie",
+        "lena"
+      ],
+      "note": "The opening identifies John’s parents. The continuation names two sisters, Elizabeth Branneky and Lena of Florissant. The text extraction reads Burchle for Lena. Both sisters appear together in the Ferguson index, which also names Minnie and her husband. Shared parentage is inferred.",
+      "url": "https://mdh.contentdm.oclc.org/digital/api/collection/colmo7/id/58890/download#page=1",
+      "quote": "Mr. Epple was born in Ferguson, Mo, in 1895 to John E and Minnie Epple."
+    },
+    {
+      "key": "ferguson",
+      "title": "The Epple family on page 96",
+      "kind": "Local history index",
+      "by": "St. Louis County Library · Ferguson, A City and Its People",
+      "year": "1976",
+      "ids": [
+        "john",
+        "minnie",
+        "lena",
+        "will",
+        "builder"
+      ],
+      "note": "The index identifies Wilhelmina (Minnie) Bangert as Mrs John E Epple, Sr. It lists Elizabeth as Mrs Oliver Branneky and Lena as Mrs W E Buerhle, a spelling variant. All point to page 96. The book page itself remains to be checked.",
+      "url": "https://www.slcl.org/research-learn/genealogy/st-louis/local-history-indexes/neighborhoods-communities/ferguson",
+      "quote": ""
+    },
+    {
+      "key": "buriall",
+      "title": "Lena Buehrle at St. Peter’s",
+      "kind": "Cemetery register",
+      "by": "St. Peter’s Cemetery · Interment.net",
+      "year": "",
+      "ids": [
+        "lena",
+        "john"
+      ],
+      "note": "Buried April 20, 1985 at age 79 in grave 5. Both records give section 2, lot 119 in Normandy, Missouri. Sharing a lot supports the family connection without specifying kinship.",
+      "url": "https://www.interment.net/data/us/mo/stlouis/st-peters-cemetery/records-bub-bys.htm",
+      "quote": ""
+    },
+    {
+      "key": "burialj",
+      "title": "John E. Epple at St. Peter’s",
+      "kind": "Cemetery register",
+      "by": "St. Peter’s Cemetery · Interment.net",
+      "year": "",
+      "ids": [
+        "lena",
+        "john"
+      ],
+      "note": "Buried December 30, 1939 at age 72 in grave 3. Both records give section 2, lot 119 in Normandy, Missouri. Sharing a lot supports the family connection without specifying kinship.",
+      "url": "https://www.interment.net/data/us/mo/stlouis/st-peters-cemetery/records-e.htm",
+      "quote": ""
+    },
+    {
+      "key": "town",
+      "title": "Robert Francis in Plainville",
+      "kind": "Census index",
+      "by": "LDSGenealogy · Rooks County",
+      "year": "1940",
+      "ids": [
+        "bob",
+        "fj",
+        "josephine",
+        "yvonne",
+        "arlene",
+        "bernard",
+        "theresaL"
+      ],
+      "note": "The town index has Robert Francis Lagesse born about 1922, the reverse of Bob’s recorded names. Francis J., Josephine M. and Yvonne A. match the 1950 household by age and place. This alphabetized list does not show household relationships. Arlene R., Bernard J. and Theresa C. are also indexed here.",
+      "url": "https://ldsgenealogy.com/KS/1940-Census-Plainville-KS.htm",
+      "quote": "Lagesse | Robert Francis | born about 1922"
+    },
+    {
+      "key": "rooks",
+      "title": "Josephine’s maiden name",
+      "kind": "Obituary index",
+      "by": "Harlan Lill · Plainville Times · KSGenWeb",
+      "year": "1971",
+      "ids": [
+        "josephine",
+        "fj"
+      ],
+      "note": "The July 8, 1971 issue indexes Josephine M. LaGesse under Catudal, with a June 21 death date. Seek the original notice for the children’s names. A separate F.J. entry points to March 13, 1980. John B. also used Jake, so the nickname alone cannot identify Josephine’s husband.",
+      "url": "https://ksgenweb.org/KSRooks/record/obitLill-08.html",
+      "quote": "LaGesse, Josephine M. (Catudal)"
+    },
+    {
+      "key": "doctor",
+      "title": "A physician from Québec",
+      "kind": "Local history",
+      "by": "Myrtle D. Fesler · Pioneers of Western Kansas",
+      "year": "",
+      "ids": [
+        "josephine",
+        "ulric",
+        "roseb"
+      ],
+      "note": "PDF pages 59–62 describe Joseph Ulric Catudal’s early medical practice, marriage to Rose Berland and children. Page 60 explicitly connects Josephine’s birth and married names.",
+      "url": "https://usgenealogyresearch.atwebpages.com/Kansas/Rooks/pioneers_of_western_kansas.pdf#page=60",
+      "quote": "Josephine Catudal (Mrs. Jake Lagesse)"
+    },
+    {
+      "key": "george-lead",
+      "title": "Which John Schroer?",
+      "kind": "Unconfirmed lead",
+      "by": "FamilySearch · LR8V-FX7",
+      "year": "",
+      "ids": [
+        "george"
+      ],
+      "note": "A compiled tree lists George (1883–1943) under Bernadina Goebert and Johan Gerhard Schroer. Bernadina’s exact dates match the Leoville register, but the tree places her burial in Wichita. Several Johns appear in Leoville. Check the marriage or baptism register before assigning parents.",
+      "url": "https://ancestors.familysearch.org/en/LR8V-FX7",
+      "quote": ""
+    },
+    {
+      "key": "plainmemory",
+      "title": "Bob’s family in Plainville",
+      "kind": "Family notes",
+      "by": "Jacob LaGesse",
+      "year": "",
+      "ids": [
+        "bob",
+        "fj",
+        "josephine",
+        "yvonne",
+        "arlene",
+        "bernard",
+        "theresaL"
+      ],
+      "note": "Jacob recognized Jake and Josephine Catudal LaGesse and the sibling group Yvonne, Bernard, Arlene and Theresa as Bob’s family. This supports the household reconstruction. A birth record, marriage application or original 1940 census household could document Bob’s parents independently.",
+      "url": "",
+      "quote": ""
+    },
+    {
+      "key": "chambly",
+      "title": "A wedding at Fort Chambly",
+      "kind": "Marriage register",
+      "by": "Saint-Louis, Fort Chambly · BMS2000 via Diane Desmarais, Cahier 113, pp. 5–6",
+      "ids": [
+        "soldier",
+        "angelique",
+        "jean1674"
+      ],
+      "note": "English summary of the French entry. On July 18, 1728, after military permission and a dispensation, the priest received the consent of Jean-Baptiste Catudal and Angélique Sabourin. The couple acknowledged a child born before the wedding. The document proves this marriage. The descent through Jacques depends on separate records.",
+      "url": "https://shgcr.org/wp-content/uploads/Cahier-113-Extrait.pdf#page=7",
+      "year": "1728",
+      "quote": "",
+      "image": "assets/chambly-1728.jpg",
+      "event": "1728-07-18"
+    },
+    {
+      "key": "rochelle",
+      "title": "A wedding in La Rochelle",
+      "kind": "Marriage register",
+      "by": "Sainte-Marguerite · Fichier Origine 270119 · transcription by Mariette Hogue",
+      "ids": [
+        "jeanFrance",
+        "mathurine",
+        "sylvestre",
+        "judith"
+      ],
+      "note": "English summary. On April 29, 1665, Jean Sabourin, a widower and farm worker, married Mathurine Renou from Rié in Poitou. The entry names her parents and identifies Noël Fleury as the groom’s uncle. Compare Judith’s surname with the baptism of Marie.",
+      "url": "https://cdn.ca.yapla.com/company/CPYzTMIWcEgoOw4JBCqrGZfhP/object/34522/270119.pdf#page=1",
+      "year": "1665",
+      "quote": "",
+      "image": "assets/rochelle-1665.png",
+      "event": "1665-04-29"
+    },
+    {
+      "key": "marieBaptism",
+      "title": "The baptism of Marie Renou",
+      "kind": "Baptism register",
+      "by": "Fichier Origine 270119 · Jean-Marie Germe",
+      "ids": [
+        "marieRenou",
+        "sylvestre",
+        "judith",
+        "mathurine"
+      ],
+      "note": "The second page of Mathurine’s dossier identifies this as her sister’s baptism. The index places it on February 22, 1657 at Saint-Hilaire-de-Riez. Compare the names Sylvestre and Judith to the 1665 marriage entry.",
+      "url": "https://cdn.ca.yapla.com/company/CPYzTMIWcEgoOw4JBCqrGZfhP/object/34522/270119.pdf#page=2",
+      "year": "1657",
+      "quote": "",
+      "image": "assets/marie-1657.jpg",
+      "event": "1657-02-22"
+    },
+    {
+      "key": "sylBurial",
+      "title": "Sylvestre’s burial entry",
+      "kind": "Burial register",
+      "by": "Fichier Origine 270119 · Jean-Marie Germe",
+      "ids": [
+        "sylvestre",
+        "mathurine"
+      ],
+      "note": "The second entry on page two is identified as the burial of Mathurine’s father. The federation reports December 7, 1668 as the death date. This image alone does not identify his daughter.",
+      "url": "https://cdn.ca.yapla.com/company/CPYzTMIWcEgoOw4JBCqrGZfhP/object/34522/270119.pdf#page=2",
+      "year": "1668",
+      "quote": "",
+      "image": "assets/sylvestre-1668.jpg"
+    },
+    {
+      "key": "ksCatudal",
+      "title": "The doctor and Rose in the Plainville Times",
+      "kind": "Obituary index",
+      "by": "Harlan Lill · Rooks County KSGenWeb",
+      "ids": [
+        "ulric",
+        "roseb"
+      ],
+      "note": "The January 16, 1941 issue lists Joseph Ulric, age 80. The April 4, 1963 issue identifies Rose Ann Catudal by her birth name Berland. Their death dates are indexed separately from publication dates.",
+      "url": "https://ksgenweb.org/KSRooks/record/obitLill-03.html",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "ulricIndex",
+      "title": "From Québec to western Kansas",
+      "kind": "Compiled genealogy",
+      "by": "FamilySearch · L619-C6G",
+      "ids": [
+        "ulric",
+        "toussaint",
+        "marcelline",
+        "roseb",
+        "josephine"
+      ],
+      "note": "The compilation matches the doctor’s exact birthday, wife, daughter, 1885 migration and residences in Hays and Plainville. It gives Montréal where the Kansas biography and Québec chart specify Napierville. Check the original baptism register before resolving the place.",
+      "url": "https://ancestors.familysearch.org/en/L619-C6G/joseph-narcisse-ulric-catudal-1860",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "catChart",
+      "title": "Three generations named Jacques",
+      "kind": "Lineage chart",
+      "by": "Janko Pavsic · Maires du Québec",
+      "ids": [
+        "ulric",
+        "toussaint",
+        "marcelline",
+        "j1794",
+        "plantier",
+        "j1774",
+        "archange",
+        "j1735",
+        "genevieve",
+        "soldier",
+        "angelique"
+      ],
+      "note": "Follow the right branch from Toussaint and Marcelline to Joseph Narcisse Ulric, born November 14, 1860. The chart distinguishes the three Jacques by their marriages in 1766, 1793 and 1818. It questions which relative served as mayor in the 1890s, so no such role is assigned here. This synthesis needs parish verification.",
+      "url": "https://www.mairesduquebec.com/mairesduquebec/agnats/agnats-catudal.pdf",
+      "year": "2025",
+      "quote": ""
+    },
+    {
+      "key": "tousMarriage",
+      "title": "Toussaint and Marcelline",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "ids": [
+        "toussaint",
+        "marcelline",
+        "j1794",
+        "plantier",
+        "alexis",
+        "perrier"
+      ],
+      "note": "The February 4, 1856 union lists both pairs of parents and the spouses’ birth dates. The corresponding profiles are from the same database.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Catudal_Toussaint&pid=1864619",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "poissant",
+      "title": "The Poissant family of La Prairie",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "ids": [
+        "marcelline",
+        "alexis",
+        "perrier",
+        "toussaint"
+      ],
+      "note": "Marcelline’s profile lists Alexis Poissant and Marie-Louise Perrier. Her birth on July 18, 1834 and her spouse identify the same Marcelline as the Catudal entry.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Poissant_Marcelline&pid=1864618",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "j1794Marriage",
+      "title": "Saint-Hilaire, 1818",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "ids": [
+        "j1794",
+        "j1774",
+        "archange",
+        "plantier",
+        "toussaint"
+      ],
+      "note": "The record distinguishes Charlotte Plantier, mother of Toussaint, from Julie Mayer, a later spouse. The parents of Jacques are Jacques and Archange.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Catudal_Jacques&pid=1739370",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "j1774Marriage",
+      "title": "Beloeil, 1793",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "ids": [
+        "j1774",
+        "j1735",
+        "genevieve",
+        "archange",
+        "j1794"
+      ],
+      "note": "The baptism reference uses St-Jean for Jacques. The profile identifies his parents, his wife Archange and their son born September 4, 1794.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Catudal_Jacques&pid=535472",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "j1735Marriage",
+      "title": "Chambly, 1766",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "ids": [
+        "j1735",
+        "genevieve",
+        "soldier",
+        "angelique",
+        "j1774"
+      ],
+      "note": "The Chambly marriage to Geneviève on August 4, 1766 and the date of death agree with the Québec chart. The birth year for Geneviève is an estimate.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Catudal_Jacques&pid=535477",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "soldierFamily",
+      "title": "The children of Jean-Baptiste and Angélique",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "ids": [
+        "soldier",
+        "angelique",
+        "j1735",
+        "jean1674",
+        "voyne"
+      ],
+      "note": "The index pairs the spouses in the 1728 register and identifies Jacques by his birth date and his wife Geneviève. May 25, 1705 is a baptism date for Angélique.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Catudal_Jean-Baptiste&pid=101120",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "sabFamily",
+      "title": "Two generations of Sabourins",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "ids": [
+        "angelique",
+        "jean1674",
+        "voyne",
+        "jeanFrance",
+        "mathurine",
+        "venne",
+        "provost"
+      ],
+      "note": "The November 2, 1701 marriage connects the couple to both sets of parents. Their daughter Angélique is paired with Jean-Baptiste Catudal. Jean’s 1674 birth distinguishes him from his father’s son by Marie Martinet.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?partID=330279&pid=330280",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "venneFamily",
+      "title": "Venne and Voyne in the same family",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "ids": [
+        "voyne",
+        "venne",
+        "provost",
+        "jean1674"
+      ],
+      "note": "The child list names Françoise Voyne with husband Jean Sabourin under Jacques Venne and Marie-Marguerite Provost. The 1681 baptism and 1734 burial dates match her marriage profile.",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Venne_Jacques&pid=912",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "prdh",
+      "title": "Marie-Marguerite and the Filles du roi",
+      "kind": "Historical index",
+      "by": "PRDH · Université de Montréal · no. 28076",
+      "ids": [
+        "provost",
+        "venne"
+      ],
+      "note": "The project indexes Marie-Marguerite Prevost or Provost with Jacques Venne under March 11, 1672. Other references describe their marriage as before that date.",
+      "url": "https://www.prdh-igd.com/en/LesFillesDuRoi",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "sabMigration",
+      "title": "Montalembert to Pointe-Claire",
+      "kind": "Migration register",
+      "by": "Fichier Origine · 243700",
+      "ids": [
+        "jeanFrance",
+        "jeanOld",
+        "pinaud",
+        "mathurine"
+      ],
+      "note": "The file links Jean to his parents, his previous marriage and his wedding to Mathurine. It gives a probable arrival year of 1669 and documents several siblings in Montalembert.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/sabourin",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "sabDossier",
+      "title": "The Pinaud and Fleury connection",
+      "kind": "Archival dossier",
+      "by": "Fichier Origine · 243700 · supporting documents",
+      "ids": [
+        "jeanFrance",
+        "jeanOld",
+        "pinaud"
+      ],
+      "note": "The dossier places Jeanne Pinaud, sister of Antoinette, with Noël Fleury. The same Noël appears as Jean’s uncle in the La Rochelle marriage entry. The file also discusses children of the earlier marriage.",
+      "url": "https://cdn.ca.yapla.com/company/CPYzTMIWcEgoOw4JBCqrGZfhP/object/34522/243700.pdf",
+      "year": "",
+      "quote": ""
+    },
+    {
+      "key": "renouMigration",
+      "title": "The Renou family in the Vendée",
+      "kind": "Migration register",
+      "by": "Fichier Origine · 270119",
+      "ids": [
+        "mathurine",
+        "jeanFrance",
+        "sylvestre",
+        "judith",
+        "marieRenou"
+      ],
+      "note": "The register reports Sylvestre and Judith’s wedding on August 7, 1634 at Saint-Hilaire-de-Riez. It links the 1657 baptism and 1668 burial to Mathurine’s family. The original 1634 entry has not been inspected.",
+      "url": "https://www.fichierorigine.com/fr/repertoire/renou",
+      "year": "1634",
+      "quote": "",
+      "event": "1634-08-07"
+    }
+  ],
+  "edition": 3,
+  "previousFields": {
+    "bob": {
+      "parents": [],
+      "story": "Known in the family as Bob. He served as a private first class in the US Army during World War II. He and Odelia are buried together in Section 7, Site 311."
+    },
+    "odie": {
+      "name": "Odelia Schroer",
+      "parents": [],
+      "story": "Her granddaughter Stephanie’s obituary preserves Odelia’s birth surname. The VA lists her as Odelia K. Lagesse and identifies Francis Robert as her husband.",
+      "alias": "Odelia K. LaGesse"
+    },
+    "lena": {
+      "parents": [],
+      "place": "",
+      "story": "Jean’s obituary gives her mother’s birth surname as Epple.",
+      "alias": ""
+    }
+  },
+  "edition3Fields": {
+    "josephine": {
+      "alias": "Josephine LaGesse"
+    },
+    "ulric": {
+      "died": "",
+      "alias": "Dr. J. U. Catudal",
+      "parents": []
+    },
+    "roseb": {
+      "died": "",
+      "alias": ""
+    }
+  }
+}

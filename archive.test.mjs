@@ -1,0 +1,100 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import { validate } from './model.mjs'
+import { fan } from './fan.mjs'
+const read = (name) => JSON.parse(readFileSync(new URL(name, import.meta.url)))
+const data = read('family.json')
+const va = read('assets/va.json')
+test('bundled archive and views', () => {
+  validate(data, va)
+  for (const id of Object.keys(data.people)) {
+    for (let depth = 2; depth <= 6; depth++)
+      assert.doesNotMatch(fan(data.people, id, depth), /NaN|undefined/)
+  }
+})
+test('reject broken links, loops and invalid citations', () => {
+  for (const change of [
+    (d) => d.people.bob.parents.push('jacob'),
+    (d) => d.people.jacob.parents.fill('david'),
+    (d) => (d.people.jacob.parents[0] = 'missing'),
+    (d) => d.records[0].rows.push(999999),
+    (d) => d.records[0].ids.push('missing'),
+  ]) {
+    const copy = structuredClone(data)
+    change(copy)
+    assert.throws(() => validate(copy, va))
+  }
+})
+
+import { withResearch } from './model.mjs'
+test('both brothers reach 13 generations on the paternal side and five on the maternal side', () => {
+  const depth = (id) => 1 + Math.max(0, ...data.people[id].parents.map(depth))
+  for (const id of ['jacob', 'shane'])
+    assert.deepEqual(data.people[id].parents.map(depth), [12, 4])
+  assert.equal(data.people.joseph.born, '')
+  assert.deepEqual(data.people.lena.inferred, ['john', 'minnie'])
+})
+test('first edition upgrade preserves edits and adds sources once', () => {
+  const old = structuredClone(data)
+  delete old.edition
+  old.records = old.records.slice(0, 9)
+  old.records.push({
+    title: 'Family addition',
+    ids: ['jacob'],
+    note: 'Personal note',
+  })
+  for (const [id, fields] of Object.entries(old.previousFields))
+    Object.assign(old.people[id], fields)
+  delete old.people.eve
+  old.people.bob.story = 'Edited locally'
+  old.people.custom = { ...old.people.jacob, name: 'Family entry', parents: [] }
+  old.people.lena.parents = ['custom']
+  delete old.people.lena.inferred
+  const updated = withResearch(old, data)
+  validate(updated, va)
+  assert.deepEqual(updated.people.lena.parents, ['custom'])
+  assert.equal(updated.people.bob.story, 'Edited locally')
+  assert.deepEqual(updated.people.odie.parents, ['george', 'louise'])
+  assert.equal(updated.people.eve.name, 'Eve Lunkenheimer')
+  assert.equal(updated.records.length, data.records.length + 1)
+  assert.deepEqual(withResearch(updated, data), updated)
+})
+
+import { ancestry } from './model.mjs'
+test('the French branch distinguishes namesakes and links to local documents', () => {
+  for (const root of ['jacob', 'shane']) {
+    assert.deepEqual(ancestry(data.people, root).get('sylvestre'), [
+      root,
+      'david',
+      'bob',
+      'josephine',
+      'ulric',
+      'toussaint',
+      'j1794',
+      'j1774',
+      'j1735',
+      'angelique',
+      'jean1674',
+      'mathurine',
+      'sylvestre',
+    ])
+  }
+  for (const r of data.records)
+    if (r.image?.startsWith('assets/'))
+      assert.ok(readFileSync(new URL(r.image, import.meta.url)).length)
+})
+test('updating Kansas edition preserves local choices', () => {
+  const old = structuredClone(data)
+  old.edition = 2
+  old.people.bob.parents = []
+  old.people.ulric.parents = []
+  delete old.people.ulric.inferred
+  delete old.people.toussaint
+  old.records = old.records.slice(0, 28)
+  const next = withResearch(old, data)
+  validate(next, va)
+  assert.deepEqual(next.people.bob.parents, [])
+  assert.equal(next.people.ulric.parents[0], 'toussaint')
+  assert.equal(next.records.length, data.records.length)
+})
