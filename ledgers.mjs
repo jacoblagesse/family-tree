@@ -15,7 +15,7 @@ export function findPages(books, query, volume) {
 }
 
 let library
-export async function openLedger(el, volume, titles) {
+export async function openLedger(el, volume, titles, page = 1) {
   el.textContent = 'Opening the ledger…'
   try {
     library ??= fetch('assets/ledgers/pages.json').then((res) => res.json())
@@ -95,6 +95,7 @@ export async function openLedger(el, volume, titles) {
     prev.onclick = () => turn(select.selectedIndex - 1)
     next.onclick = () => turn(select.selectedIndex + 1)
     search()
+    if (page > 1 && page <= results.length) turn(page - 1)
   } catch {
     library = undefined
     el.innerHTML = `<a href="assets/ledgers/${esc(volume)}.pdf">Open local PDF</a>`

@@ -78,6 +78,8 @@ export function withResearch(saved, base) {
   for (const [id, fields] of changes) {
     if (!saved.people[id]) continue
     for (const [key, old] of Object.entries(fields)) {
+      // A change in source confidence applies only to the original parent pair.
+      if (key === 'inferred' && JSON.stringify(people[id].parents) !== JSON.stringify(base.people[id].parents)) continue
       if (JSON.stringify(people[id][key]) !== JSON.stringify(old)) continue
       people[id][key] = base.people[id][key]
       if (key === 'parents' && base.people[id].inferred)
@@ -113,4 +115,23 @@ export function ancestry(people, root) {
       if (!paths.has(id)) paths.set(id, [...path, id])
   }
   return paths
+}
+
+// Count pedigree positions, including repeated ancestors on separate paths.
+// Each missing parent accounts for every unplaced position above that link.
+export function ringProgress(people, root, levels = 7) {
+  const counts = Array(levels).fill(0)
+  const missing = new Map()
+  function visit(id, depth) {
+    counts[depth]++
+    if (depth === levels - 1) return
+    const parents = people[id].parents
+    if (parents.length < 2) {
+      const places = (2 - parents.length) * 2 ** (levels - depth - 2)
+      missing.set(id, (missing.get(id) || 0) + places)
+    }
+    for (const parent of parents) visit(parent, depth + 1)
+  }
+  visit(root, 0)
+  return { counts, gaps: [...missing].sort((a, b) => b[1] - a[1]) }
 }

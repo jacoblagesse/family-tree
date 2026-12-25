@@ -1,21 +1,21 @@
-import { openLedger } from './ledgers.mjs'
+import { openLedger } from './ledgers.mjs?v=13'
 import { fullTree } from './full-tree.mjs'
-import { validate, withResearch, ancestry } from './model.mjs'
-import { fan, years, initials, esc } from './fan.mjs'
+import { validate, withResearch, ancestry, ringProgress } from './model.mjs?v=13'
+import { fan, years, initials, esc } from './fan.mjs?v=8'
 const $ = (s) => document.querySelector(s),
   main = $('main'),
   modal = $('dialog')
 const key = 'lagesse.archive.1'
 const va = await fetch('assets/va.json').then((r) => r.json())
-const base = await fetch('family.json').then((r) => r.json())
+const base = await fetch('family.json?v=13', { cache: 'no-store' }).then((r) => r.json())
 let data = withResearch(JSON.parse(localStorage.getItem(key)), base)
 let { people: P, records: R } = data
-let mode = 'fan',
+let mode = new URLSearchParams(location.search).get('view') === 'list' ? 'list' : 'fan',
   chart,
   centerFull = true
 let root = 'jacob',
   view = 'Tree',
-  levels = 5,
+  levels = 7,
   zoom = innerWidth < 650 ? 1.5 : 1,
   x = 0,
   y = 0,
@@ -165,6 +165,19 @@ function sourceByKey(key) {
   const r = R.find((r) => r.key === key)
   return r ? rec(r) : ''
 }
+function researchProgress() {
+  const { counts, gaps } = ringProgress(P, root)
+  const totals = counts.slice(4).map((n, i) =>
+    'Generation ' + (i + 5) + ' · ' + n + ' of ' + 2 ** (i + 4),
+  )
+  return '<details><summary>Direct ancestors of ' + esc(P[root].name) +
+    ' · ' + counts[6] + ' of 64 in generation seven</summary><p>' +
+    totals.join('<br>') +
+    '</p><p>Counts include inferred links. Each row shows how many seventh-generation places depend on finding the missing parents. Select a person to review the evidence.</p>' +
+    gaps.map(([id, n]) => item('person', id, P[id].name,
+      n + (n === 1 ? ' place' : ' places') + ' · ' + linked(id).length + ' sources',
+    )).join('') + '</details>'
+}
 function render() {
   const paths = ancestry(P, root)
   const depth = Math.max(...Array.from(paths.values(), (p) => p.length))
@@ -245,7 +258,7 @@ function render() {
       '</div></div>'
     $('#controls').innerHTML =
       '<div><select aria-label="Generations">' +
-      [2, 3, 4, 5, 6]
+      [2, 3, 4, 5, 6, 7]
         .map(
           (n) =>
             '<option ' +
@@ -338,6 +351,7 @@ function render() {
         Object.keys(P).length + ' people · ' + R.length + ' sources',
       ) +
       '<div class="prose"><p>For Jacob and Shane, the two sides of the family meet in a pair of Missouri cities. Laura’s family comes from St. Louis. Across the Missouri River, David grew up in St. Charles, one of eight children.</p>' +
+      researchProgress() +
       rec(R[8]) +
       '<h2>Bob and Dee’s family archive</h2><img loading="lazy" src="assets/bob-dee-wedding.jpg" alt="Bob and Dee’s wedding party in 1946"><p>Bob and Dee married in 1946. In the 1960s, Dee began keeping a record of daily life. In 1968 Bob captured his father Jake’s voice, with family members joining in.</p>' +
       sourceByKey('clanHome') +
@@ -351,21 +365,68 @@ function render() {
       rec(R[3]) +
       sourceByKey('frankBirth') +
       sourceByKey('brotherDeaths') +
+      '<h3>Finding Frank under “Staimton”</h3>' +
+      '<p>In 1900, William and Rosie Stanton lived with two-year-old Francis. Ten years later, a census clerk indexed Frank under “Staimton.” The household number leads back to a page where the name reads Stanton. Frank and his sisters were living with their widowed father in the O’Brien household.</p>' +
+      sourceByKey('frank1900') +
+      sourceByKey('rosaNotice') +
+      sourceByKey('frankTypo') +
+      sourceByKey('frank1910') +
+      '<p>Francis’s age and birth month fit the Marine buried at Jefferson Barracks. We still need a record tying him to Rose Haas and their sons. The proposed line goes back one more generation to an Irish ship carpenter and his wife.</p>' +
+      sourceByKey('stantonTree') +
+      sourceByKey('patrick1900') +
+      '<h3>Rose and her four brothers</h3><p>Two census takers found Mary with the same five children. In the second count, George and Rose appear at the top of the next page. Twenty years later George lived with the Stantons.</p>' +
+      sourceByKey('maryFirst') +
+      sourceByKey('marySecond') +
+      sourceByKey('maryRose') +
+      sourceByKey('johnOL1913') +
+      sourceByKey('georgeOL1948') +
+      sourceByKey('patrick1915') +
+      sourceByKey('margNotice') +
+      sourceByKey('thomas1934') +
       sourceByKey('stlLookups') +
       '<p>In Ferguson, a newspaper notice and a local history index bring two sisters together. Lena and Elizabeth appear alongside their brother John, whose obituary names his parents as John E. and Minnie Epple. The link from Lena to the couple remains an inference.</p>' +
       sourceByKey('builder') +
       sourceByKey('ferguson') +
+      '<h3>A family across a page break</h3><p>In 1880 two Bangert households lived side by side. Louis made shoes and Fritz made wagons. Both wives were named Elizabeth. Turn the page after Fritz and Elizabeth to find Emma and Minnie. Twenty years later Emma was still with the wagon maker, and Minnie Epple lived next door.</p>' +
+      sourceByKey('fritz1880') +
+      sourceByKey('minnie1880') +
+      sourceByKey('epple1900') +
+      sourceByKey('john1939') +
+      sourceByKey('minnie1933') +
+      '<h3>From Florissant Road to Waldeck</h3><p>In 1947 Lena Buehrle supplied two names that are hard to read on Minnie’s certificate. Frederick Bangert and Elizabeth Lix appear together in type. In Vasbeck, a couple with those names married in 1852. The groom’s February 1825 birth matches the Ferguson census. The bride’s birth date differs from the Missouri certificate, so the four parents remain provisional.</p>' +
+      sourceByKey('bangert1947') +
+      sourceByKey('elis1914') +
+      sourceByKey('lot194') +
+      sourceByKey('vasbeck') +
       '<p>The cemetery register spells William’s surname Buehlre. In section 2, lot 119, the graves run from John E. Epple to William to Lena. The Missouri index gives William and Lena’s death dates, each three days before burial.</p>' +
       sourceByKey('lot119') +
       sourceByKey('moBuehrle') +
+      sourceByKey('willNum') +
+      sourceByKey('roseNumDeath') +
       '<h2>The Kansas families</h2><p>In this portrait, the girl at the far left in the back row is Louise Meitl. Her parents, Joseph and Eve, sit in front. Louise would marry George Schroer in Leoville. Their seventh child was Odelia Kathryn, known to the family as Dee.</p>' +
       '<img src="assets/meitl-family.jpg" alt="The Meitl family with Louise at the upper left">' +
       sourceByKey('meitl') +
+      '<h3>From Kansas to the Rhine</h3><p>Lawrence’s obituary calls Eve Meitl his sister. They appear together as children in the 1870 census. A baptism in Büdesheim gives the names of their likely father’s parents. On Joseph’s side, records disagree over his mother’s given name.</p>' +
+      sourceByKey('lawrenceObit') +
+      sourceByKey('eva1870') +
+      sourceByKey('buedesheim1828') +
+      sourceByKey('meidlHouse') +
+      sourceByKey('meidlWedding') +
+      sourceByKey('hublWedding') +
+      '<h3>Two Schröer families in Werpeloh</h3><p>Two babies in the village shared a surname and were born a day apart. Entry 106 in the Sögel parish register names Johann Gerhard. His birth month and year match John in Kansas. The exact date comes from a family tree that also names Dina and Leoville.</p>' +
+      sourceByKey('sogel1839') +
+      sourceByKey('werpelohTree') +
+      sourceByKey('dinaGowert') +
       sourceByKey('register') +
       '<p>In Plainville, the census taker recorded a grocery salesman, his wife Josephine and their daughter Yvonne. Jacob recognized this as Bob’s family. Josephine’s father, Joseph Ulric Catudal, had come to Kansas from Québec to practice medicine.</p>' +
       sourceByKey('census') +
       sourceByKey('plainmemory') +
       sourceByKey('doctor') +
+      sourceByKey('berland1880') +
+      sourceByKey('saintPie1863') +
+      '<h3>Two men named Nicolas</h3><p>One tree names Josephte Roy as Honoré’s mother. Another names Josephte Surprenant and places Roy one generation earlier. The fan shows the second reconstruction as an inference. The marriage register at Saint-Pie could settle which couple was named.</p>' +
+      sourceByKey('honoreParents') +
+      sourceByKey('twoNicolas') +
       '<p>Two census pages offer clues about the generation before them. In Prairie Dog Township, George appears in the second of two neighboring Schroer households. In Clyde, seven-year-old Frank J. has the birth month and year of a Francis J. La Gesse in the draft index. Both identifications are provisional.</p>' +
       sourceByKey('prairie1900') +
       sourceByKey('clyde1900') +
@@ -374,6 +435,14 @@ function render() {
       sourceByKey('ledger1') +
       sourceByKey('ledger7') +
       sourceByKey('jakeBridge') +
+      '<h3>The Huberts in David’s accounts</h3><p>Rose Hubert married David Dagesse in Henryville in 1849. A family tree calls Jean Baptiste Hubert her brother. Their families followed the same route from Henryville to Iroquois County. Later, Rose’s son lent a dollar to a John Hubert. He never says whether John was his uncle.</p>' +
+      sourceByKey('roseHenry') +
+      sourceByKey('hubertSibling') +
+      sourceByKey('hubertLedger') +
+      '<h3>Who was Edward Valcare?</h3><p>Between Clifton and Clyde in 1878, David recorded Edward’s name beside Palmer. Two years later the Kansas census index put Edward Valcore and Joseph Valcore just two sheets apart in Sherman Township. The cards leave their relationship to Sophie open.</p>' +
+      sourceByKey('palmer1878') +
+      sourceByKey('valcore1365') +
+      sourceByKey('valcore1454') +
       '<p>In La Prairie in 1784, Dominique’s father signed the marriage register as J Dagest, according to a transcription. The spelling helps connect the family to a soldier from Béarn. The line through Dominique’s wife leads to the Boucher family of the Perche.</p>' +
       sourceByKey('dag1784') +
       sourceByKey('mortagne1611') +
@@ -386,6 +455,17 @@ function render() {
             'soft',
           )
         : '') +
+      '<h2>Two brides named Félicité</h2><p>On the right page of the Chambly register, the priest recorded the parents of Étienne Dumas and Marie Josèphe Piedalue. Both mothers were named Félicité. Follow the surnames back to two weddings, seventeen years apart, in Saint-Antoine-de-Tilly and La Prairie.</p>' +
+      sourceByKey('chambly1764') +
+      sourceByKey('tilly1731') +
+      sourceByKey('prairie1748') +
+      (paths.has('marFoy') ? button('lineage', 'Trace the Dumas line to Marguerite Foy', 'marFoy', 'soft') : '') +
+      (paths.has('marRiv') ? button('lineage', 'Trace the Bourassa line to Marie Rivet', 'marRiv', 'soft') : '') +
+      '<h3>Parishes across the Atlantic</h3><p>The priest who married René Dumas and Marie Lelong in Québec wrote down their home parishes in France. Look for Tours and Rennes near the top of the left page. Four years earlier another couple in the tree, Nicolas Guilmet and Marie Selle, gave parishes in the dioceses of Soissons and Rouen.</p>' +
+      sourceByKey('tours1671') +
+      sourceByKey('selle1667') +
+      (paths.has('perMoret') ? button('lineage', 'Follow Marie Lelong’s family to Rennes', 'perMoret', 'soft') : '') +
+      (paths.has('marDorm') ? button('lineage', 'Follow Marie Selle’s family to Normandy', 'marDorm', 'soft') : '') +
       '<h2>Before the Atlantic crossing</h2><p>Marguerite Dumas married David I in 1822. Her proposed line through the Tremblay and Roussin families leads to Barbe Guyon. Her father Jean was baptized in Tourouvre in 1592. In 1634, he signed a three-year contract to work in New France. The scans document the early family. Several intervening links still rely on compilations.</p>' +
       sourceByKey('guyon1592') +
       sourceByKey('guyon1617') +
@@ -502,6 +582,16 @@ function openPage() {
   if (modal.open) modal.close()
   const focus = query.get('root')
   if (focus && Object.hasOwn(P, focus)) root = focus
+  if (query.has('progress')) {
+    view = 'Summary'
+    render()
+    const details = main.querySelector('.prose details')
+    if (details) {
+      details.open = true
+      details.scrollIntoView({ block: 'start' })
+    }
+    return
+  }
   render()
   const person = query.get('person')
   const ancestor = query.get('lineage')
@@ -570,6 +660,9 @@ function lineage(target) {
               'paradis1667',
               'barbe1632',
               'henry1849',
+              'buedesheim1828',
+              'antonFamily',
+              'saintPie1863',
             ].includes(r.key)) &&
           (r.ids[0] === id ||
             (r.ids.includes(id) && child && r.ids.includes(path[i - 1])) ||
@@ -703,6 +796,8 @@ function lookupRequests() {
   ]
   return (
     '<h3>Newspaper requests</h3><p>Choose a name and copy the text into the <a href="https://www.slcl.org/lookup-request" target="_blank" rel="noopener">library form ↗</a>. Nothing is sent automatically.</p>' +
+    '<details><summary>Rosa Stanton · December 1906</summary><p>Could you please send a scan of the Rosa Stanton death notice in the Carondelet News, December 8, 1906, page 11, column b? I am looking for the names of her children and O’Laughlin relatives. Thank you.</p></details>' +
+    '<details><summary>Margaret Stanton · June 1908</summary><p>Could you please send a scan of the Margaret Stanton death notice in the Carondelet News, June 13, 1908, page 10, column c? I am checking whether the notice names William Stanton and Mrs. Martin O’Brien as her children. Thank you.</p></details>' +
     leads
       .map(
         ([name, date, clue]) =>
@@ -713,7 +808,37 @@ function lookupRequests() {
 }
 const volumes = Array.from({ length: 7 }, (_, i) => 'ledger' + (i + 1))
 const journals = Array.from({ length: 4 }, (_, i) => 'deeJournal' + i)
+const stantonSources = [
+  'frank1900', 'frankCard', 'rosaNotice', 'roseMaiden', 'rosaKin', 'maryFirst', 'marySecond', 'maryRose', 'maryIndex1', 'maryIndex2', 'johnOL1913', 'georgeOL1948', 'johnOL1916',
+  'frankTypo', 'frank1910', 'patrick1900', 'margNotice', 'obrienNotice', 'stantonTree', 'william1925', 'patrick1915', 'patrick1917', 'thomas1934',
+]
+const researchGroups = [
+  ['henry1849', 'roseHenry', 'hubertSibling', 'hubertKin', 'hubert1823', 'hubertLedger'],
+  ['sophieOrigin', 'palmer1878', 'valcore1365', 'valcore1454', 'valcore1455', 'valcourt'],
+  ['sur1836', 'sur1810', 'twoNicolas', 'honoreParents', 'saintPie1863'],
+  ['prairie1702', 'aupry1694', 'sorel1676', 'tours1671'],
+  ['durantaye1702', 'guignard1683', 'guil1670', 'selle1667'],
+  ['prairie1698', 'contre1684', 'contre1681', 'leber1666'],
+  ['chambly1764', 'dumas1764', 'tilly1731', 'prairie1748', 'tilly1737', 'prairie1749', 'burial1840'],
+  ['laurent1704', 'durantaye1702', 'famille1671', 'beaupre1703', 'beaupre1682', 'tilly1731'],
+  ['prairie1723', 'prairie1722', 'prairie1702', 'prairie1716', 'prairie1748'],
+  ['prairie1725', 'prairie1721', 'prairie1698', 'prairie1704', 'prairie1748'],
+  ['roseDeaths', 'roseNumDeath', 'roseNumClaim', 'elderFrank'],
+  ['prairie1900', 'sogel1839', 'werpelohTree', 'dinaGowert', 'george-lead'],
+  ['fritz1880', 'minnie1880', 'epple1900', 'eppleIndex', 'ferguson', 'john1939', 'minnie1933', 'bangert1947', 'elis1914', 'lot194', 'vasbeck', 'willNum', 'lot119'],
+  ['berland1880', 'burlandCard', 'doctor', 'saintPie1863', 'honoreFamily', 'honoreParents', 'twoNicolas', 'guillaumeB', 'palcoIndex'],
+  ['lawrenceObit', 'eva1870', 'antonFamily', 'buedesheim1828', 'margarethaBio', 'gaulsheim1835'],
+  ['meidlHouse', 'meidlFamily', 'meidl1804', 'rauscherMarriage', 'hublBirth', 'meidlWedding', 'hublWedding', 'register'],
+]
 function collectionLinks(key) {
+  const group = [...new Set(researchGroups.filter(keys => keys.includes(key)).flat())]
+  if (group.length)
+    return '<h3>Compare related records</h3>' +
+      group.filter((entry) => entry !== key).map(sourceByKey).join('')
+  if (stantonSources.includes(key))
+    return '<h3>Compare the Stanton records</h3>' +
+      stantonSources.filter((entry) => entry !== key).map(sourceByKey).join('') +
+      sourceByKey('stlLookups')
   const entries =
     key === 'clanHome'
       ? [
@@ -740,6 +865,7 @@ function collectionLinks(key) {
 function record(i) {
   const r = R[i]
   const stableId = recordKey(r, i)
+  const volume = r.ledgerVolume || volumes.indexOf(r.key) + 1
   rememberPage(stableId ? 'record' : '', stableId)
   show(
     head(r.title, kinds(r) + ' · ' + r.year) +
@@ -749,7 +875,7 @@ function record(i) {
       (r.key === 'census'
         ? '<small>Sheet 27 · Lines 4–6</small><div class="census-detail"><img alt="LaGesse household, names and relationships" src="assets/plainville-1950.jpg"></div>'
         : '') +
-      (volumes.includes(r.key) ? '<div class="ledger"></div>' : '') +
+      (volume ? '<div class="ledger"></div>' : '') +
       (r.image
         ? '<img data-do="enlarge" alt="Source image" src="' +
           esc(r.image) +
@@ -807,11 +933,12 @@ function record(i) {
       list(r.ids),
     'wide',
   )
-  if (volumes.includes(r.key))
+  if (volume)
     openLedger(
       modal.querySelector('.ledger'),
-      volumes.indexOf(r.key) + 1,
+      volume,
       volumes.map((k) => R.find((entry) => entry.key === k)?.title || k),
+      r.ledgerPage,
     )
 }
 function persist(next) {
@@ -820,6 +947,13 @@ function persist(next) {
   delete next.edition4Fields
   delete next.edition5Fields
   delete next.edition6Fields
+  delete next.edition7Fields
+  delete next.edition8Fields
+  delete next.edition9Fields
+  delete next.edition10Fields
+  delete next.edition11Fields
+  delete next.edition12Fields
+  delete next.edition13Fields
   delete next.previousValcourtNote
   try {
     validate(next, va)

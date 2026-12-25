@@ -117,13 +117,20 @@
       ]
     },
     "fs": {
-      "name": "Frank Stanton",
-      "parents": [],
+      "name": "Frank L. Stanton Sr.",
+      "parents": [
+        "willSt",
+        "roseOL"
+      ],
       "place": "St. Louis",
-      "story": "Named as Bill’s father. A separate record naming Frank L. as his son would confirm this branch.",
+      "story": "Francis, age two in June 1900, appears as Frank, age twelve in 1910. His age and birth month fit the August 21, 1897 birth date of the Marine buried at Jefferson Barracks. The compiled family lists Francis Lawrence with the same lifespan (1897–1980). The link to the father of Bill and Frank Jr. remains provisional. A marriage to Rose Haas or an obituary naming the sons would help settle it.",
       "born": "",
       "died": "",
-      "alias": ""
+      "alias": "Francis Lawrence Stanton",
+      "inferred": [
+        "willSt",
+        "roseOL"
+      ]
     },
     "rose": {
       "name": "Rose Haas",
@@ -313,7 +320,14 @@
       "born": "",
       "died": "1922-06-30",
       "alias": "Joseph Meidl",
-      "parents": []
+      "parents": [
+        "mathiasM",
+        "barbHubl"
+      ],
+      "inferred": [
+        "mathiasM",
+        "barbHubl"
+      ]
     },
     "eve": {
       "name": "Eve Lunkenheimer",
@@ -322,7 +336,14 @@
       "born": "1860-01-03",
       "died": "1938-12-08",
       "alias": "Eve Meitl",
-      "parents": []
+      "parents": [
+        "antonL",
+        "maggieB"
+      ],
+      "inferred": [
+        "antonL",
+        "maggieB"
+      ]
     },
     "theresa": {
       "name": "Theresa Schroer",
@@ -447,20 +468,23 @@
     "john": {
       "name": "John E. Epple",
       "place": "Ferguson",
-      "story": "John and his son founded a construction company in 1924. A John E. Epple was buried in Lena’s cemetery lot in December 1939. The register gives a burial date only.",
-      "born": "",
-      "died": "",
+      "story": "A German-born carpenter and building contractor in Ferguson. John’s certificate identifies Wilhelmina as his late wife and John A. Epple in Columbia as the informant. The burial date matches the grave in Lena’s lot. The informant did not know either parent’s name.",
+      "born": "1867-01-26",
+      "died": "1939-12-27",
       "alias": "John E. Epple Sr.",
       "parents": []
     },
     "minnie": {
       "name": "Wilhelmina Bangert",
       "place": "Ferguson",
-      "story": "The Ferguson index records Minnie’s full first name and maiden surname. Her son’s obituary gives the names John E. and Minnie Epple.",
-      "born": "",
-      "died": "",
+      "story": "Her death certificate names John E. Epple, gives the same 117 N. Florissant Road address as John’s and names Fred Bangert and Elizabeth. The certificate gives June 24, 1866. The two census ages suggest June 1867. Her parents are directly named. Matching them to the 1880 household depends on the census evidence.",
+      "born": "1866-06-24",
+      "died": "1933-12-08",
       "alias": "Minnie Epple",
-      "parents": []
+      "parents": [
+        "fritzBang",
+        "elisBang"
+      ]
     },
     "builder": {
       "name": "John A. Epple",
@@ -525,7 +549,14 @@
       "born": "",
       "died": "1963-03-24",
       "alias": "Rose Ann Catudal",
-      "parents": []
+      "parents": [
+        "honoreB",
+        "emilieT"
+      ],
+      "inferred": [
+        "honoreB",
+        "emilieT"
+      ]
     },
     "yvonne": {
       "name": "Yvonne A. LaGesse",
@@ -862,11 +893,18 @@
     "johnS": {
       "name": "John Schroer",
       "place": "Prairie Dog Township",
-      "story": "The 1900 schedule shows an October 1839 birth in Germany. His age fits the elder John George in the Leoville cemetery survey. His full given names remain uncertain.",
+      "story": "The 1900 schedule shows an October 1839 birth in Germany. His age fits the elder John George in the Leoville cemetery survey. His full given names remain uncertain. A baptism for Johann Gerhard fits the October 1839 census entry and the exact birth date in a tree naming Dina and Leoville. A US record naming Werpeloh would close the gap between the two countries.",
       "born": "1839",
       "died": "",
-      "alias": "",
-      "parents": []
+      "alias": "Johann Gerhard Schröer",
+      "parents": [
+        "johannSch",
+        "reginaH"
+      ],
+      "inferred": [
+        "johannSch",
+        "reginaH"
+      ]
     },
     "bernS": {
       "name": "Bernadina Goebert",
@@ -892,7 +930,7 @@
     "sophiaL": {
       "name": "Sophia E. Valcourt",
       "place": "Clyde",
-      "story": "The family history names her Sophie Valcourt. David recorded the wedding expense on January 31, 1875. Their first three children were born in the L’Erable and Beaverville area. The Clyde census gives her birthplace as French Canada.",
+      "story": "The family history names her Sophie Valcourt. David recorded the wedding expense on January 31, 1875. Their first three children were born in the L’Erable and Beaverville area. The Clyde census gives her birthplace as French Canada. On his 1878 scouting trip David recorded Edward Valcare at Palmer. Two Valcore households appear in nearby Kansas census records. Neither identifies Sophie or states a relationship.",
       "born": "1852",
       "died": "",
       "alias": "Sophie Valcourt · Valcour",
@@ -992,12 +1030,19 @@
     },
     "rosalieHubert": {
       "name": "Rosalie Hubert",
-      "parents": [],
-      "place": "L’Erable",
+      "parents": [
+        "fxHubert",
+        "anastPer"
+      ],
+      "place": "Henryville, Québec · L’Erable, Illinois",
       "born": "",
       "died": "",
-      "story": "Married David II in 1849. Their second child was baptized at L’Erable by 1851.",
-      "alias": ""
+      "story": "The family history’s 1849 wedding matches Rose Hubert and David Dagesse in Henryville. A sibling profile explicitly calls her Rosalie Hubert LaGesse. Jean Baptiste’s family moved from the same Québec parish to the same Illinois county. His parents are shown here provisionally. The public marriage index omits the parents and the two sibling lists may share a source.",
+      "alias": "Rose Hubert · Rosalie LaGesse",
+      "inferred": [
+        "fxHubert",
+        "anastPer"
+      ]
     },
     "davidI": {
       "name": "David LaGesse I",
@@ -1819,12 +1864,9 @@
       "place": "Chambly",
       "born": "1737-03-18",
       "died": "1803-09-10",
-      "story": "",
+      "story": "His 1737 baptism and his 1764 marriage both name Étienne and Félicité. The marriage distinguishes the groom from his father by naming both parents and giving his parish as Rivière-des-Prairies.",
       "alias": "",
-      "inferred": [
-        "etDSr",
-        "felChaine"
-      ]
+      "inferred": []
     },
     "mjPied": {
       "name": "Marie-Josephte Piedalue",
@@ -1834,48 +1876,57 @@
       ],
       "place": "Chambly",
       "born": "1749-08-15",
-      "died": "1840-12-31",
-      "story": "",
+      "died": "1840-12-29",
+      "story": "Her 1764 marriage names Julien Piedalue and Félicité Bourassa. The baptism index reads Pierre Bertrand for the father, a discrepancy with the marriage. Her burial on 31 December 1840 identifies her as Étienne Dumas’s widow. The reported age of nearly 102 conflicts with the proposed 1749 birth.",
       "alias": "",
-      "inferred": [
-        "julienP",
-        "felBou"
-      ]
+      "inferred": []
     },
     "etDSr": {
       "name": "Étienne Dumas",
-      "parents": [],
-      "place": "",
-      "born": "",
+      "parents": [
+        "charlesDu",
+        "marieGui"
+      ],
+      "place": "Saint-Antoine-de-Tilly, Québec",
+      "born": "1704-04-21",
       "died": "",
-      "story": "",
+      "story": "The 1704 baptism places the family in La Durantaye. His marriage in 1731 names Charles and Marie again.",
       "alias": ""
     },
     "felChaine": {
       "name": "Félicité Chaine",
-      "parents": [],
-      "place": "",
+      "parents": [
+        "jbChes",
+        "elisBou"
+      ],
+      "place": "Saint-Antoine-de-Tilly, Québec",
       "born": "",
       "died": "",
-      "story": "",
-      "alias": ""
+      "story": "The 1731 marriage calls her Chesnay. Her son’s baptism and marriage use variants of the same surname.",
+      "alias": "Félicité Chesnay · Chenay"
     },
     "julienP": {
       "name": "Julien-Bertrand Piedalue",
-      "parents": [],
-      "place": "",
-      "born": "",
+      "parents": [
+        "julienSr",
+        "frAu"
+      ],
+      "place": "La Prairie, Québec",
+      "born": "1723-12-05",
       "died": "",
-      "story": "",
+      "story": "Two successive generations were named Julien. The 1748 marriage describes the groom’s father as deceased. The 1723 baptism supplies the son’s second name, Bertrand.",
       "alias": ""
     },
     "felBou": {
       "name": "Félicité Bourassa",
-      "parents": [],
-      "place": "",
-      "born": "",
+      "parents": [
+        "frBour",
+        "anneDen"
+      ],
+      "place": "La Prairie, Québec",
+      "born": "1725-11-21",
       "died": "",
-      "story": "",
+      "story": "Her baptism uses Detailly for her mother, while her marriage uses Deneau. Her parents’ marriage and her mother’s baptism help connect the two names.",
       "alias": ""
     },
     "denT": {
@@ -2370,6 +2421,868 @@
       "died": "",
       "story": "",
       "alias": ""
+    },
+    "willSt": {
+      "name": "William J. Stanton",
+      "parents": [
+        "patrickSt",
+        "margWilson"
+      ],
+      "place": "St. Louis",
+      "story": "William lived on Broadway with Rosie and Francis in 1900. By 1910 he was a widower living with the O’Briens. The compiled tree gives a December 1925 death, but that certificate describes a plumber married to Katherine. His mother is listed as Mary Wilson. A remarriage or directory record is needed before accepting this identification.",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "inferred": [
+        "patrickSt",
+        "margWilson"
+      ]
+    },
+    "roseOL": {
+      "name": "Rose Lee O’Laughlin",
+      "parents": [
+        "johnOL",
+        "maryOL"
+      ],
+      "place": "St. Louis",
+      "story": "Rosie in the 1900 census and Rosa in the Carondelet index. The census gives February 1873 and Irish-born parents. The compiled family gives 1872. George Loughlin, who lived with her family, is a likely brother. Her son Frank’s proposed wife Rose Haas belongs to the next generation. Two 1880 schedules list Rose, eight, as Mary’s daughter. Her four brothers match the four O’Laughlins indexed beside Rosa’s death. George was ten in 1880 and thirty in William’s household in 1900. The 1913 certificate for her likely brother John names both parents. The link to their father assumes they shared both parents.",
+      "born": "",
+      "died": "1906",
+      "alias": "Rosie Stanton · Rosa Stanton · Rose O’Laughlin",
+      "inferred": [
+        "johnOL",
+        "maryOL"
+      ]
+    },
+    "patrickSt": {
+      "name": "Patrick Stanton",
+      "parents": [
+        "patIreland",
+        "bridgetOC"
+      ],
+      "place": "County Limerick, Ireland · St. Louis",
+      "story": "The likely match is a widowed boatyard carpenter born in County Limerick. His death certificate and the 1900 ship carpenter’s census agree on an October birth and the trade. Birth years and ages conflict. The parents named by a Little Sisters of the Poor informant are provisional.",
+      "born": "",
+      "died": "1915-07-26",
+      "alias": "",
+      "inferred": [
+        "patIreland",
+        "bridgetOC"
+      ]
+    },
+    "margWilson": {
+      "name": "Margaret Wilson",
+      "parents": [],
+      "place": "Ireland · St. Louis",
+      "story": "Thomas P. Stanton’s death certificate names Patrick Stanton and Margaret Wilson. The Broadway census and the 1908 notice index support this reading. William’s possible 1925 certificate says Mary Wilson, so the link to William remains tentative.",
+      "born": "",
+      "died": "",
+      "alias": "Margaret Stanton · Marguerite Wilson"
+    },
+    "marySt": {
+      "name": "Marie Margaret Stanton",
+      "parents": [
+        "willSt",
+        "roseOL"
+      ],
+      "place": "St. Louis",
+      "story": "Mary, age eight, was listed as a niece in the O’Brien household with Frank and Elizabeth. Full name and years come from FamilySearch.",
+      "born": "1901",
+      "died": "1941",
+      "alias": "Mary Stanton",
+      "inferred": [
+        "willSt",
+        "roseOL"
+      ]
+    },
+    "lizSt": {
+      "name": "Elizabeth Anna Stanton",
+      "parents": [
+        "willSt",
+        "roseOL"
+      ],
+      "place": "St. Louis",
+      "story": "Listed as a seven-year-old niece in the O’Brien household. Full name and years come from FamilySearch. She belongs to Frank Sr.’s generation.",
+      "born": "1903",
+      "died": "1974",
+      "alias": "",
+      "inferred": [
+        "willSt",
+        "roseOL"
+      ]
+    },
+    "honoreB": {
+      "name": "Honoré Berland",
+      "place": "Rooks County, Kansas",
+      "story": "Recorded as Henry in the 1880 census with daughters Malvina and Rosa. Their names, siblings and county match the family attributed to Honoré. The census gives New York for his birthplace while a family tree gives Québec.",
+      "alias": "Henry Burland · Henry Berland",
+      "born": "",
+      "died": "",
+      "parents": [
+        "nicolB",
+        "josephteS"
+      ],
+      "inferred": [
+        "nicolB",
+        "josephteS"
+      ]
+    },
+    "emilieT": {
+      "name": "Émilie Tétreault",
+      "place": "Rooks County, Kansas",
+      "story": "Amelia in Kansas. Her proposed birth surname comes from a Saint-Pie marriage index and a compiled family. The 1880 census gives Canada as her birthplace.",
+      "alias": "Amelia Tetrault · Amélie Berland",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "antonL": {
+      "name": "Franciscus Antonius Lunkenheimer",
+      "place": "Washington County, Kansas",
+      "story": "The 1870 farmer was 42 and born in Hesse-Darmstadt. His proposed baptism in Büdesheim gives April 25 while the compiled tree gives April 9. Accounts also differ between 1878 and 1879 for his death.",
+      "alias": "Anton Lunkenheimer",
+      "born": "1828",
+      "died": "",
+      "parents": [
+        "christophL",
+        "cathMerz"
+      ],
+      "inferred": [
+        "christophL",
+        "cathMerz"
+      ]
+    },
+    "maggieB": {
+      "name": "Margaretha Brisbois",
+      "place": "Washington County, Kansas",
+      "story": "Margaret in 1870. Her family profile names the five children on that schedule in the same order. It also identifies her as Maggie Heck after a later marriage. The proposed Gaulsheim birth needs confirmation from the register.",
+      "alias": "Marguerite Brisbois · Margaret Lunkenheimer · Maggie Heck",
+      "born": "",
+      "died": "",
+      "parents": [
+        "jacobBr",
+        "annaLill"
+      ],
+      "inferred": [
+        "jacobBr",
+        "annaLill"
+      ]
+    },
+    "christophL": {
+      "name": "Christoph Lunkenheimer",
+      "place": "Büdesheim, Germany",
+      "story": "Named as the father of Franciscus Antonius on page 55 of the Catholic register. The connection from this infant to the Kansas farmer remains inferred.",
+      "alias": "Christophorus Lunkenheimer",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "cathMerz": {
+      "name": "Catharina Merz",
+      "place": "Büdesheim, Germany",
+      "story": "The Catholic register gives her birth surname in the April 1828 entry for Franciscus Antonius.",
+      "alias": "Katharina Merz",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "jacobBr": {
+      "name": "Jacob Johann Brisbois",
+      "place": "Gaulsheim, Germany",
+      "story": "Named in the biography of Margaretha, with a citation to her 1835 German baptism index. The biography uses the Latin form Jacobi Johannis. This identification needs the original entry.",
+      "alias": "Jacobi Johannis Brisbois",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "annaLill": {
+      "name": "Anna Margaretha Lill",
+      "place": "Gaulsheim, Germany",
+      "story": "Proposed mother in Margaretha’s biography. The cited baptism index and the connection to the Kansas household still need verification.",
+      "alias": "Annae Margarethae Lill",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "mathiasM": {
+      "name": "Matthias Meidl",
+      "place": "Kaltenbrunn, Bohemia",
+      "story": "The Kansas register names Matthias. A Bohemian household includes Joseph with the 1846–1922 lifespan. The compiled sources agree on the marriage and death but give different birth dates.",
+      "alias": "Mathias Meidl",
+      "born": "1804",
+      "died": "1849-03-05",
+      "parents": [
+        "blasiusM",
+        "rauscherA"
+      ],
+      "inferred": [
+        "blasiusM",
+        "rauscherA"
+      ]
+    },
+    "barbHubl": {
+      "name": "Barbara Hubl",
+      "place": "Kaltenbrunn, Bohemia",
+      "story": "Proposed mother only. The Kansas family register names Katrina Hubl. The family reconstructed from the Všeruby registers names Barbara as Matthias’s wife and includes both a daughter Katharina and a son Joseph. Joseph’s baptism is needed to resolve this.",
+      "alias": "Barbara Huebl · Hübl · Hiebl",
+      "born": "1811",
+      "died": "1867",
+      "parents": [
+        "georgHubl",
+        "barbaraW"
+      ],
+      "inferred": [
+        "georgHubl",
+        "barbaraW"
+      ]
+    },
+    "blasiusM": {
+      "name": "Blasius Georg Meidl",
+      "place": "Kaltenbrunn, Bohemia",
+      "story": "The family tree identifies him as the father of Matthias with his first wife Anna Maria Rauscher. His later wife was also named Anna Maria.",
+      "alias": "Blasius Meidl",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "rauscherA": {
+      "name": "Anna Maria Rauscher",
+      "place": "Kaltenbrunn, Bohemia",
+      "story": "The account lists Matthias as her son and cites the Všeruby marriage register. Check the first marriage against Matthias’s 1804 baptism.",
+      "alias": "",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "fritzBang": {
+      "name": "Fritz Bangert",
+      "alias": "Frederick Bangert · possibly Johann Friedrich Ludwig Bangert",
+      "parents": [
+        "christianBang",
+        "henrietteR"
+      ],
+      "place": "Ferguson",
+      "story": "A Prussian-born wagon maker. The 1880 census puts him beside Louis, a shoemaker. In 1900 the wagon maker lived beside the Epples and still had daughter Emma at home. The 1900 entry gives February 1825, but the earlier age suggests a different year. The Vasbeck husband of Marie Elisabeth Lix was born on 15 February 1825. His parents are provisional until a migration or parish record connects the two households.",
+      "born": "",
+      "died": "",
+      "inferred": [
+        "christianBang",
+        "henrietteR"
+      ]
+    },
+    "elisBang": {
+      "name": "Elizabeth Lix",
+      "alias": "Elizabeth Bangert · Marie Elisabeth Lix",
+      "parents": [
+        "christianLix",
+        "mariaBang"
+      ],
+      "place": "Waldeck, Germany · Ferguson",
+      "story": "In Ferguson two neighbors shared the name Elizabeth Bangert. The 1947 certificate names Frederick Bangert and Elizabeth Lix together. The burial dates put their likely daughter beside the widow from Waldeck. The widow’s certificate gives 29 March 1829, while the Vasbeck bride was born 25 March 1830. Her husband’s birth month and year and her parents’ given names support the match.",
+      "born": "",
+      "died": "1914-08-12",
+      "inferred": [
+        "christianLix",
+        "mariaBang"
+      ]
+    },
+    "patIreland": {
+      "name": "Patrick Stanton",
+      "place": "Ireland",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [],
+      "story": "Named on the 1915 death certificate of the Irish-born boatyard carpenter Patrick Stanton. The record gives Ireland for both parents. County Limerick is the son’s reported birthplace. An Irish parish record is needed to corroborate the family."
+    },
+    "bridgetOC": {
+      "name": "Bridget O’Callaghan",
+      "place": "Ireland",
+      "born": "",
+      "died": "",
+      "alias": "",
+      "parents": [],
+      "story": "Named on the 1915 death certificate of the Irish-born boatyard carpenter Patrick Stanton. The record gives Ireland for both parents. County Limerick is the son’s reported birthplace. An Irish parish record is needed to corroborate the family."
+    },
+    "maryOL": {
+      "name": "Mary O’Laughlin",
+      "alias": "Mary Lawler · possible spelling Lawlor",
+      "born": "",
+      "died": "",
+      "place": "Ireland · St. Louis",
+      "parents": [],
+      "story": "Mary kept house with five children in St. Louis. James and Frank were born in New York, John in Michigan, George and Rose in Missouri. The second enumeration gives Ireland for both parents of the children. Neither schedule names their father or gives Mary’s birth surname. The certificate of the Michigan-born son appears to give her birth name as Lawler. The final letters are hard to distinguish."
+    },
+    "georgHubl": {
+      "name": "Georg Hubl",
+      "alias": "George Hubl · Georg Hiebl",
+      "place": "Kaltenbrunn, Bohemia",
+      "story": "Barbara’s marriage entry identifies her father at house 11. The surname is also transcribed Huebl.",
+      "parents": [],
+      "born": "",
+      "died": ""
+    },
+    "barbaraW": {
+      "name": "Barbara",
+      "alias": "Possibly Barbara Weller",
+      "place": "Bohemia",
+      "story": "Named as the bride’s mother in the February 1832 marriage entry. Weller comes from the compiled pedigree. The handwriting after geborene is difficult to read.",
+      "parents": [],
+      "born": "",
+      "died": ""
+    },
+    "nicolB": {
+      "name": "Nicolas Berland",
+      "alias": "Nicolaus Berland · Nicholas Berland",
+      "place": "Québec · Illinois",
+      "story": "Two pedigrees name Nicolas as Honoré’s father. The reconstruction with Josephte Surprenant places another Nicolas one generation earlier. Neither marriage record has been verified from a parish image.",
+      "parents": [],
+      "born": "",
+      "died": ""
+    },
+    "josephteS": {
+      "name": "Josephte Surprenant",
+      "alias": "Marie Josephte Surprenant",
+      "place": "Québec",
+      "story": "Proposed mother of Honoré. A second tree assigns Josephte Roy to this position, but the more detailed reconstruction places Roy as Nicolas’s mother. The 1863 marriage entry is needed to settle this. The 1836 Saint-Valentin marriage date and spouse agree across two compilations. Nos Origines identifies her parents, conditional on this being Honoré’s family.",
+      "parents": [
+        "josSur",
+        "jDetour"
+      ],
+      "born": "",
+      "died": "",
+      "inferred": [
+        "josSur",
+        "jDetour"
+      ]
+    },
+    "johannSch": {
+      "name": "Johann Schröer",
+      "place": "Werpeloh, Hanover",
+      "parents": [],
+      "born": "",
+      "died": "",
+      "alias": "Johann Schroer",
+      "story": "The baptism book names Johann in the parents’ column. A later compilation adds Heinrich Wilhelm. Those additional given names need a marriage record."
+    },
+    "reginaH": {
+      "name": "Regina Heinrichs",
+      "place": "Werpeloh, Hanover",
+      "parents": [],
+      "born": "",
+      "died": "",
+      "alias": "Regina Hendricks",
+      "story": "The second line of the parents’ column appears to read Heinrichs Regina. The compiled tree spells her surname Hendricks."
+    },
+    "johnOL": {
+      "name": "John O’Laughlin",
+      "alias": "",
+      "place": "Ireland",
+      "parents": [],
+      "born": "",
+      "died": "",
+      "story": "The likely father of Rose. Frank O’Laughlin reported an Irish-born John as the father of the Michigan-born John who died in 1913. The census lists Mary as widowed in 1880. No death date for the elder John has been established."
+    },
+    "christianBang": {
+      "name": "Christian Friedrich Bangert",
+      "alias": "",
+      "story": "Vasbeck family 40 records his marriage on 3 December 1823. Their first child Johann Friedrich Ludwig appears as the husband in family 45.",
+      "place": "Vasbeck, Waldeck, Germany",
+      "parents": [],
+      "born": "",
+      "died": ""
+    },
+    "henrietteR": {
+      "name": "Maria Friederike Henriette Rudolph",
+      "alias": "",
+      "story": "The fifth child in the Rudolph entry on page 163 was born in 1801 and married into Bangert family 40. That entry identifies her eldest son as the husband in family 45.",
+      "place": "Vasbeck, Waldeck, Germany",
+      "parents": [],
+      "born": "",
+      "died": ""
+    },
+    "christianLix": {
+      "name": "Christian Lix",
+      "alias": "",
+      "story": "Elizabeth’s certificate names Christian and gives Waldeck as his birthplace. Family 732 in the Vasbeck book identifies the Lix household whose daughter married into family 45.",
+      "place": "Vasbeck, Waldeck, Germany",
+      "parents": [],
+      "born": "",
+      "died": ""
+    },
+    "mariaBang": {
+      "name": "Marie Elisabeth Bangert",
+      "alias": "",
+      "story": "Elizabeth’s Missouri certificate gives only Maria. The identification depends on the Vasbeck book, which links a daughter of Bangert family 35 to Lix family 732 and her daughter back to Bangert family 45.",
+      "place": "Vasbeck, Waldeck, Germany",
+      "parents": [],
+      "born": "",
+      "died": ""
+    },
+    "charlesDu": {
+      "name": "Charles Dumas",
+      "alias": "Charles Dumats",
+      "place": "Saint-Antoine-de-Tilly, Québec",
+      "born": "1671-05-07",
+      "died": "",
+      "story": "",
+      "parents": [
+        "frDu",
+        "marFoy"
+      ]
+    },
+    "marieGui": {
+      "name": "Marie Guignard",
+      "alias": "Marie Guignart",
+      "place": "Saint-Antoine-de-Tilly, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "pGui",
+        "jeanGuil"
+      ]
+    },
+    "jbChes": {
+      "name": "Jean-Baptiste Chesnay",
+      "alias": "Jean-Baptiste Lagarenne",
+      "place": "Saint-Antoine-de-Tilly, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "elisBou": {
+      "name": "Élisabeth Boucher",
+      "alias": "",
+      "place": "Saint-Antoine-de-Tilly, Québec",
+      "born": "1682-02-12",
+      "died": "",
+      "story": "Her 1703 marriage identifies her as Julien Maufils’s widow. Her baptism gives the longer form of her mother’s name.",
+      "parents": [
+        "jeanBouQ",
+        "marPare"
+      ]
+    },
+    "julienSr": {
+      "name": "Julien Piedalue",
+      "alias": "Julien Piedalu dit Laprairie",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "The 1716 and 1722 La Prairie entries give the same paternal name and different spellings for Marie. The second entry calls Julien single, leaving uncertainty about whether both grooms were the same man.",
+      "parents": [
+        "pPied",
+        "marDol"
+      ]
+    },
+    "frAu": {
+      "name": "Françoise Aupry",
+      "alias": "Françoise Auprix",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "lbAu",
+        "anneDu"
+      ]
+    },
+    "frBour": {
+      "name": "François Joachim Bourassa",
+      "alias": "",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "frBourSr",
+        "marLeb"
+      ]
+    },
+    "anneDen": {
+      "name": "Marie Anne Deneau",
+      "alias": "Marie Anne Detailly",
+      "place": "La Prairie, Québec",
+      "born": "1704-02-27",
+      "died": "",
+      "story": "",
+      "parents": [
+        "jacDen",
+        "marRiv"
+      ]
+    },
+    "frDu": {
+      "name": "François Dumas",
+      "alias": "",
+      "place": "Sainte-Famille, Île d’Orléans",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "marFoy": {
+      "name": "Marguerite Foy",
+      "alias": "",
+      "place": "Sainte-Famille, Île d’Orléans",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "pGui": {
+      "name": "Pierre Guignard",
+      "alias": "",
+      "place": "La Durantaye, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "nicGuign",
+        "isLais"
+      ]
+    },
+    "jeanGuil": {
+      "name": "Jeanne Guillemet",
+      "alias": "",
+      "place": "La Durantaye, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "nicGui",
+        "marSelle"
+      ]
+    },
+    "jeanBouQ": {
+      "name": "Jean Boucher",
+      "alias": "",
+      "place": "Sainte-Anne-de-Beaupré, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "marPare": {
+      "name": "Marie Madeleine Paré",
+      "alias": "",
+      "place": "Sainte-Anne-de-Beaupré, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "pPied": {
+      "name": "Pierre Piedalue",
+      "alias": "",
+      "place": "France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "marDol": {
+      "name": "Marie Dolbaut",
+      "alias": "Marie Dolibon",
+      "place": "France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "lbAu": {
+      "name": "Louis Bertrand Aupry",
+      "alias": "",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "jeanAu",
+        "frCoef"
+      ]
+    },
+    "anneDu": {
+      "name": "Anne Dumas",
+      "alias": "",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "reneDu",
+        "marLong"
+      ]
+    },
+    "frBourSr": {
+      "name": "François Bourassa",
+      "alias": "",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "frBourOld",
+        "margDuga"
+      ]
+    },
+    "marLeb": {
+      "name": "Marie Leber",
+      "alias": "Marie Lebert",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "frLeber",
+        "jeanTet"
+      ]
+    },
+    "jacDen": {
+      "name": "Jacques Deneau",
+      "alias": "Jacques Detailly",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "marRiv": {
+      "name": "Marie Rivet",
+      "alias": "Marie Rive",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "reneDu": {
+      "name": "René Dumas",
+      "alias": "",
+      "place": "Québec",
+      "born": "",
+      "died": "",
+      "story": "The 1671 wedding places René at Fort Saint-Louis and gives Sainte-Croix in Tours as his home parish. His daughter Anne’s baptism and marriage both identify Marie Lelong as her mother.",
+      "parents": [
+        "claudeDu",
+        "frLeg"
+      ]
+    },
+    "marLong": {
+      "name": "Marie Lelong",
+      "alias": "",
+      "place": "Québec",
+      "born": "",
+      "died": "",
+      "story": "Her marriage names Toussaint parish in Rennes. Look for Marie le Long in the top left margin.",
+      "parents": [
+        "matLong",
+        "perMoret"
+      ]
+    },
+    "jeanAu": {
+      "name": "Jean Aupry",
+      "alias": "",
+      "place": "France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "frCoef": {
+      "name": "Françoise Coeffard",
+      "alias": "",
+      "place": "France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "claudeDu": {
+      "name": "Claude Dumas",
+      "alias": "",
+      "place": "Tours, France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "frLeg": {
+      "name": "Françoise Léger",
+      "alias": "",
+      "place": "Tours, France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "matLong": {
+      "name": "Mathurin Lelong",
+      "alias": "",
+      "place": "Rennes, France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "perMoret": {
+      "name": "Perrine Moret",
+      "alias": "",
+      "place": "Rennes, France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "nicGuign": {
+      "name": "Nicolas Guignard",
+      "alias": "",
+      "place": "France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "isLais": {
+      "name": "Isabelle Laisné",
+      "alias": "",
+      "place": "France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "nicGui": {
+      "name": "Nicolas Guillemet",
+      "alias": "Nicolas Guilmet",
+      "place": "Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": [
+        "nicGuiSr",
+        "jeanSaute"
+      ]
+    },
+    "marSelle": {
+      "name": "Marie Selle",
+      "alias": "",
+      "place": "Québec",
+      "born": "",
+      "died": "",
+      "story": "The priest recorded her father Guillaume as deceased. The wedding names Bois-Guillaume in the diocese of Rouen.",
+      "parents": [
+        "guillSelle",
+        "marDorm"
+      ]
+    },
+    "nicGuiSr": {
+      "name": "Nicolas Guillemet",
+      "alias": "",
+      "place": "Diocese of Soissons, France",
+      "born": "",
+      "died": "",
+      "story": "Father of the groom in the 1667 Québec marriage. His son also used Nicolas.",
+      "parents": []
+    },
+    "jeanSaute": {
+      "name": "Jeanne Saute",
+      "alias": "",
+      "place": "Diocese of Soissons, France",
+      "born": "",
+      "died": "",
+      "story": "The LaFrance transcription reads Saute. The surname is difficult to distinguish in the 1667 entry.",
+      "parents": []
+    },
+    "guillSelle": {
+      "name": "Guillaume Selle",
+      "alias": "",
+      "place": "Bois-Guillaume, France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "marDorm": {
+      "name": "Marguerite Dormesnil",
+      "alias": "Marguerite d’Ormesnil",
+      "place": "Bois-Guillaume, France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "frBourOld": {
+      "name": "François Bourassa",
+      "alias": "",
+      "place": "France",
+      "born": "",
+      "died": "",
+      "story": "The father of the groom at Contrecœur in 1684. Three successive generations used François, with Joachim included at the 1698 baptism.",
+      "parents": []
+    },
+    "margDuga": {
+      "name": "Marguerite Duga",
+      "alias": "",
+      "place": "France",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "frLeber": {
+      "name": "François Leber",
+      "alias": "",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "jeanTet": {
+      "name": "Jeanne Tétart",
+      "alias": "",
+      "place": "La Prairie, Québec",
+      "born": "",
+      "died": "",
+      "story": "",
+      "parents": []
+    },
+    "fxHubert": {
+      "name": "François-Xavier Hubert",
+      "alias": "Francis Xavier Hubert",
+      "place": "L’Acadie, Québec · Iroquois County, Illinois",
+      "story": "The proposed father married Marie Anastasie Perreault in 1823. Sources disagree on whether he was born in 1794 or 1805. The Henryville marriage entry for Rose is the next check before extending his line.",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "anastPer": {
+      "name": "Marie Anastasie Perrault",
+      "alias": "Anastasie Perreault",
+      "place": "L’Acadie, Québec · Illinois",
+      "story": "Two sibling lists connect this couple to Rosalie and Jean Baptiste. The Québec family compilation records the couple and several other children but does not list Rosalie among the married children it covers.",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "josSur": {
+      "name": "Joseph Surprenant",
+      "alias": "",
+      "place": "L’Acadie, Québec",
+      "story": "Nos Origines lists two marriages. The family list connects Josephte, wife of Nicolas Berland, with the first marriage to Josephe Detour in 1810.",
+      "born": "",
+      "died": "",
+      "parents": []
+    },
+    "jDetour": {
+      "name": "Josephe Detour",
+      "alias": "",
+      "place": "L’Acadie, Québec",
+      "story": "Listed as Josephte’s mother in the 1836 couple profile and the earlier L’Acadie family list. Both entries belong to the same compilation.",
+      "born": "",
+      "died": "",
+      "parents": []
     }
   },
   "records": [
@@ -4404,9 +5317,1536 @@
       "quote": "",
       "event": "1634-03-14",
       "image": "assets/guyon-dossier.jpg"
+    },
+    {
+      "key": "frank1900",
+      "title": "Francis on Broadway, age two",
+      "ids": [
+        "willSt",
+        "roseOL",
+        "fs"
+      ],
+      "year": "1900",
+      "note": "St. Louis, ward 11, district 175, sheet 12B, lines 51–54. William J. and Rosie Stanton report four years of marriage and one living child. Francis is their son. His birth year looks like 1887, but August and age two on June 9 imply 1897. George Loughlin, 30, is listed as William’s brother-in-law. Both spouses report Missouri births and Irish-born parents.",
+      "url": "https://archive.org/details/12thcensusofpopu893unit/page/n856/mode/1up",
+      "kind": "Federal census",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/stantons-1900.jpg",
+      "event": "1900-06-09"
+    },
+    {
+      "key": "frankCard",
+      "title": "The conflicting year on Francis’s index card",
+      "ids": [
+        "willSt",
+        "roseOL",
+        "fs"
+      ],
+      "year": "1900",
+      "note": "Missouri Soundex S353, roll 245, frame 3741. The card repeats the age and year conflict and identifies the same four people. It points to the original census and counts as the same evidence.",
+      "url": "https://archive.org/details/soundex1900mo245/page/n3740/mode/1up",
+      "kind": "Census index",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/stanton-card-1900.jpg"
+    },
+    {
+      "key": "patrick1900",
+      "title": "Patrick and Margaret, seven pages earlier",
+      "ids": [
+        "patrickSt",
+        "margWilson"
+      ],
+      "year": "1900",
+      "note": "St. Louis, district 175, sheet 9A, lines 33–36. Patrick, a ship carpenter, and Margaret were born in Ireland. They report 40 years of marriage. Thomas Stanton and William Burns are also here. William Burns is a different man from William J. Stanton on sheet 12B. The two Stanton households share a street and district. This page alone cannot establish their relationship.",
+      "url": "https://archive.org/details/12thcensusofpopu893unit/page/n849/mode/1up",
+      "kind": "Federal census",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/patrick-stanton-1900.jpg"
+    },
+    {
+      "key": "rosaNotice",
+      "title": "Rosa’s death and four other Stantons",
+      "ids": [
+        "willSt",
+        "roseOL",
+        "fs",
+        "marySt",
+        "lizSt"
+      ],
+      "year": "1906",
+      "note": "December 8, page 11, column b. The index marks Rosa Stanton as a death and lists William J., Frank, Mary and Elizabeth Stanton in the same column. The article itself is needed to verify the relationships.",
+      "url": "https://www.slcl.org/research-learn/genealogy/st-louis-genealogy/st-louis-newspapers/carondelet-news/1903-1907/stanton-stover",
+      "kind": "Newspaper index",
+      "by": "St. Louis County Library · Carondelet News"
+    },
+    {
+      "key": "rosaKin",
+      "title": "George and three other O’Laughlins",
+      "ids": [
+        "willSt",
+        "roseOL",
+        "fs"
+      ],
+      "year": "1906",
+      "note": "December 8, page 11, column b. George, Frank, James and John O’Laughlin share the reference for Rosa Stanton’s death. George fits the brother-in-law in 1900. Other items can share a column, so the four men have not been added as siblings.",
+      "url": "https://www.slcl.org/research-learn/genealogy/st-louis-genealogy/st-louis-newspapers/carondelet-news/1903-1907/o-ozier",
+      "kind": "Newspaper index",
+      "by": "St. Louis County Library · Carondelet News"
+    },
+    {
+      "key": "roseMaiden",
+      "title": "Rose Stanton’s maiden name",
+      "ids": [
+        "willSt",
+        "roseOL"
+      ],
+      "year": "1906",
+      "note": "The December 1 St. Louis Post-Dispatch index identifies Rose Stanton as née O’Laughlin. This is a publication date. The full notice could identify her relatives.",
+      "url": "https://annsweb.org/Wasserman/sources/1906MoObitIndex.htm",
+      "kind": "Newspaper index",
+      "by": "St. Louis Public Library · 1906 obituary index mirror"
+    },
+    {
+      "key": "margNotice",
+      "title": "A death on the Stanton side",
+      "ids": [
+        "patrickSt",
+        "margWilson",
+        "willSt"
+      ],
+      "year": "1908",
+      "note": "June 13, page 10, column c. Margaret Stanton is indexed as a death. Patrick, Thomas and William Stanton share that reference. Patrick and Thomas appear with Margaret on the 1900 schedule.",
+      "url": "https://www.slcl.org/research-learn/genealogy/st-louis-genealogy/st-louis-newspapers/carondelet-news/1908/sick-sylvan-lodge",
+      "kind": "Newspaper index",
+      "by": "St. Louis County Library · Carondelet News"
+    },
+    {
+      "key": "obrienNotice",
+      "title": "The O’Brien connection",
+      "ids": [
+        "patrickSt",
+        "margWilson",
+        "willSt"
+      ],
+      "year": "1908",
+      "note": "Mrs. Martin O’Brien appears on June 13, page 10, column c, alongside the Stanton entries. The column includes several deaths. The 1910 census independently places Patrick and William with Martin O’Brien.",
+      "url": "https://www.slcl.org/research-learn/genealogy/st-louis-genealogy/st-louis-newspapers/carondelet-news/1908/nadjas-owen",
+      "kind": "Newspaper index",
+      "by": "St. Louis County Library · Carondelet News"
+    },
+    {
+      "key": "frank1910",
+      "title": "Frank, Mary and Elizabeth on East Marceau",
+      "ids": [
+        "willSt",
+        "fs",
+        "marySt",
+        "lizSt",
+        "patrickSt"
+      ],
+      "year": "1910",
+      "note": "St. Louis, ward 12, district 202, sheet 10A, family 210. Martin J. O’Brien heads the household. Lines 30–34 list William J. Stanton, widowed brother-in-law, Frank, 12, nephew, Mary, 8, and Elizabeth, 7, nieces, and Patrick, widowed father-in-law. The relationships refer to Martin. Compare the five names with the 1906 and 1908 newspaper indexes.",
+      "url": "https://archive.org/details/13thcensus1910po816unit/page/n1545/mode/1up",
+      "kind": "Federal census",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/stantons-1910.jpg"
+    },
+    {
+      "key": "frankTypo",
+      "title": "Why Frank was hard to find",
+      "ids": [
+        "fs"
+      ],
+      "year": "1910",
+      "note": "The Missouri index files Frank under STAIMTON. The card gives age 12, birthplace Missouri, Martin J. O’Brien, district 0202 and family 0210. Those numbers lead to the handwritten Stanton entry. This card indexes the same census.",
+      "url": "https://archive.org/details/soundex1910mo229/page/n286/mode/1up",
+      "kind": "Census index",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/frank-1910-index.jpg"
+    },
+    {
+      "key": "stantonTree",
+      "title": "Francis Lawrence and his two sisters",
+      "ids": [
+        "willSt",
+        "roseOL",
+        "fs",
+        "marySt",
+        "lizSt",
+        "patrickSt",
+        "margWilson"
+      ],
+      "year": "1896–1980",
+      "note": "FamilySearch profile LVFH-T16 connects William and Rose Lee O’Laughlin to Francis Lawrence (1897–1980), Marie Margaret and Elizabeth Anna. It names Patrick Stanton and Marguerite Wilson as William’s parents. The 1896 marriage year fits the 1900 census. The profile cites that census, so it is not independent proof. The connection to Rose Haas and her sons remains inferred.",
+      "url": "https://ancestors.familysearch.org/en/LVFH-T16/william-j.-stanton-1870-1925",
+      "kind": "Compiled genealogy",
+      "by": "FamilySearch · shared tree"
+    },
+    {
+      "key": "berland1880",
+      "title": "Rosa and Malvina in one household",
+      "ids": [
+        "roseb",
+        "honoreB",
+        "emilieT"
+      ],
+      "year": "1880",
+      "by": "US Census Bureau · National Archives",
+      "url": "https://archive.org/details/10thcensus0395unit/page/n307/mode/1up",
+      "note": "Rooks County, Kansas, district 266, page 6, lines 2–8. Henry and Amelia appear with Clara, Edward, Malvina, Rosa and Hector. The sisters match the two wives of Dr. Catudal in the Plainville history. Rosa is eight here, a little younger than her obituary index suggests.",
+      "kind": "Federal census",
+      "image": "assets/berland-rooks-1880.jpg"
+    },
+    {
+      "key": "burlandCard",
+      "title": "Filed under Burland",
+      "ids": [
+        "roseb",
+        "honoreB",
+        "emilieT"
+      ],
+      "year": "1880",
+      "by": "US Census Bureau · National Archives",
+      "url": "https://archive.org/details/soundex1880ks006/page/n1537/mode/1up",
+      "note": "Kansas Soundex B645, card 1538. Melvina and Rosa are daughters, both born in Illinois. Hector continues on the next card. This is the index to the same household.",
+      "kind": "Census index",
+      "image": "assets/berland-1880.jpg"
+    },
+    {
+      "key": "saintPie1863",
+      "title": "A marriage in Saint-Pie",
+      "ids": [
+        "honoreB",
+        "emilieT"
+      ],
+      "year": "1863",
+      "by": "Mes Aïeux · Québec",
+      "url": "https://www.mesaieux.com/genealogy/emilie_tetreault",
+      "note": "The index pairs Honoré Berland and Émilie Tétreault in Saint-Pie, Québec. This fits the Canadian birth of their eldest listed daughter and later Illinois births. The index does not identify either set of parents.",
+      "kind": "Marriage index"
+    },
+    {
+      "key": "honoreFamily",
+      "title": "The Berland family in Palco",
+      "ids": [
+        "roseb",
+        "honoreB",
+        "emilieT"
+      ],
+      "year": "1922",
+      "by": "Ancestry · family trees",
+      "url": "https://www.ancestry.com/genealogy/records/honore-berland-24-23r594",
+      "note": "The compiled profile lists Amelia Tetrault and children including Malvina, Rose Anne, Clara, Edward and Hector. Its death date for Honoré agrees with the local newspaper index. Proposed parents Nicolaus Berland and Josephe Roy remain leads because of inconsistent birth years. Check the 1863 marriage.",
+      "kind": "Compiled genealogy"
+    },
+    {
+      "key": "palcoIndex",
+      "title": "Honoré in the Plainville Times",
+      "ids": [
+        "honoreB"
+      ],
+      "year": "1922",
+      "by": "Harlan Lill · Rooks County KSGenWeb",
+      "url": "https://ksgenweb.org/KSRooks/record/obitLill-02.html",
+      "note": "The January 26 issue indexes Honoré Berland, 81, who died January 23. Obtain the article to check for Rose Catudal among his daughters.",
+      "kind": "Newspaper index"
+    },
+    {
+      "key": "eva1870",
+      "title": "Eva and Lawrence in Washington Township",
+      "ids": [
+        "eve",
+        "antonL",
+        "maggieB"
+      ],
+      "year": "1870",
+      "by": "US Census Bureau · National Archives",
+      "url": "https://archive.org/details/populationschedu0442unit/page/n675/mode/1up",
+      "note": "Washington County, Kansas, June 11, household 173, lines 14–20. A. Lunkenheimer and Margaret are from Hesse-Darmstadt. Eva, 8, and Lawrence, 6, were born in Illinois. Her age implies about 1862, in conflict with the January 1860 birth in her obituary. The census has no relationship column.",
+      "kind": "Federal census",
+      "image": "assets/lunkenheimer-1870.jpg"
+    },
+    {
+      "key": "lawrenceObit",
+      "title": "Lawrence names his sister Eve",
+      "ids": [
+        "eve",
+        "antonL",
+        "maggieB"
+      ],
+      "year": "1929",
+      "by": "Oberlin Herald · January 17",
+      "url": "https://www.ksgenweb.org/KSDecatur/obituaries/lawrence_lunkenheimer.htm",
+      "note": "Lawrence’s obituary names Eve Meitl of Leoville as a surviving sister. His Illinois birth in 1864 and childhood move to Hanover match the 1870 household. It does not name their parents.",
+      "kind": "Newspaper obituary"
+    },
+    {
+      "key": "antonFamily",
+      "title": "The Lunkenheimers from Hesse to Kansas",
+      "ids": [
+        "eve",
+        "antonL",
+        "maggieB",
+        "christophL",
+        "cathMerz"
+      ],
+      "year": "1828–1878",
+      "by": "FamilySearch · K6M3-75W",
+      "url": "https://ancestors.familysearch.org/en/K6M3-75W/franciscus-antonius-lunkenheimer-1828-1878",
+      "note": "The profile pairs Anton with Margaretha Brisbois and lists Eve, Anton, Lawrence, Katherine and Marguerite in the order seen in 1870. It identifies Christoph and Catharina as Anton’s parents. The 1828 baptism and the adult farmer agree in age and region, but the day differs and a migration record would strengthen the link.",
+      "kind": "Compiled genealogy"
+    },
+    {
+      "key": "buedesheim1828",
+      "title": "The fourth baptism on page 55",
+      "ids": [
+        "antonL",
+        "christophL",
+        "cathMerz"
+      ],
+      "year": "1828",
+      "by": "Diocese of Mainz · Matricula Online",
+      "url": "https://data.matricula-online.eu/de/deutschland/mainz/buedesheim-st-aureus-und-justina/Nr.+B%25C3%25BCdesheim+04/?pg=31",
+      "note": "Büdesheim, St. Aureus und Justina, volume 04, image 31, right page, fourth entry. The Latin entry names Franciscus Antonius, Christoph Lunkenheimer and Catharina Merz. The date reads vigesima quinta Aprilis, April 25. The family tree gives April 9. Open the image and zoom into the right page.",
+      "kind": "Baptism register"
+    },
+    {
+      "key": "margarethaBio",
+      "title": "From Margaretha Brisbois to Maggie Heck",
+      "ids": [
+        "eve",
+        "maggieB",
+        "jacobBr",
+        "annaLill"
+      ],
+      "year": "1835–1911",
+      "by": "WikiTree · Brisbois-121",
+      "url": "https://www.wikitree.com/wiki/Brisbois-121",
+      "note": "The biography identifies both parents and cites an August 1835 baptism. The structured parent fields are empty. The same page names Eve, Lawrence and their siblings and links the second marriage to Kansas. The two parents remain provisional pending inspection of the baptism.",
+      "kind": "Compiled genealogy"
+    },
+    {
+      "key": "gaulsheim1835",
+      "title": "Gaulsheim baptism to verify",
+      "ids": [
+        "maggieB",
+        "jacobBr",
+        "annaLill"
+      ],
+      "year": "1835",
+      "by": "FamilySearch · Germany births and baptisms",
+      "url": "https://familysearch.org/ark:/61903/1:1:NFH7-ZQ1",
+      "note": "The Brisbois biography cites this record for Margaretha. Compare the parents and the reported August 26 date with the original image. This citation has not been checked independently and may require sign-in.",
+      "kind": "Research lead"
+    },
+    {
+      "key": "meidlHouse",
+      "title": "Two accounts of Joseph’s mother",
+      "ids": [
+        "joseph",
+        "mathiasM",
+        "barbHubl",
+        "blasiusM",
+        "rauscherA"
+      ],
+      "year": "1832",
+      "by": "FamilySearch · K2QV-C11",
+      "url": "https://ancestors.familysearch.org/en/K2QV-C11/mathias-meidl-1804-1849",
+      "note": "The profile cites the 1804 birth, February 8, 1832 marriage and 1849 death of Mathias. It names Blasius and Anna Maria as his parents, Barbara Hubl as his wife and Joseph Meitl (1846–1922) as a son. The Kansas register gives the same father and maternal surname but calls her Katrina.",
+      "kind": "Compiled genealogy"
+    },
+    {
+      "key": "meidlFamily",
+      "title": "Kaltenbrunn and the Kansas family",
+      "ids": [
+        "joseph",
+        "eve",
+        "mathiasM",
+        "barbHubl"
+      ],
+      "year": "1846–1922",
+      "by": "WikiTree · Stephens-4015",
+      "url": "https://www.wikitree.com/wiki/Stephens-4015",
+      "note": "The pedigree pairs Joseph with Eve and gives October 17, 1846 in Studánky for Joseph. That day and the Kaltenbrunn place name match the Decatur County family account. This reconstruction differs from Joseph’s obituary, which puts his birth in Bavaria in 1848.",
+      "kind": "Compiled genealogy"
+    },
+    {
+      "key": "meidl1804",
+      "title": "Matthias and the Všeruby registers",
+      "ids": [
+        "mathiasM",
+        "blasiusM",
+        "rauscherA",
+        "barbHubl",
+        "joseph"
+      ],
+      "year": "1804",
+      "by": "WikiTree · Meidl-21",
+      "url": "https://www.wikitree.com/wiki/Meidl-21",
+      "note": "The compilation names the couple and son Joseph and cites birth book 11, page 195, marriage book 12, scan 53, and death book 24, scan 51. The birth day differs from FamilySearch. The marriage scan has been checked. The birth and death entries remain open.",
+      "kind": "Compiled genealogy"
+    },
+    {
+      "key": "rauscherMarriage",
+      "title": "Two wives named Anna Maria",
+      "ids": [
+        "mathiasM",
+        "blasiusM",
+        "rauscherA"
+      ],
+      "year": "1814",
+      "by": "WikiTree · Meidl-32",
+      "url": "https://www.wikitree.com/wiki/Meidl-32",
+      "note": "Matthias is listed under Anna Maria Rauscher. The profile cites Všeruby 12, scan 51 for the first marriage and a different 1814 entry for the marriage to Anna Maria Seidl.",
+      "kind": "Compiled genealogy"
+    },
+    {
+      "key": "hublBirth",
+      "title": "Barbara’s proposed parents",
+      "ids": [
+        "barbHubl",
+        "joseph",
+        "georgHubl",
+        "barbaraW"
+      ],
+      "year": "1811",
+      "by": "WikiTree · Huebl-1",
+      "url": "https://www.wikitree.com/wiki/Huebl-1",
+      "note": "The profile cites Všeruby 11, page 196, and calls Barbara’s parents George Hubl and Barbara Weller. The first names fit the marriage entry. The New York location on the parent profiles is inconsistent with the parish. The maiden name still needs checking.",
+      "kind": "Research lead"
+    },
+    {
+      "key": "meidlWedding",
+      "title": "The Všeruby marriage book",
+      "ids": [
+        "mathiasM",
+        "barbHubl",
+        "georgHubl",
+        "barbaraW",
+        "blasiusM",
+        "rauscherA"
+      ],
+      "year": "1832",
+      "by": "State Regional Archives in Plzeň · Porta fontium",
+      "url": "https://www.portafontium.eu/iipimage/30070339/vseruby-do-12_0570-o?h=70&w=129&x=-1&y=355",
+      "note": "Všeruby 12, scan 53, left page. The February 8 entry shows Matthias Meidl, 28, and Barbara, 21, of Kaltenbrunn. The groom’s parents read Blasius and Anna Maria. The bride’s column names Georg and Barbara at house 11. This identifies the couple. Joseph’s baptism would test the link to Kansas.",
+      "kind": "Parish register",
+      "event": "1832-02-08"
+    },
+    {
+      "key": "john1939",
+      "title": "John’s parents recorded as unknown",
+      "ids": [
+        "john",
+        "minnie",
+        "builder"
+      ],
+      "year": "1939",
+      "note": "Certificate 44590. John died at 117 N. Florissant Road, Ferguson. It names his wife Wilhelmina, gives his German birth and his occupation as a building contractor, and records burial on December 30 at St. Peter’s. John A. Epple of Columbia provided the information. Both parents are listed as German-born, with names unknown.",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1939/1939_00044493.PDF",
+      "image": "assets/epple-1939.jpg",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives"
+    },
+    {
+      "key": "william1925",
+      "title": "Which William J. Stanton died in 1925?",
+      "ids": [
+        "willSt",
+        "patrickSt",
+        "margWilson"
+      ],
+      "year": "1925",
+      "note": "Certificate 38381 matches the compiled death date. It names Patrick Stanton and Mary Wilson, both born in Ireland. The informant is Katherine Stanton, his wife. His birth appears to read April 18, 1874. The day and month fit the compiled tree, but the year conflicts with both the April 1871 census entry and the tree’s April 1870 date. Treat the 4859 Page Avenue plumber as a candidate until a record connects him to the Broadway household.",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1925/1925_00041097.PDF",
+      "image": "assets/stanton-1925.jpg",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives"
+    },
+    {
+      "key": "epple1900",
+      "title": "The Epples and the Bangerts on the same page",
+      "ids": [
+        "john",
+        "minnie",
+        "builder",
+        "fritzBang",
+        "elisBang"
+      ],
+      "year": "1900",
+      "note": "St. Ferdinand Township, district 128, sheet 13A, lines 36–40. John, a carpenter, and Minnie have been married eight years. Their children Martha, John Jr. and Elizabeth also appear on page 96 of the Ferguson index. Minnie was born in Missouri in June 1867. The two Bangert households immediately below are clues to her family. John’s census birth month conflicts with his death certificate. Compare the two halves of the 1880 Bangert household. The wagon maker and Emma are together again.",
+      "url": "https://archive.org/details/12thcensusofpopu888unit/page/n839/mode/1up",
+      "image": "assets/epple-bangert-1900.jpg",
+      "kind": "Federal census",
+      "by": "US Census Bureau · National Archives"
+    },
+    {
+      "key": "eppleIndex",
+      "title": "Finding the Ferguson household",
+      "ids": [
+        "john",
+        "minnie",
+        "builder"
+      ],
+      "year": "1900",
+      "note": "The E140 index card identifies the five Epples, the township, sheet and line. It indexes the same household as the schedule.",
+      "url": "https://archive.org/details/soundex1900mo075/page/n1761/mode/1up",
+      "image": "assets/epple-1900.jpg",
+      "kind": "Census index",
+      "by": "US Census Bureau · National Archives"
+    },
+    {
+      "key": "fritz1880",
+      "title": "The wagon maker and the shoemaker",
+      "note": "Page 56, lines 44–50. Louis and Elizabeth Bangert appear with Charles, Clara and Mary. The next household begins with Fritz, a wagon maker, and Elizabeth, both from Prussia. Their household continues on page 57.",
+      "ids": [
+        "minnie",
+        "fritzBang",
+        "elisBang"
+      ],
+      "image": "assets/bangert-1880.jpg",
+      "by": "US Census Bureau · St. Ferdinand Township · District 180",
+      "year": "1880",
+      "kind": "Federal census",
+      "url": "https://archive.org/details/10thcensus0716unit/page/n26/mode/1up"
+    },
+    {
+      "key": "minnie1880",
+      "title": "Emma and Minnie across the page break",
+      "note": "Page 57, lines 1–2. Emma, 15, and Minnie, 12, continue the preceding Bangert household before the next family begins. Their ages and Missouri birthplaces fit the 1900 neighbors. The 1880 census date was June 1, before a possible June birthday for Minnie.",
+      "ids": [
+        "minnie",
+        "fritzBang",
+        "elisBang"
+      ],
+      "image": "assets/minnie-1880.jpg",
+      "by": "US Census Bureau · St. Ferdinand Township · District 180",
+      "year": "1880",
+      "kind": "Federal census",
+      "url": "https://archive.org/details/10thcensus0716unit/page/n27/mode/1up"
+    },
+    {
+      "key": "minnie1933",
+      "title": "Wilhelmina’s parents and her Ferguson address",
+      "ids": [
+        "minnie",
+        "john",
+        "fritzBang",
+        "elisBang"
+      ],
+      "note": "Certificate 41581. Her husband John E. Epple provided the information. The Ferguson birthplace, 117 N. Florissant Road residence, husband and St. Peter’s burial establish the match. Compare lines 13–16 with the two 1880 Bangert households. The handwritten maternal surname remains uncertain.",
+      "year": "1933",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1933/1933_00042624.PDF",
+      "image": "assets/mo-1933_00042624.jpg"
+    },
+    {
+      "key": "patrick1915",
+      "title": "A boatyard carpenter from County Limerick",
+      "ids": [
+        "patrickSt",
+        "patIreland",
+        "bridgetOC"
+      ],
+      "note": "Certificate 23610. The occupation, October birth, Irish origin and widowhood match the earlier evidence. Father Patrick Stanton and mother Bridget O’Callaghan are named on lines 10–13. The date appears to be October 18, 1835 but the recorded age of 75 conflicts with it. Burial was at Mount Olive on July 29. No child is named.",
+      "year": "1915",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1915/1915_00023887.PDF",
+      "image": "assets/mo-1915_00023887.jpg"
+    },
+    {
+      "key": "patrick1917",
+      "title": "Excluded match · the St. Louis fireman",
+      "ids": [
+        "patrickSt"
+      ],
+      "note": "Certificate 33347 belongs to a different Patrick J. Stanton. This married fireman was born in St. Louis and his father was John. The census household calls for a widower born in Ireland. This record supplies no ancestors for the tree.",
+      "year": "1917",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1917/1917_00034803.PDF",
+      "image": "assets/mo-1917_00034803.jpg"
+    },
+    {
+      "key": "maryFirst",
+      "title": "Mary’s five children in St. Louis",
+      "ids": [
+        "maryOL",
+        "roseOL"
+      ],
+      "year": "1880",
+      "note": "District 161, page 49, lines 31–36. Mary, 43, appears with James, Francis, Johnny, George and Rose. The birthplace entries appear displaced. Compare the second enumeration, where Rose is explicitly a Missouri native.",
+      "url": "https://archive.org/details/10thcensus0725unit/page/n283/mode/1up",
+      "kind": "Federal census",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/olaughlin-284.jpg"
+    },
+    {
+      "key": "marySecond",
+      "title": "Mary, James, Frank and John",
+      "ids": [
+        "maryOL",
+        "roseOL"
+      ],
+      "year": "1880",
+      "note": "District 429, page 15, lines 47–50. Mary, 44, is marked widowed. James, 19, and Frank, 15, were born in New York and John, 14, in Michigan. Follow family 141 across the page break. The two enumerations describe one household and the ages differ slightly.",
+      "url": "https://archive.org/details/10thcensus0735unit/page/n620/mode/1up",
+      "kind": "Federal census",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/olaughlin-621.jpg"
+    },
+    {
+      "key": "maryRose",
+      "title": "George and Rose on the next page",
+      "ids": [
+        "maryOL",
+        "roseOL"
+      ],
+      "year": "1880",
+      "note": "District 429, page 16, lines 1–2. Family 141 continues with George, son, 10, and Rose, daughter, 8. Both were born in Missouri to Irish parents. George’s age and relationship in 1900 and the four brothers’ names in the 1906 newspaper index support the identification of Rose as the future Mrs. Stanton.",
+      "url": "https://archive.org/details/10thcensus0735unit/page/n621/mode/1up",
+      "kind": "Federal census",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/olaughlin-622.jpg"
+    },
+    {
+      "key": "maryIndex1",
+      "title": "O424 index to the first enumeration",
+      "ids": [
+        "maryOL",
+        "roseOL"
+      ],
+      "year": "1880",
+      "note": "The index lists Rose, age eight, with Mary and four sons. Compare the original page in district 161.",
+      "url": "https://archive.org/details/soundex1880mo073x/page/n3716/mode/1up",
+      "kind": "Census index",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/olaughlin-1880-first.jpg"
+    },
+    {
+      "key": "maryIndex2",
+      "title": "O424 index across the page break",
+      "ids": [
+        "maryOL",
+        "roseOL"
+      ],
+      "year": "1880",
+      "note": "The index brings all five children together from district 429, pages 15 and 16. The cards derive from the census schedules.",
+      "url": "https://archive.org/details/soundex1880mo073x/page/n3715/mode/1up",
+      "kind": "Census index",
+      "by": "US Census Bureau · National Archives",
+      "image": "assets/olaughlin-1880-second.jpg"
+    },
+    {
+      "key": "hublWedding",
+      "title": "The bride at Kaltenbrunn no. 11",
+      "ids": [
+        "barbHubl",
+        "georgHubl",
+        "barbaraW"
+      ],
+      "year": "1832",
+      "by": "State Regional Archives in Plzeň · Porta fontium",
+      "url": "https://www.portafontium.eu/iipimage/30070339/vseruby-do-12_0570-o?h=105&w=194&x=140&y=370",
+      "note": "Close view of the same entry. Look below the bride’s name for Tochter, daughter, then Georg, house 11 and Barbara. Her mother’s surname remains uncertain.",
+      "kind": "Parish register",
+      "event": "1832-02-08"
+    },
+    {
+      "key": "honoreParents",
+      "title": "Honoré, Émilie and their children",
+      "url": "https://gw.geneanet.org/monartque?lang=fr&n=berland&p=honore",
+      "year": "1863",
+      "note": "The September 7 marriage to Émilie, children Claire, Edward and Malvina, and Honoré’s 1841–1922 lifespan match the indexed marriage, Kansas household and death index. This pedigree names Nicolaus and Josephte Surprenant. The unusually early birth of an older sibling warrants caution.",
+      "ids": [
+        "honoreB",
+        "nicolB",
+        "josephteS"
+      ],
+      "kind": "Compiled genealogy",
+      "by": "Geneanet · monartque"
+    },
+    {
+      "key": "twoNicolas",
+      "title": "Two generations named Nicolas",
+      "url": "https://gw.geneanet.org/monartque?lang=fr&n=berland&oc=1&p=nicolaus",
+      "year": "1836",
+      "note": "This same compilation puts Josephte Roy one generation earlier. It gives a marriage to Josephte Surprenant at Saint-Valentin on August 2, 1836 and lists both Honoré and Guillaume. This may explain the conflicting attribution in the Ancestry tree.",
+      "ids": [
+        "honoreB",
+        "nicolB",
+        "josephteS"
+      ],
+      "kind": "Compiled genealogy",
+      "by": "Geneanet · monartque"
+    },
+    {
+      "key": "guillaumeB",
+      "title": "Guillaume’s route to Illinois and Kansas",
+      "url": "https://ancestors.familysearch.org/en/K878-Y4F/william-guillaume-berland-1845-1909",
+      "year": "1845",
+      "note": "The proposed brother’s profile gives the same parents, Saint-Valentin birthplace, 1845 birth, L’Erable marriage and later Cloud County residence. This supports the existence of the couple and migration route. It does not establish Honoré’s parentage by itself.",
+      "ids": [
+        "honoreB",
+        "nicolB",
+        "josephteS"
+      ],
+      "kind": "Compiled genealogy",
+      "by": "FamilySearch"
+    },
+    {
+      "key": "sogel1839",
+      "title": "Johann Gerhard at Werpeloh",
+      "year": "1839",
+      "event": "1839-10-03",
+      "kind": "Baptism register",
+      "by": "Diocese of Osnabrück · Matricula Online",
+      "ids": [
+        "johnS",
+        "johannSch",
+        "reginaH"
+      ],
+      "url": "https://data.matricula-online.eu/de/deutschland/osnabrueck/sogel-st-jakobus/D1_110_2/?pg=54",
+      "note": "Sögel, St. Jakobus, D1_110_2, image 54, tauf-1839_133. Look at entry 106, second from the bottom. Johann Gerhard of Werpeloh was born October 2 and baptized October 3. The parents read Schröer Johann and, less clearly, Heinrichs Regina. Entry 104 is a different Schröer family from the same village."
+    },
+    {
+      "key": "werpelohTree",
+      "title": "From Werpeloh to Leoville?",
+      "year": "1913",
+      "kind": "Compiled genealogy",
+      "by": "Ancestry · public profile summary",
+      "ids": [
+        "johnS",
+        "bernS",
+        "johannSch",
+        "reginaH"
+      ],
+      "url": "https://www.ancestry.mx/genealogy/records/johan-gerhard-schroer-24-105cdd",
+      "note": "The public summary names Bernadina “Dina” F Goewert, October 2, 1839 in Werpeloh and August 25, 1913 in Leoville. The month, year and wife fit the 1900 household. The German register independently matches the child, village and day. The full paternal names and maternal surname spelling differ from what can be read in the register."
+    },
+    {
+      "key": "dinaGowert",
+      "title": "Dina Gowert in the Iowa marriage index",
+      "year": "1869",
+      "kind": "Compiled genealogy",
+      "by": "FamilySearch · LR8V-FX7",
+      "ids": [
+        "johnS",
+        "bernS",
+        "george"
+      ],
+      "url": "https://ancestors.familysearch.org/en/LR8V-FX7",
+      "note": "The profile cites an Iowa county marriage under Dina Gowert and gives February 9, 1869 in Keokuk for the marriage to Johan Gerhard Schroer. This agrees with 31 years married in 1900. John Bernard, Elizabeth, George and Bernard Henry fit the Kansas household. The cited marriage image still needs inspection."
+    },
+    {
+      "key": "johnOL1913",
+      "title": "A Michigan birth and an address in Carondelet",
+      "ids": [
+        "johnOL",
+        "maryOL",
+        "roseOL"
+      ],
+      "note": "St. Louis County, file 6754. John died February 23, 1913. His birthplace, age 46, mother Mary and informant Frank fit Rose’s family. His birth year looks like 1867 but the stated age implies September 1866. Fields 10–13 identify John O’Laughlin and Mary, apparently Lawler, both born in Ireland. Frank’s address was 8218 Pennsylvania Avenue. Compare family 141 in 1880 and the younger George’s certificate.",
+      "year": "1913",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1913/1913_00006908.PDF",
+      "image": "assets/mo-1913_00006908.jpg"
+    },
+    {
+      "key": "georgeOL1948",
+      "title": "The same address 35 years later",
+      "ids": [
+        "johnOL",
+        "maryOL",
+        "roseOL"
+      ],
+      "note": "George O’Laughlin, born in 1902, lived at 8218 Pennsylvania Avenue. The informant gave the same address. George’s parents were Frank O’Laughlin, born in New York, and Margaret O’Keefe. Both the address and Frank’s birthplace support the 1913 identification. This George was born after the 1900 census and cannot be the man who lived with Rosie.",
+      "year": "1948",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1948/1948_00014520.PDF",
+      "image": "assets/mo-1948_00014520.jpg"
+    },
+    {
+      "key": "johnOL1916",
+      "title": "Another John in Carondelet",
+      "ids": [
+        "johnOL",
+        "maryOL",
+        "roseOL"
+      ],
+      "note": "Exclude this candidate. The county index lists O’Laughlin, but the certificate reads O’Loughlin. This John was born in St. Louis in 1876 to James and Sarah Boyle. The 1880 household calls for a Michigan birth around 1866 and a mother named Mary.",
+      "year": "1916",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1916/1916_00016026.PDF",
+      "image": "assets/mo-1916_00016026.jpg"
+    },
+    {
+      "key": "roseNumDeath",
+      "title": "Rose Stanton in the federal death file",
+      "ids": [
+        "rose",
+        "fs"
+      ],
+      "year": "1991",
+      "note": "Search Rose Stanton with birth year 1903. The result gives October 7, 1903 and December 1991, with no death day. Both dates fit the Jefferson Barracks entry. The file gives no maiden name.",
+      "url": "https://aad.archives.gov/aad/fielded-search.jsp?dt=3407&tf=F&cat=all",
+      "kind": "Federal index search",
+      "by": "National Archives · NUMIDENT"
+    },
+    {
+      "key": "roseNumClaim",
+      "title": "A second entry for October 7",
+      "ids": [
+        "rose"
+      ],
+      "year": "1903",
+      "note": "Search Rose Stanton with birth year 1903. The claim gives the same October 7 birthday. The place is not usable. Both federal entries derive from the same agency. The separate application searches for Rose Haas and Rose Stanton born in 1903 returned no match.",
+      "url": "https://aad.archives.gov/aad/fielded-search.jsp?dt=3444&tf=F&cat=all",
+      "kind": "Federal index search",
+      "by": "National Archives · NUMIDENT"
+    },
+    {
+      "key": "willNum",
+      "title": "Separating the Buehrle applicants",
+      "ids": [
+        "will"
+      ],
+      "year": "1984",
+      "note": "The A–B application search for William Buehrle returned men born in 1917, 1929 and 1950. Searches by surname for 1903 and 1904 yielded Marie and Sara. The death file also lists a William born in 1901 who died in 1955. None fits the 1984 burial at age 80. The public files have incomplete coverage.",
+      "url": "https://aad.archives.gov/aad/fielded-search.jsp?dt=3446&tf=F&cat=all",
+      "kind": "Federal index search",
+      "by": "National Archives · NUMIDENT"
+    },
+    {
+      "key": "thomas1934",
+      "title": "Thomas P. Stanton, ship caulker",
+      "ids": [
+        "patrickSt",
+        "margWilson",
+        "willSt"
+      ],
+      "note": "St. Louis certificate 31107 names wife Genevieve and Irish parents Patrick Stanton and Margaret Wilson. Thomas’s August 1875 birth differs by a year from the 1900 census. Compare the shipyard occupations and the names indexed together in Margaret’s notice. The certificate does not name William.",
+      "event": "1934-08-15",
+      "year": "1934",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1934/1934_00032219.PDF",
+      "image": "assets/mo-1934_00032219.jpg"
+    },
+    {
+      "key": "elis1914",
+      "title": "Elizabeth Bangert’s birthplace in Waldeck",
+      "ids": [
+        "elisBang",
+        "christianLix",
+        "mariaBang",
+        "minnie"
+      ],
+      "note": "Ferguson certificate 27236 gives Christian and Maria as parents, with Waldeck for all three birthplaces. The father’s surname appears to read Lix. Compare the typed spelling in 1947. Burial at St. Peter’s on August 14 identifies the plot.",
+      "event": "1914-08-12",
+      "year": "1914",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1914/1914_00027321.PDF",
+      "image": "assets/mo-1914_00027321.jpg"
+    },
+    {
+      "key": "bangert1947",
+      "title": "Lena Buehrle names Frederick Bangert and Elizabeth Lix",
+      "ids": [
+        "lena",
+        "minnie",
+        "fritzBang",
+        "elisBang"
+      ],
+      "note": "Certificate 21973 for Johannette Karoline Elizabeth Bangert names Mrs. Lena Buehrle as informant. The address at 125 N. Florissant Road is close to Minnie’s at 117. The typed names clarify Minnie’s certificate. The German birthplace and November 1864 birth leave the identification with Emma in the census unresolved.",
+      "event": "1947-06-14",
+      "year": "1947",
+      "kind": "Death certificate",
+      "by": "Missouri State Archives",
+      "url": "https://www.sos.mo.gov/images/archives/deathcerts/1947/1947_00021974.PDF",
+      "image": "assets/mo-1947_00021974.jpg"
+    },
+    {
+      "key": "lot194",
+      "title": "Two Elizabeths in separate cemetery lots",
+      "ids": [
+        "elisBang",
+        "fritzBang",
+        "lena"
+      ],
+      "kind": "Burial register",
+      "by": "St. Peter’s Cemetery via Interment.net",
+      "year": "1914–1947",
+      "url": "https://www.interment.net/data/us/mo/stlouis/st-peters-cemetery/records-baa-baz.htm",
+      "note": "Section 2, lot 194, graves 3 and 4 list Elizabeth and Johanette R. E. Their burial dates match both certificates despite discrepancies in Johanette’s initials and age. Elizabeth E. and Louis occupy section 4, lot 126. Fred in lot 194 died at twenty in 1879 and cannot be the wagon maker."
+    },
+    {
+      "key": "vasbeck",
+      "title": "From Ferguson to Vasbeck · families 40, 45 and 732",
+      "ids": [
+        "fritzBang",
+        "elisBang",
+        "christianBang",
+        "henrietteR",
+        "christianLix",
+        "mariaBang"
+      ],
+      "kind": "Village family book",
+      "by": "Robert Wetekam · Dorf-Sippenbuch Vasbeck, Kreis der Twiste, Kurhessen",
+      "year": "1939",
+      "url": "https://www.familysearch.org/library/books/viewer/957608/?offset=42&return=1",
+      "note": "Search inside for 732, 45 and 40. Page 31 (image 37), family 45, pairs Johann Friedrich Ludwig Bangert of 40 and Marie Elisabeth Lix of 732 on 1 February 1852. Trace his parents on pages 30 and 163 (images 36 and 169), hers on pages 131 and 29 (images 137 and 35). The couple, Waldeck origin and February 1825 birth fit Ferguson. Elizabeth’s birth dates conflict. These links rely on searchable text of a compilation. Full images may require sign-in."
+    },
+    {
+      "key": "chambly1764",
+      "title": "One marriage identifies four parents in Chambly",
+      "year": "1764",
+      "event": "1764-10-09",
+      "ids": [
+        "etDumas",
+        "mjPied",
+        "etDSr",
+        "felChaine",
+        "julienP",
+        "felBou"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-chambly1764.jpg",
+      "url": "https://www.test.familytree.website/pages/10830.html",
+      "note": "Right page, opening lines. Étienne Dumas of Rivière-des-Prairies is the son of Étienne and Félicité Chenay. Marie Joseph Piedalu is the daughter of Julien and Félicité Bourassa. Compare both older marriages. LaFrance 316063."
+    },
+    {
+      "key": "tilly1731",
+      "title": "Étienne Dumas and Félicité Chesnay at Saint-Antoine-de-Tilly",
+      "year": "1731",
+      "event": "1731-11-01",
+      "ids": [
+        "etDSr",
+        "felChaine",
+        "charlesDu",
+        "marieGui",
+        "jbChes",
+        "elisBou"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-tilly1731.jpg",
+      "url": "https://www.test.familytree.website/pages/10326.html",
+      "note": "Upper left, before the 1732 heading. The entry names Charles Dumas and Marie Guignard, then Jean Baptiste Chesnay and Élisabeth Boucher. LaFrance 134684."
+    },
+    {
+      "key": "prairie1748",
+      "title": "Julien Piedalu and Félicité Bourassa at La Prairie",
+      "year": "1748",
+      "event": "1748-01-15",
+      "ids": [
+        "julienP",
+        "felBou",
+        "julienSr",
+        "frAu",
+        "frBour",
+        "anneDen"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1748.jpg",
+      "url": "https://www.test.familytree.website/pages/9971.html",
+      "note": "Right page, marriage 1, just below the first baptisms of 1748. Look for the late Julien and Françoise Aupry, then François Bourassa and the late Marie Anne Deneau. LaFrance 123943."
+    },
+    {
+      "key": "tilly1737",
+      "title": "Étienne Joseph’s baptism at Saint-Antoine-de-Tilly",
+      "year": "1737",
+      "event": "1737-03-19",
+      "ids": [
+        "etDumas",
+        "etDSr",
+        "felChaine"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-tilly1737.jpg",
+      "url": "https://www.test.familytree.website/pages/10832.html",
+      "note": "Born the previous day. The parents match both the 1731 and 1764 marriages. Drouin d1p_31220436.jpg."
+    },
+    {
+      "key": "prairie1749",
+      "title": "A different given name at Marie Josèphe’s baptism",
+      "year": "1749",
+      "event": "1749-08-16",
+      "ids": [
+        "mjPied",
+        "julienP",
+        "felBou"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1749.jpg",
+      "url": "https://www.test.familytree.website/pages/12386.html",
+      "note": "La Prairie, LaFrance 123750. The index reads Pierre Bertrand Piedalu and Félicité Bourassa. Her marriage names Julien, so the baptismal identification remains provisional."
+    },
+    {
+      "key": "burial1840",
+      "title": "Josephte Piedalue, widow of Étienne Dumas",
+      "year": "1840",
+      "event": "1840-12-31",
+      "ids": [
+        "mjPied",
+        "etDumas"
+      ],
+      "kind": "Burial register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-burial1840.jpg",
+      "url": "https://www.test.familytree.website/pages/12387.html",
+      "note": "Saint-Jacques-le-Mineur, left page, last burial S21. The priest records death the day before yesterday. The age is about eleven years higher than expected. LaFrance 4234555."
+    },
+    {
+      "key": "laurent1704",
+      "title": "Étienne’s baptism on Île d’Orléans",
+      "year": "1704",
+      "event": "1704-04-22",
+      "ids": [
+        "etDSr",
+        "charlesDu",
+        "marieGui"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-laurent1704.jpg",
+      "url": "https://www.test.familytree.website/pages/10829.html",
+      "note": "Saint-Laurent, Drouin d1p_30781107.jpg. The La Durantaye residence and parents Charles Dumas and Marie Guignan connect this child to the 1731 groom."
+    },
+    {
+      "key": "durantaye1702",
+      "title": "Charles Dumas and Marie Guignart in La Durantaye",
+      "year": "1702",
+      "event": "1702-08-21",
+      "ids": [
+        "charlesDu",
+        "marieGui",
+        "frDu",
+        "marFoy",
+        "pGui",
+        "jeanGuil"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-durantaye1702.jpg",
+      "url": "https://www.test.familytree.website/pages/10826.html",
+      "note": "Saint-Michel-de-Bellechasse. Charles is a widower. Both sets of parents are indexed in Drouin d1p_31111535.jpg. Compare Charles’s 1671 baptism and the baptism of Étienne in 1704."
+    },
+    {
+      "key": "famille1671",
+      "title": "Charles Dumas baptized at Sainte-Famille",
+      "year": "1671",
+      "event": "1671-05-09",
+      "ids": [
+        "charlesDu",
+        "frDu",
+        "marFoy"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-famille1671.jpg",
+      "url": "https://www.test.familytree.website/pages/10825.html",
+      "note": "Île d’Orléans, LaFrance 31168. Born May 7 to François Dumas and Marguerite Foy. The parents recur at the 1702 wedding."
+    },
+    {
+      "key": "beaupre1703",
+      "title": "The widow of Julien Maufils remarries",
+      "year": "1703",
+      "event": "1703-07-08",
+      "ids": [
+        "jbChes",
+        "elisBou",
+        "jeanBouQ",
+        "marPare"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-beaupre1703.jpg",
+      "url": "https://www.test.familytree.website/pages/9954.html",
+      "note": "Sainte-Anne-de-Beaupré. Jean Baptiste appears as Lagarenne. The bride’s parents Jean Boucher and Marie Paré agree with her baptism. The groom’s maternal name conflicts with a suggested baptism, so his parents remain open."
+    },
+    {
+      "key": "beaupre1682",
+      "title": "Élisabeth’s baptism at Sainte-Anne-de-Beaupré",
+      "year": "1682",
+      "event": "1682-02-14",
+      "ids": [
+        "elisBou",
+        "jeanBouQ",
+        "marPare"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-beaupre1682.jpg",
+      "url": "https://www.test.familytree.website/pages/9955.html",
+      "note": "The gallery caption says Bouchard. The LaFrance index 27721 gives Boucher and names Jean Boucher and Marie Madeleine Paré. Compare the bride in 1703."
+    },
+    {
+      "key": "prairie1723",
+      "title": "Two Juliens in one baptism",
+      "year": "1723",
+      "event": "1723-12-06",
+      "ids": [
+        "julienP",
+        "julienSr",
+        "frAu"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1723.jpg",
+      "url": "https://www.test.familytree.website/pages/12385.html",
+      "note": "La Prairie, LaFrance 18602. Julien Bertrand, born December 5, is the child of Julien and Françoise Auprix. Compare the 1748 groom."
+    },
+    {
+      "key": "prairie1725",
+      "title": "Félicité Bourassa’s baptism",
+      "year": "1725",
+      "event": "1725-11-21",
+      "ids": [
+        "felBou",
+        "frBour",
+        "anneDen"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1725.jpg",
+      "url": "https://www.test.familytree.website/pages/9972.html",
+      "note": "La Prairie, LaFrance 18668. François Bourassa and Marie Anne Detaillis appear as parents. Compare the 1748 marriage and Marie Anne’s baptism."
+    },
+    {
+      "key": "prairie1722",
+      "title": "Julien Piedaleu and Françoise Auprix",
+      "year": "1722",
+      "event": "1722-11-16",
+      "ids": [
+        "julienSr",
+        "frAu",
+        "pPied",
+        "marDol",
+        "lbAu",
+        "anneDu"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1722.jpg",
+      "url": "https://www.test.familytree.website/pages/9531.html",
+      "note": "La Prairie, Drouin d1p_1133b0270.JPG. The index names Pierre Piedaleu and Marie Dolbaut, Bertrand Auprix and Anne Dumast. The next year Bertrand appears at the baptism of Julien Bertrand."
+    },
+    {
+      "key": "prairie1702",
+      "title": "Françoise Aupri’s baptism",
+      "year": "1702",
+      "event": "1702-02-05",
+      "ids": [
+        "frAu",
+        "lbAu",
+        "anneDu"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1702.jpg",
+      "url": "https://www.test.familytree.website/pages/9529.html",
+      "note": "La Prairie, LaFrance 18024. The father is Louis Bertrand and the mother Anne Dumas. Compare the shorter paternal name at the wedding."
+    },
+    {
+      "key": "prairie1716",
+      "title": "An earlier Julien and a variant spelling",
+      "year": "1716",
+      "event": "1716-11-23",
+      "ids": [
+        "julienSr",
+        "pPied",
+        "marDol"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1716.jpg",
+      "url": "https://www.test.familytree.website/pages/12382.html",
+      "note": "La Prairie, Drouin d1p_1133b0263.JPG. A groom marrying Marie Rousseau gives Pierre Piedaleu and Marie Dolibon. The later entry’s marital status makes this a comparison only."
+    },
+    {
+      "key": "prairie1721",
+      "title": "François Bourassa and Marie Anne Denau",
+      "year": "1721",
+      "event": "1721-02-10",
+      "ids": [
+        "frBour",
+        "anneDen",
+        "frBourSr",
+        "marLeb",
+        "jacDen",
+        "marRiv"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1721.jpg",
+      "url": "https://www.test.familytree.website/pages/9975.html",
+      "note": "La Prairie, Drouin d1p_1133b0268.JPG. Both fathers have the same surname as their child. Compare Marie Lebert and Marie Rive with the two baptism entries."
+    },
+    {
+      "key": "prairie1698",
+      "title": "François Joachim Bourassa’s baptism",
+      "year": "1698",
+      "event": "1698-04-10",
+      "ids": [
+        "frBour",
+        "frBourSr",
+        "marLeb"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1698.jpg",
+      "url": "https://www.test.familytree.website/pages/9976.html",
+      "note": "La Prairie, LaFrance 17944. François Borassa and Marie Leber are the parents. The son uses François at his wedding."
+    },
+    {
+      "key": "prairie1704",
+      "title": "Marie Anne under the name Detailly",
+      "year": "1704",
+      "event": "1704-02-27",
+      "ids": [
+        "anneDen",
+        "jacDen",
+        "marRiv"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-prairie1704.jpg",
+      "url": "https://www.test.familytree.website/pages/10696.html",
+      "note": "La Prairie, LaFrance 18061. Jacques Detailly and Marie Rivet appear as parents. The marriage uses Denau and Rive. Compare the daughter’s 1725 baptism."
+    },
+    {
+      "key": "aupry1694",
+      "title": "Louis Bertrand Aupry and Anne Dumas at La Prairie",
+      "year": "1694",
+      "event": "1694-09-26",
+      "ids": [
+        "lbAu",
+        "anneDu",
+        "jeanAu",
+        "frCoef",
+        "reneDu",
+        "marLong"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-aupry1694.jpg",
+      "url": "https://www.test.familytree.website/pages/9526.html",
+      "note": "The register index names Jean Aupry and Françoise Coeffard on the groom’s side, René Dumas and Marie Lelong on the bride’s. Louis Bertrand’s parish is Saint-Pierre in Bordeaux. Compare the baptism of their daughter Françoise in 1702. Drouin d1p_1133b0174.JPG."
+    },
+    {
+      "key": "sorel1676",
+      "title": "Anne Dumas baptized at Sorel",
+      "year": "1676",
+      "event": "1676-10-05",
+      "ids": [
+        "anneDu",
+        "reneDu",
+        "marLong"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-sorel1676.jpg",
+      "url": "https://www.test.familytree.website/pages/10821.html",
+      "note": "René and Marie Lelong appear together as parents in the baptism and again when Anne marries in La Prairie. LaFrance 83192."
+    },
+    {
+      "key": "tours1671",
+      "title": "From Tours and Rennes to a wedding in Québec",
+      "year": "1671",
+      "event": "1671-10-12",
+      "ids": [
+        "reneDu",
+        "marLong",
+        "claudeDu",
+        "frLeg",
+        "matLong",
+        "perMoret"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-tours1671.jpg",
+      "url": "https://www.test.familytree.website/pages/10819.html",
+      "note": "Top left, René du Mas and Marie le Long. Read down to Sainte-Croix in Tours and Toussaint in Rennes. The priest names Claude and the late Françoise Léger, then Mathurin and Perrine Moret. These are parish origins of the couple, not verified birthplaces for their parents. LaFrance 66991."
+    },
+    {
+      "key": "guignard1683",
+      "title": "Two fathers named Nicolas at Saint-Jean",
+      "year": "1683",
+      "event": "1683-02-28",
+      "ids": [
+        "pGui",
+        "jeanGuil",
+        "nicGuign",
+        "isLais",
+        "nicGui",
+        "marSelle"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-guignard1683.jpg",
+      "url": "https://www.test.familytree.website/pages/11299.html",
+      "note": "Île d’Orléans, LaFrance 38845. The Guignart groom from Bellechasse names Nicolas and Isabelle Laisné. The bride’s parents are Nicolas Guilmet and Marie Selle. Compare the 1702 wedding of their daughter Marie Guignart."
+    },
+    {
+      "key": "guil1670",
+      "title": "Jeanne Guillemet at Château-Richer",
+      "year": "1670",
+      "event": "1670-04-21",
+      "ids": [
+        "jeanGuil",
+        "nicGui",
+        "marSelle"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-guil1670.jpg",
+      "url": "https://www.test.familytree.website/pages/11302.html",
+      "note": "LaFrance 29156 gives Nicolas and Marie without a maternal surname. The 1683 marriage supplies Selle. The reported age of thirteen at marriage is approximate given this April 1670 baptism."
+    },
+    {
+      "key": "selle1667",
+      "title": "Nicolas Guilmet and Marie Selle in Québec",
+      "year": "1667",
+      "event": "1667-10-17",
+      "ids": [
+        "nicGui",
+        "marSelle",
+        "nicGuiSr",
+        "jeanSaute",
+        "guillSelle",
+        "marDorm"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-selle1667.jpg",
+      "url": "https://www.test.familytree.website/pages/11303.html",
+      "note": "Right page, middle entry dated October 17. Nicolas is the son of Nicolas and Jeanne. Marie is the daughter of the late Guillaume and Marguerite d’Ormesnil. The parishes point to the dioceses of Soissons and Rouen. LaFrance 66741 indexes Jeanne’s surname as Saute."
+    },
+    {
+      "key": "contre1684",
+      "title": "A widow’s name connects two Contrecœur weddings",
+      "year": "1684",
+      "event": "1684-07-04",
+      "ids": [
+        "frBourSr",
+        "marLeb",
+        "frBourOld",
+        "margDuga"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-contre1684.jpg",
+      "url": "https://www.test.familytree.website/pages/9974.html",
+      "note": "The groom from Saint-Hilaire-de-Loulay names François Bourassa and Marguerite Duga. Marie Lebert is identified as the widow of Charles Robert Desloriers. That detail points back to the earlier wedding. Drouin d1p_1144b1502.jpg."
+    },
+    {
+      "key": "contre1681",
+      "title": "Marie Leber’s first marriage names her parents",
+      "year": "1681",
+      "event": "1681-01-09",
+      "ids": [
+        "marLeb",
+        "frLeber",
+        "jeanTet"
+      ],
+      "kind": "Marriage register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-contre1681.jpg",
+      "url": "https://www.test.familytree.website/pages/11695.html",
+      "note": "Charles Robert marries Marie Leber of La Prairie. François Leber and Jeanne Tétart are the bride’s parents. Her next marriage identifies the deceased husband. Drouin d1p_1144b1487.jpg."
+    },
+    {
+      "key": "leber1666",
+      "title": "Marie Lebert’s baptism at Notre-Dame de Montréal",
+      "year": "1666",
+      "event": "1666-12-06",
+      "ids": [
+        "marLeb",
+        "frLeber",
+        "jeanTet"
+      ],
+      "kind": "Baptism register",
+      "by": "Québec parish registers · Drouin Collection via Our Canadian Roots",
+      "image": "assets/qc-leber1666.jpg",
+      "url": "https://www.test.familytree.website/pages/11693.html",
+      "note": "The index spells the parents Lebert and Testar. The age of fourteen in January 1681 and both parental names fit the bride in Contrecœur. Drouin d1p_11000075.JPG."
+    },
+    {
+      "key": "roseHenry",
+      "title": "Rose Hubert and David Dagesse in Henryville",
+      "ids": [
+        "rosalieHubert",
+        "davidII"
+      ],
+      "year": "1849",
+      "kind": "Marriage index",
+      "by": "MesAïeux",
+      "url": "https://www.mesaieux.com/genealogy/rose_hubert",
+      "note": "Look for the 1849 marriage. The groom, town and year distinguish Rose from Marie-Rose Hubert who married Amable Lucier here in 1844. The public index does not show either set of parents."
+    },
+    {
+      "key": "hubertSibling",
+      "title": "Jean Baptiste’s sister Rosalie LaGesse",
+      "ids": [
+        "rosalieHubert",
+        "fxHubert",
+        "anastPer"
+      ],
+      "year": "1843",
+      "kind": "Compiled genealogy",
+      "by": "WikiTree · Hubert-1645",
+      "url": "https://www.wikitree.com/wiki/Hubert-1645",
+      "note": "The indexed profile names Rosalie (Hubert) LaGesse as Jean Baptiste’s sister, François Xavier and Marie Anastasie as his parents, Henryville as his birthplace and Iroquois County as his wedding location. This is the key surname link. A sibling listing cannot establish whether both parents were shared."
+    },
+    {
+      "key": "hubertKin",
+      "title": "From Henryville to Iroquois County",
+      "ids": [
+        "rosalieHubert",
+        "fxHubert",
+        "anastPer"
+      ],
+      "year": "1843",
+      "kind": "Compiled genealogy",
+      "by": "FamilySearch · KVKV-SH7",
+      "url": "https://ancestors.familysearch.org/en/KVKV-SH7/john-baptiste-hubert-1843-1931",
+      "note": "Under Parents and Siblings, Rosalie is the third listed child. Compare Jean Baptiste’s August 7 birth, spouse Marie-Azilda Gravel, and residence in Iroquois County with WikiTree. The page does not give Rosalie’s spouse. The Illinois locations and names fit, but the two trees may repeat the same information."
+    },
+    {
+      "key": "hubert1823",
+      "title": "François-Xavier and Marie-Anastasie in L’Acadie",
+      "ids": [
+        "rosalieHubert",
+        "fxHubert",
+        "anastPer"
+      ],
+      "year": "1823",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Hubert_Francois-Xavier&pid=1244641",
+      "note": "The couple married at Sainte-Marguerite-de-Blairfindie on January 20. This profile places François-Xavier’s death in Iroquois County. His 1794 birth here differs from the age implied by the FamilySearch account. Rosalie is absent from the short list of married children.",
+      "event": "1823-01-20"
+    },
+    {
+      "key": "hubertLedger",
+      "title": "A loan to John and a day of work for P. Hubert",
+      "ids": [
+        "rosalieHubert",
+        "davidL"
+      ],
+      "year": "1875",
+      "kind": "Ledger",
+      "by": "The Bob & Dee LaGesse Clan",
+      "url": "https://drive.google.com/file/d/1ENFJXJTr6psmahEx99dkXArmRlwToRWP/view",
+      "note": "Volume 4, PDF pages 8 and 11. David III recorded a dollar loan to John Hubert and work with a team for P. Hubert. The entries document contact with Huberts. They do not identify uncles or establish parentage.",
+      "ledgerVolume": 4,
+      "ledgerPage": 8,
+      "image": "assets/ledger-hubert.jpg"
+    },
+    {
+      "key": "palmer1878",
+      "title": "Edward Valcare on the road to Clyde",
+      "ids": [
+        "sophiaL",
+        "davidL"
+      ],
+      "year": "1878",
+      "kind": "Ledger",
+      "by": "The Bob & Dee LaGesse Clan",
+      "url": "https://drive.google.com/file/d/1ZmK0xaO2kN_94wnJozdQ0oeLSqRoMXDn/view",
+      "note": "After Clifton and before Clyde, David wrote an August 30 entry for Edward Valcare at Palmer. The family transcription suggests Valcour. Compare the Edward Valcore card from two years later. No relationship is stated.",
+      "event": "1878-08-30",
+      "ledgerVolume": 5,
+      "ledgerPage": 38,
+      "image": "assets/ledger-palmer.jpg"
+    },
+    {
+      "key": "valcore1365",
+      "title": "Edward Valcore and Josephine",
+      "ids": [
+        "sophiaL",
+        "davidL"
+      ],
+      "year": "1880",
+      "kind": "Census index",
+      "by": "US Census · Kansas Soundex T749, roll 47",
+      "url": "https://archive.org/details/soundex1880ks047/page/n1364/mode/1up",
+      "note": "ED 325, sheet 5, line 33. The Kansas card lists Canada-born Edward, Illinois-born Josephine, Adelbert and Matilda, and Kansas-born Mary. The name, timing and location make Edward a candidate for the 1878 ledger entry. This is not evidence that he was Sophie’s father.",
+      "image": "assets/valcore-1365.jpg"
+    },
+    {
+      "key": "valcore1454",
+      "title": "A second Valcore household in Sherman Township",
+      "ids": [
+        "sophiaL",
+        "davidL"
+      ],
+      "year": "1880",
+      "kind": "Census index",
+      "by": "US Census · Kansas Soundex T749, roll 47",
+      "url": "https://archive.org/details/soundex1880ks047/page/n1453/mode/1up",
+      "note": "ED 325, sheet 7, line 31. Joseph and Margaret were born in Canada. The children include Joseph Jr., Louis and Henry. Compare Edward’s separate entry two sheets earlier.",
+      "image": "assets/valcore-1454.jpg"
+    },
+    {
+      "key": "valcore1455",
+      "title": "Continuation of Joseph’s Kansas household",
+      "ids": [
+        "sophiaL",
+        "davidL"
+      ],
+      "year": "1880",
+      "kind": "Census index",
+      "by": "US Census · Kansas Soundex T749, roll 47",
+      "url": "https://archive.org/details/soundex1880ks047/page/n1454/mode/1up",
+      "note": "The continuation adds children including Elizabeth and Frederick, plus a worker. Neither card names Sophie. She had already married David by this census.",
+      "image": "assets/valcore-1455.jpg"
+    },
+    {
+      "key": "sur1836",
+      "title": "The Saint-Valentin couple and the bride’s parents",
+      "ids": [
+        "josephteS",
+        "nicolB",
+        "josSur",
+        "jDetour"
+      ],
+      "year": "1836",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?genealogie=Berland_Nicolas&pid=1819653",
+      "note": "The marriage to Nicolas on August 2 agrees with the Geneanet couple. The bride is listed as born February 22, 1815 in L’Acadie to Joseph and Josephe. This entry leaves the groom’s parents blank and does not establish Honoré as their child.",
+      "event": "1836-08-02"
+    },
+    {
+      "key": "sur1810",
+      "title": "Josephte among the children of Joseph and Josephe",
+      "ids": [
+        "josephteS",
+        "nicolB",
+        "josSur",
+        "jDetour"
+      ],
+      "year": "1810",
+      "kind": "Compiled genealogy",
+      "by": "Nos Origines · Québec",
+      "url": "https://www.nosorigines.qc.ca/GenealogieQuebec.aspx?partID=1819638&pid=1819637",
+      "note": "The July 23 marriage in L’Acadie precedes Joseph’s 1828 marriage to Flavie Monet. The 1815 daughter is explicitly paired with Nicolas Berland under the first couple. This is the reverse view of the same database, not an independent source.",
+      "event": "1810-07-23"
     }
   ],
-  "edition": 6,
+  "edition": 13,
   "previousFields": {
     "bob": {
       "parents": [],
@@ -4482,5 +6922,174 @@
       "alias": "Jake · F. J. · Francis Jacob"
     }
   },
-  "previousValcourtNote": "A January 31, 1875 marriage in Kankakee agrees with 25 years married on the census. Julia and Archie also match. The tree does not list Frank and cannot by itself establish that link."
+  "previousValcourtNote": "A January 31, 1875 marriage in Kankakee agrees with 25 years married on the census. Julia and Archie also match. The tree does not list Frank and cannot by itself establish that link.",
+  "edition7Fields": {
+    "fs": {
+      "name": "Frank Stanton",
+      "parents": [],
+      "story": "Named as Bill’s father. A separate record naming Frank L. as his son would confirm this branch.",
+      "alias": ""
+    }
+  },
+  "edition8Fields": {
+    "roseb": {
+      "parents": []
+    },
+    "eve": {
+      "parents": []
+    },
+    "joseph": {
+      "parents": []
+    },
+    "john": {
+      "born": "",
+      "died": "",
+      "story": "John and his son founded a construction company in 1924. A John E. Epple was buried in Lena’s cemetery lot in December 1939. The register gives a burial date only."
+    },
+    "willSt": {
+      "died": "1925-12-26",
+      "story": "In 1900 William and Rosie lived on Broadway with their son Francis and a brother-in-law. In 1910 William was widowed and living with the O’Briens. His census birth entry reads April 1871, while FamilySearch gives April 18, 1870. The death date comes from that family tree."
+    },
+    "margWilson": {
+      "story": "Patrick’s wife appears as Margaret in 1900. The census gives Ireland as her birthplace. Wilson comes from the compiled family alone. A June 1908 death notice is a strong lead."
+    },
+    "minnie": {
+      "parents": [],
+      "story": "The Ferguson index records Minnie’s full first name and maiden surname. Her son’s obituary gives the names John E. and Minnie Epple.",
+      "born": "",
+      "died": ""
+    },
+    "elisBang": {
+      "story": "Recorded with Fritz in 1880, followed by Emma and Minnie on the next page. Her married surname is shown. Her birth surname remains unknown. Two neighboring Bangert wives appear as Elizabeth, so the husband’s occupation matters."
+    },
+    "patrickSt": {
+      "parents": [],
+      "died": "",
+      "place": "Ireland · St. Louis",
+      "story": "An Irish-born ship carpenter living on Broadway in 1900. The widowed Patrick in the O’Brien household in 1910 is a likely match, although the ages differ by much more than ten years. His birth year remains open."
+    }
+  },
+  "edition9Fields": {
+    "barbHubl": {
+      "parents": []
+    },
+    "honoreB": {
+      "parents": []
+    },
+    "johnS": {
+      "parents": [],
+      "alias": "",
+      "story": "The 1900 schedule shows an October 1839 birth in Germany. His age fits the elder John George in the Leoville cemetery survey. His full given names remain uncertain."
+    },
+    "roseOL": {
+      "parents": [],
+      "story": "Rosie in the 1900 census and Rosa in the Carondelet index. The census gives February 1873 and Irish-born parents. The compiled family gives 1872. George Loughlin, who lived with her family, is a likely brother. Her son Frank’s proposed wife Rose Haas belongs to the next generation."
+    }
+  },
+  "edition10Fields": {
+    "roseOL": {
+      "parents": [
+        "maryOL"
+      ],
+      "story": "Rosie in the 1900 census and Rosa in the Carondelet index. The census gives February 1873 and Irish-born parents. The compiled family gives 1872. George Loughlin, who lived with her family, is a likely brother. Her son Frank’s proposed wife Rose Haas belongs to the next generation. Two 1880 schedules list Rose, eight, as Mary’s daughter. Her four brothers match the four O’Laughlins indexed beside Rosa’s death. George was ten in 1880 and thirty in William’s household in 1900."
+    },
+    "maryOL": {
+      "alias": "",
+      "story": "Mary kept house with five children in St. Louis. James and Frank were born in New York, John in Michigan, George and Rose in Missouri. The second enumeration gives Ireland for both parents of the children. Neither schedule names their father or gives Mary’s birth surname."
+    },
+    "fritzBang": {
+      "parents": [],
+      "alias": "Fred Bangert",
+      "story": "A Prussian-born wagon maker. The 1880 census puts him beside Louis, a shoemaker. In 1900 the wagon maker lived beside the Epples and still had daughter Emma at home. The 1900 entry gives February 1825, but the earlier age suggests a different year."
+    },
+    "elisBang": {
+      "name": "Elizabeth Bangert",
+      "alias": "Elisabeth Bangert",
+      "place": "Ferguson",
+      "died": "",
+      "parents": [],
+      "story": "Wilhelmina’s death certificate gives Elizabeth’s birth surname in handwriting that appears to read Lix. The reading needs another record. Fritz’s occupation and the two daughters help distinguish her from the neighboring Elizabeth Bangert."
+    },
+    "margWilson": {
+      "name": "Marguerite Wilson",
+      "alias": "Margaret Stanton",
+      "story": "Margaret appears with Patrick on Broadway in 1900. A 1908 newspaper index connects the names Patrick, Thomas and William to a notice for Margaret. The compiled name Marguerite Wilson is provisional. A possible death record for William gives Mary Wilson instead."
+    }
+  },
+  "edition11Fields": {
+    "etDumas": {
+      "inferred": [
+        "etDSr",
+        "felChaine"
+      ],
+      "story": ""
+    },
+    "mjPied": {
+      "inferred": [
+        "julienP",
+        "felBou"
+      ],
+      "died": "1840-12-31",
+      "story": ""
+    },
+    "etDSr": {
+      "parents": [],
+      "place": "",
+      "born": "",
+      "story": ""
+    },
+    "felChaine": {
+      "parents": [],
+      "place": "",
+      "alias": "",
+      "story": ""
+    },
+    "julienP": {
+      "parents": [],
+      "place": "",
+      "born": "",
+      "story": ""
+    },
+    "felBou": {
+      "parents": [],
+      "place": "",
+      "born": "",
+      "story": ""
+    }
+  },
+  "edition12Fields": {
+    "anneDu": {
+      "parents": []
+    },
+    "lbAu": {
+      "parents": []
+    },
+    "pGui": {
+      "parents": []
+    },
+    "jeanGuil": {
+      "parents": []
+    },
+    "frBourSr": {
+      "parents": []
+    },
+    "marLeb": {
+      "parents": []
+    }
+  },
+  "edition13Fields": {
+    "rosalieHubert": {
+      "alias": "",
+      "place": "L’Erable",
+      "parents": [],
+      "story": "Married David II in 1849. Their second child was baptized at L’Erable by 1851."
+    },
+    "sophiaL": {
+      "story": "The family history names her Sophie Valcourt. David recorded the wedding expense on January 31, 1875. Their first three children were born in the L’Erable and Beaverville area. The Clyde census gives her birthplace as French Canada."
+    },
+    "josephteS": {
+      "parents": [],
+      "story": "Proposed mother of Honoré. A second tree assigns Josephte Roy to this position, but the more detailed reconstruction places Roy as Nicolas’s mother. The 1863 marriage entry is needed to settle this."
+    }
+  }
 }

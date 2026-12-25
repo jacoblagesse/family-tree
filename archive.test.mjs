@@ -9,7 +9,7 @@ const va = read('assets/va.json')
 test('bundled archive and views', () => {
   validate(data, va)
   for (const id of Object.keys(data.people)) {
-    for (let depth = 2; depth <= 6; depth++)
+    for (let depth = 2; depth <= 7; depth++)
       assert.doesNotMatch(fan(data.people, id, depth), /NaN|undefined/)
   }
 })
@@ -28,10 +28,10 @@ test('reject broken links, loops and invalid citations', () => {
 })
 
 import { withResearch } from './model.mjs'
-test('both brothers reach 16 generations on the paternal side and five on the maternal side', () => {
+test('both brothers reach 16 generations on the paternal side and seven on the maternal side', () => {
   const depth = (id) => 1 + Math.max(0, ...data.people[id].parents.map(depth))
   for (const id of ['jacob', 'shane'])
-    assert.deepEqual(data.people[id].parents.map(depth), [15, 4])
+    assert.deepEqual(data.people[id].parents.map(depth), [15, 6])
   assert.equal(data.people.joseph.born, '')
   assert.deepEqual(data.people.lena.inferred, ['john', 'minnie'])
 })
@@ -148,12 +148,12 @@ test('Stanton update keeps family edits and leaves unverified grandparents open'
   const updated = withResearch(old, data)
   assert.equal(updated.people.frank.born, '1929-02-05')
   assert.equal(updated.people.frank.died, '2016')
-  for (const id of ['george', 'fs', 'rose', 'will'])
+  for (const id of ['george', 'rose', 'will'])
     assert.deepEqual(updated.people[id].parents, [])
   validate(updated, va)
 })
 
-import { findPages } from './ledgers.mjs'
+import { findPages } from './ledgers.mjs?v=13'
 test('ledger transcripts resolve to real local volumes and pages', () => {
   const books = read('assets/ledgers/pages.json')
   assert.deepEqual(
@@ -231,4 +231,182 @@ test('the Guyon path remains flagged and the old Valcourt note is corrected only
   assert.match(note(), /Frank Jacob/)
   r.note = 'My copy'
   assert.equal(note(), r.note)
+})
+
+test('Stanton census reconstruction upgrades untouched links and preserves family corrections', () => {
+  const old = structuredClone(data)
+  old.edition = 6
+  old.people.fs = { ...data.edition7Fields.fs, born: '', died: '', place: 'St. Louis' }
+  delete old.people.willSt
+  old.records = old.records.filter((r) => r.key !== 'frank1910')
+  const updated = withResearch(old, data)
+  validate(updated, va)
+  assert.deepEqual(updated.people.fs.inferred, ['willSt', 'roseOL'])
+  assert.equal(updated.records.filter((r) => r.key === 'frank1910').length, 1)
+  for (const root of ['jacob', 'shane']) {
+    const paths = ancestry(updated.people, root)
+    for (const id of ['patrickSt', 'margWilson'])
+      assert.deepEqual(paths.get(id), [root, 'laura', 'frank', 'fs', 'willSt', id])
+    assert.equal(paths.has('marySt'), false)
+    assert.equal([...paths.values()].filter((path) => path.length === 5).length, 12)
+  }
+  old.people.fs.parents = ['custom']
+  old.people.custom = { ...data.people.jacob, name: 'Family correction', parents: [] }
+  const edited = withResearch(old, data)
+  validate(edited, va)
+  assert.deepEqual(edited.people.fs.parents, ['custom'])
+  assert.equal(edited.people.fs.inferred, undefined)
+})
+
+test('seven rings count direct places and never attach parents to an unknown child', () => {
+  for (const root of ['jacob', 'shane']) {
+    const svg = fan(data.people, root, 7)
+    assert.equal(svg.match(/<path /g).length, 126)
+    assert.match(svg, /Generation 7 · 24 of 64 placed/)
+    assert.doesNotMatch(svg, /data-id="(marySt|lizSt|builder|null|undefined)"/)
+    const paths = ancestry(data.people, root)
+    for (const [gen, count] of [[5, 12], [6, 18], [7, 24]]) {
+      assert.equal([...paths.values()].filter((path) => path.length === gen).length, count)
+    }
+    for (const id of ['antonL', 'blasiusM', 'annaLill', 'fritzBang', 'emilieT', 'johannSch', 'maryOL', 'georgHubl', 'josephteS'])
+      assert.ok(svg.includes('data-id="' + id + '"'))
+  }
+})
+test('edition eight keeps handwritten corrections and imports new scans once', () => {
+  const old = structuredClone(data)
+  old.edition = 7
+  for (const [id, fields] of Object.entries(data.edition8Fields)) {
+    Object.assign(old.people[id], fields)
+    if (fields.parents) delete old.people[id].inferred
+  }
+  old.people.minnie.story = 'Family notes'
+  old.people.john.born = '1866'
+  delete old.people.antonL
+  old.records = old.records.filter((r) => r.key !== 'eva1870')
+  const next = withResearch(old, data)
+  validate(next, va)
+  assert.equal(next.people.minnie.story, 'Family notes')
+  assert.deepEqual(next.people.minnie.parents, ['fritzBang', 'elisBang'])
+  assert.equal(next.people.john.born, '1866')
+  assert.equal(next.people.willSt.died, '')
+  assert.equal(next.records.filter((r) => r.key === 'eva1870').length, 1)
+})
+
+import { ringProgress } from './model.mjs'
+test('generation seven gaps partition the unfilled places for both brothers', () => {
+  for (const id of ['jacob', 'shane']) {
+    const { counts, gaps } = ringProgress(data.people, id)
+    assert.deepEqual(counts, [1, 2, 4, 8, 12, 18, 24])
+    assert.equal(gaps.reduce((sum, [, n]) => sum + n, 0), 64 - counts[6])
+    assert.deepEqual(gaps.slice(0, 2), [['rose', 8], ['will', 8]])
+    assert.deepEqual(ancestry(data.people, id).get('bridgetOC'),
+      [id, 'laura', 'frank', 'fs', 'willSt', 'patrickSt', 'bridgetOC'])
+  }
+})
+
+test('edition nine adds parent links to an earlier preview while preserving family changes', () => {
+  const old = structuredClone(data)
+  old.edition = 8
+  for (const [id, fields] of Object.entries(data.edition9Fields)) {
+    Object.assign(old.people[id], fields)
+    delete old.people[id].inferred
+  }
+  old.people.johnS.story = 'Personal notes'
+  old.records = old.records.filter((r) => r.key !== 'sogel1839')
+  delete old.people.maryOL
+  old.records = old.records.filter((r) => !r.ids.includes('maryOL'))
+  const updated = withResearch(old, data)
+  validate(updated, va)
+  assert.equal(updated.people.johnS.story, 'Personal notes')
+  assert.deepEqual(updated.people.johnS.parents, ['johannSch', 'reginaH'])
+  assert.deepEqual(updated.people.roseOL.inferred, ['johnOL', 'maryOL'])
+  assert.deepEqual(ringProgress(updated.people, 'jacob').counts, [1, 2, 4, 8, 12, 18, 24])
+  assert.equal(updated.records.filter((r) => r.key === 'sogel1839').length, 1)
+})
+
+test('the Michigan-born John supplies a provisional parent without overwriting a family edit', () => {
+  const old = structuredClone(data)
+  old.edition = 9
+  delete old.people.johnOL
+  old.people.roseOL.parents = ['maryOL']
+  old.people.roseOL.inferred = ['maryOL']
+  old.people.maryOL.alias = 'Family spelling'
+  old.records = old.records.filter(r => !r.ids.includes('johnOL'))
+  const updated = withResearch(old, data)
+  validate(updated, va)
+  assert.equal(updated.people.maryOL.alias, 'Family spelling')
+  assert.deepEqual(updated.people.roseOL.inferred, ['johnOL', 'maryOL'])
+  assert.deepEqual(ancestry(updated.people, 'shane').get('johnOL'),
+    ['shane', 'laura', 'frank', 'fs', 'roseOL', 'johnOL'])
+  assert.equal(updated.records.filter(r => r.key === 'johnOL1913').length, 1)
+  old.people.roseOL.parents = ['maryOL', 'willSt']
+  assert.deepEqual(withResearch(old, data).people.roseOL.parents, ['maryOL', 'willSt'])
+})
+
+test('the Québec scans connect both brothers to generation twelve beyond the fan', () => {
+  for (const root of ['jacob', 'shane']) {
+    const paths = ancestry(data.people, root)
+    assert.deepEqual(paths.get('marFoy').slice(6), ['margDumas', 'nicDumas', 'etDumas', 'etDSr', 'charlesDu', 'marFoy'])
+    assert.equal(paths.get('marRiv').length, 12)
+    assert.deepEqual(paths.get('henrietteR').slice(-3), ['minnie', 'fritzBang', 'henrietteR'])
+  }
+  for (const r of data.records.filter(r => r.image?.startsWith('assets/qc-'))) {
+    assert.equal(readFileSync(new URL(r.image, import.meta.url)).readUInt16BE(), 0xffd8)
+  }
+})
+
+test('the register update preserves family evidence and changed parent pairs', () => {
+  const old = structuredClone(data)
+  old.edition = 10
+  for (const [id, fields] of Object.entries(data.edition11Fields)) Object.assign(old.people[id], fields)
+  old.people.etDSr.story = 'Our notes'
+  old.people.mjPied.parents = ['julienP']
+  old.people.mjPied.inferred = ['julienP']
+  old.records = old.records.filter(r => !r.image?.startsWith('assets/qc-'))
+  const updated = withResearch(old, data)
+  validate(updated, va)
+  assert.equal(updated.people.etDSr.story, 'Our notes')
+  assert.deepEqual(updated.people.etDSr.parents, ['charlesDu', 'marieGui'])
+  assert.deepEqual(updated.people.etDumas.inferred, [])
+  assert.deepEqual(updated.people.mjPied.inferred, ['julienP'])
+  assert.equal(updated.people.mjPied.died, '1840-12-29')
+  assert.equal(updated.records.length, data.records.length)
+})
+
+test('the 1667 and 1671 marriages reach generation fourteen from either brother', () => {
+  const old = structuredClone(data)
+  old.edition = 11
+  for (const [id, fields] of Object.entries(data.edition12Fields)) Object.assign(old.people[id], fields)
+  const updated = withResearch(old, data)
+  validate(updated, va)
+  for (const root of ['jacob', 'shane']) {
+    const paths = ancestry(updated.people, root)
+    for (const [key, end] of [['tours1671', 'perMoret'], ['selle1667', 'marDorm']]) {
+      const path = paths.get(end)
+      assert.equal(path.length, 14)
+      const record = updated.records.find(r => r.key === key)
+      assert.ok(path.slice(-2).every(id => record.ids.includes(id)))
+    }
+  }
+})
+
+test('the Hubert and Surprenant additions preserve user edits and the Palmer lead stays separate', () => {
+  const old = structuredClone(data)
+  old.edition = 12
+  for (const [id, fields] of Object.entries(data.edition13Fields)) {
+    Object.assign(old.people[id], fields)
+    delete old.people[id].inferred
+  }
+  old.people.sophiaL.story = 'Family notes'
+  const updated = withResearch(old, data)
+  validate(updated, va)
+  assert.deepEqual(updated.people.rosalieHubert.inferred, ['fxHubert', 'anastPer'])
+  assert.deepEqual(updated.people.josephteS.inferred, ['josSur', 'jDetour'])
+  assert.deepEqual(updated.people.sophiaL.parents, [])
+  assert.equal(updated.people.sophiaL.story, 'Family notes')
+  const books = read('assets/ledgers/pages.json')
+  for (const [key, words] of [['palmer1878', 'Edward Valcare'], ['hubertLedger', 'John Hubert']]) {
+    const r = updated.records.find(entry => entry.key === key)
+    assert.ok(books[r.ledgerVolume - 1][r.ledgerPage - 1].includes(words))
+  }
 })

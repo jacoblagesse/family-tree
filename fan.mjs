@@ -42,7 +42,7 @@ const colors = [
 ]
 export function fan(people, root, levels) {
   const p = people[root],
-    radii = [84, 219, 381, 552, 730, 910]
+    radii = [84, 219, 381, 552, 730, 910, 1110]
   let out =
     '<svg class="fan" viewBox="-' +
     (radii[levels - 1] + 28) +
@@ -53,6 +53,7 @@ export function fan(people, root, levels) {
     ' ' +
     (1.26 * radii[levels - 1] + 44) +
     '" xmlns="http://www.w3.org/2000/svg">'
+  let filled = 0
   function draw(id, d, i, child) {
     if (d >= levels) return
     const q = people[id],
@@ -65,6 +66,13 @@ export function fan(people, root, levels) {
       branch = Math.floor(((i + 0.5) * 4) / 2 ** d)
     const hue = colors[branch][Math.min(d - 1, 2)],
       action = q ? 'person' : 'parent'
+    // An empty earlier slot has no profile to attach a parent to yet.
+    if (!child) {
+      out += '<path class="gap" fill="#f0eee7" aria-hidden="true" d="' + ring(r, R, a, b) + '"/>'
+      for (let k = 0; k < 2; k++) draw(null, d + 1, i * 2 + k, null)
+      return
+    }
+    if (q && d === levels - 1) filled++
     const label = q ? q.name : 'Add parent of ' + people[child].name
     const [x, y] = pt((r + R) / 2 + (d === 1 ? 7 : 0), angle)
     const name = q?.name.split(' ') || [],
@@ -99,6 +107,13 @@ export function fan(people, root, levels) {
       '">' +
       esc(s) +
       '</text>'
+    const radial = d >= 5
+    const rotation = angle < 0 ? angle + 90 : angle - 90
+    const nameSize = Math.min(15, 154 / (label.length * 0.56))
+    const slim = q
+      ? `<text font-size="${nameSize}" y="${sub ? -3 : 5}">${esc(label)}</text>` +
+        (sub ? `<text y="15" font-size="13" opacity=".77">${esc(sub)}</text>` : '')
+      : '<text font-size="15" y="5">+ Add parent</text>'
     out +=
       '<g tabindex="0" role="button" aria-label="' +
       esc(label) +
@@ -116,14 +131,17 @@ export function fan(people, root, levels) {
       x +
       ' ' +
       y +
-      ')">' +
-      (q
+      ')' +
+      (radial ? ' rotate(' + rotation + ')' : '') +
+      '"> ' +
+      (radial ? slim : q
         ? line(name.join(' '), sub ? -15 : last ? -3 : 6) +
           line(last, sub ? 10 : 21) +
           (sub ? '<text class="sub" y="36">' + sub + '</text>' : '')
         : '<circle cy="-10" r="16"/><text y="-4" font-size="21">+</text><text class="sub" y="29">Add parent</text>') +
       '</g></g>'
-    if (q) for (let k = 0; k < 2; k++) draw(q.parents[k], d + 1, i * 2 + k, id)
+    if (q || levels === 7)
+      for (let k = 0; k < 2; k++) draw(q?.parents[k], d + 1, i * 2 + k, id)
   }
   for (let k = 0; k < 2; k++) draw(p.parents[k], 1, k, root)
   const brothers = ['jacob', 'shane']
@@ -156,6 +174,9 @@ export function fan(people, root, levels) {
     out +
     center +
     (sameLast ? `<text y="84" font-size="23">${esc(surname)}</text>` : '') +
+    (levels === 7
+      ? `<text y="173" font-size="25">Generation 7 · ${filled} of 64 placed</text><text y="209" font-size="21">Includes inferred links</text>`
+      : '') +
     '</svg>'
   )
 }
