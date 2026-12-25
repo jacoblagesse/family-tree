@@ -135,3 +135,48 @@ export function ringProgress(people, root, levels = 7) {
   visit(root, 0)
   return { counts, gaps: [...missing].sort((a, b) => b[1] - a[1]) }
 }
+
+// Give everyone one of the root's four grandparent lines (0-3), so a family
+// keeps the same color in every view. Ancestors come first, then relatives take
+// the line of the nearest one. The root's own generation is -1 and people with
+// no connection are left out.
+export function familyLines(people, root) {
+  const lines = new Map(),
+    queue = [],
+    heads = [],
+    children = new Map()
+  for (const [id, p] of Object.entries(people))
+    for (const k of p.parents)
+      children.set(k, [...(children.get(k) || []), id])
+  const add = (id, line) => {
+    if (lines.has(id)) return
+    lines.set(id, line)
+    queue.push(id)
+  }
+  const own = people[root].parents
+  for (const [id, p] of Object.entries(people))
+    if (
+      id === root ||
+      (own.length &&
+        own.length === p.parents.length &&
+        own.every((k) => p.parents.includes(k)))
+    )
+      lines.set(id, -1)
+  own.forEach((id, i) => add(id, i * 2))
+  own.forEach((id, i) =>
+    people[id].parents.forEach((k, j) => {
+      add(k, i * 2 + j)
+      heads[i * 2 + j] = k
+    }),
+  )
+  for (const id of queue)
+    for (const k of people[id].parents) add(k, lines.get(id))
+  for (const id of queue) {
+    for (const k of children.get(id) || []) {
+      add(k, lines.get(id))
+      for (const partner of people[k].parents) add(partner, lines.get(id))
+    }
+    for (const k of people[id].parents) add(k, lines.get(id))
+  }
+  return { lines, heads }
+}

@@ -1,8 +1,8 @@
-import { esc, years } from './fan.mjs'
+import { esc, years } from './fan.mjs?v=14'
 
 // Compute levels from the children up so even a person with several families
 // has one card, always above all their children.
-export function fullTree(people) {
+export function fullTree(people, lines = new Map()) {
   const ids = Object.keys(people),
     children = new Map(ids.map((id) => [id, []]))
   for (const id of ids)
@@ -134,27 +134,29 @@ export function fullTree(people) {
         10 +
         ((pitch - 2 * half - 20) * (i + 1)) / (connected.length + 1)
       const xs = [...parents, ...members].map((id) => positions.get(id).x)
-      const path = (d, inferred = false) =>
-        '<path d="' +
-        d +
-        '" ' +
-        (inferred ? 'stroke-dasharray="5 4"' : '') +
-        '/>'
-      links += '<g data-family="' + [...parents, ...members].join(' ') + '">'
-      links += path('M' + Math.min(...xs) + ' ' + bar + 'H' + Math.max(...xs))
+      let trail = '',
+        strokes = ''
+      const path = (d, inferred = false) => {
+        trail += d
+        return (
+          '<path d="' + d + '" ' + (inferred ? 'stroke-dasharray="5 4"' : '') + '/>'
+        )
+      }
+      strokes += path('M' + Math.min(...xs) + ' ' + bar + 'H' + Math.max(...xs))
       for (const id of parents) {
         const p = positions.get(id)
-        links += path(
+        strokes += path(
           'M' + p.x + ' ' + (p.y + half) + 'V' + bar,
           members.every((k) => people[k].inferred?.includes(id)),
         )
       }
       for (const id of members)
-        links += path(
+        strokes += path(
           'M' + positions.get(id).x + ' ' + bar + 'V' + (y - half),
           people[id].inferred?.length,
         )
-      links += '</g>'
+      // One wide pale stroke underneath separates families where lines cross.
+      links += `<g class="l${lines.get(members[0]) ?? 'x'}" data-family="${[...parents, ...members].join(' ')}"><path class="halo" d="${trail}"/>${strokes}</g>`
     })
   })
   const xs = [...positions.values()].map((p) => p.x)
@@ -167,7 +169,7 @@ export function fullTree(people) {
     pos.y += 55
     const p = people[id],
       note = years(p) || p.place
-    html += `<button data-do="person" data-id="${id}" class="relative ${['jacob', 'shane'].includes(id) ? 'brother' : ''}" style="left:${pos.x - 83}px;top:${pos.y - half}px" title="${esc(p.name)}"><strong>${esc(p.name)}</strong><small>${[p.inferred?.length ? 'Inferred' : '', esc(note)].filter(Boolean).join(' · ')}</small></button>`
+    html += `<button data-do="person" data-id="${id}" class="relative l${lines.get(id) ?? 'x'} ${['jacob', 'shane'].includes(id) ? 'brother' : ''}" style="left:${pos.x - 83}px;top:${pos.y - half}px"><strong>${esc(p.name)}</strong><small>${[p.inferred?.length ? 'Inferred' : '', esc(note)].filter(Boolean).join(' · ')}</small></button>`
   }
   return { html, width, height, positions }
 }

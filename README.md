@@ -12,6 +12,15 @@ No build, server database, tracking, external fonts or runtime packages are requ
 - To update the shared version, replace `family.json` with an export. The Kansas update adds its new profiles and evidence to first-edition copies and preserves manually changed profile fields. After the upgrade a saved local copy takes precedence over the repository file. Import the latest export to refresh that browser after backing up its edits.
 - Run `node --test archive.test.mjs` with Node 20+ before publishing. If everyone included is comfortable with public access, commit the reviewed files, push to GitHub and select the main branch and repository root under Settings → Pages → Deploy from a branch. Treat every file and past public commit as downloadable. Review living people's names, ages, locations, notes and scans before sharing. The app has no access control.
 
+## Look and feel
+
+- **Color means family line.** The chart center's four grandparents each get a color, shared by the charts, lists, timeline and lineage. Relatives take the line of their nearest ancestor. Centering on someone else reassigns the four colors to that person's grandparents. Select a name in the legend to isolate a line. The choice carries into other views.
+- Drag, pinch or scroll to explore a chart. Arrow keys pan, `+` and `-` zoom, and `0` fits. Set the number of rings with the slider. Phones start at five. Full tree has a small overview map on wide screens.
+- List, Artifacts and Timeline share one filter bar. The timeline bars count events per decade and jump to them. Lines on the map run from a parent's associated place to a child's. France sits off the map.
+- Select a scan to open it full screen and zoom. The half circle at the top switches between light and dark.
+- Lists load the copies in `assets/thumbs/`. The viewer uses the originals. For a new image in `assets/`, run `cwebp -q 68 -resize 480 0 assets/name.jpg -o assets/thumbs/name.webp`. Without one the app falls back to the original.
+- Colors for both themes sit at the top of `style.css`. After changing a script, raise its `?v=` number everywhere it appears.
+
 ## Research notebook
 
 The opening account is family testimony. Dates are entered only when recorded. The Summary is a written introduction to the original research. Timeline, profiles, fan, directory and place index use the current data. The map groups the St. Louis area and uses approximate locations, including burial sites. Add marker coordinates in `placeGroups` for new regions.
@@ -26,11 +35,11 @@ The opening account is family testimony. Dates are entered only when recorded. T
 - `family.json` contains people keyed by stable IDs, ordered parent IDs, uncertainty flags, sources, short attributed excerpts and links. Preserve the original record order as the written Summary references those entries. Obituary excerpts are plain text, not facsimiles.
 - `assets/va.json` contains original rows from the VA public dataset 3u66-fxug. The first two rows are the Sarasota match. The three Missouri rows are leads only. Preserve row order for record references.
 - [Julius Hutawa, City of St. Louis (1870)](https://www.loc.gov/item/2005625348/) is a Library of Congress map for context. State outlines derive from [US Atlas](https://github.com/topojson/us-atlas) Census boundaries, simplified to a local SVG.
-- `app.mjs` handles views, editing and persistence, `model.mjs` validates relationships and sources, and `fan.mjs` and `full-tree.mjs` render the charts. The [reference video](https://x.com/TylerJBeauchamp/status/2135126507156906114) inspired the layout.
+- `app.mjs` handles views, editing and persistence, `model.mjs` validates relationships and sources, `fan.mjs` and `full-tree.mjs` render the charts, and `panzoom.mjs` moves them. The [reference video](https://x.com/TylerJBeauchamp/status/2135126507156906114) inspired the layout.
 
 ## Seven-generation fan
 
-The fan opens with Jacob and Shane in the center. The outer ring counts occupied positions, including inferred relationships. The plus buttons add parents to known people. Pale sections beyond an unknown ancestor stay inactive until you fill that gap. The bundled archive has 12 of 16 places in generation five, 18 of 32 in six and 24 of 64 in seven.
+The fan opens with Jacob and Shane in the center, at five generations on phones and seven elsewhere. The outer ring counts occupied positions, including inferred relationships. The plus buttons add parents to known people. Pale sections beyond an unknown ancestor stay inactive until you fill that gap. The bundled archive has 12 of 16 places in generation five, 18 of 32 in six and 24 of 64 in seven.
 
 Compare the two census pages at `#record=fritz1880` and `#record=minnie1880` with `#record=epple1900` and the parents named in `#record=minnie1933`. Follow the Waldeck clues from `#record=bangert1947` to `#record=vasbeck`. Compare the two Patrick Stanton certificates starting at `#record=patrick1915`. The Summary tracks the missing parent links for the current root. On the Kansas side, start with `#record=eva1870`, `#record=berland1880` and `#record=meidlHouse`. The Brisbois parents depend on a biography citing an unchecked baptism. The Meidl family register and the Bohemian reconstruction disagree about Joseph’s mother.
 

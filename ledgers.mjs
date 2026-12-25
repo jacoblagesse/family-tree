@@ -1,4 +1,4 @@
-import { esc } from './fan.mjs'
+import { esc } from './fan.mjs?v=14'
 
 // Each page corresponds to a physical PDF page, including unnumbered covers.
 export function findPages(books, query, volume) {

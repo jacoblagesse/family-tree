@@ -34,12 +34,6 @@ const ring = (r, R, a, b) =>
   ' A' +
   [r, r, 0, 0, 0, ...pt(r, a)] +
   ' Z'
-const colors = [
-  ['#dfc49d', '#e6d0af', '#f1e5d1'],
-  ['#dfc49d', '#b5cfaf', '#deead8'],
-  ['#dbb5b2', '#aecddd', '#d3e3ec'],
-  ['#dbb5b2', '#dfbdbb', '#f1d9d6'],
-]
 export function fan(people, root, levels) {
   const p = people[root],
     radii = [84, 219, 381, 552, 730, 910, 1110]
@@ -62,13 +56,13 @@ export function fan(people, root, levels) {
       b = a + size,
       angle = (a + b) / 2
     const r = radii[d - 1],
-      R = radii[d],
-      branch = Math.floor(((i + 0.5) * 4) / 2 ** d)
-    const hue = colors[branch][Math.min(d - 1, 2)],
+      R = radii[d]
+    // Parents wear the color of the line their surname came from.
+    const line4 = d === 1 ? i * 2 : Math.floor((i * 4) / 2 ** d),
       action = q ? 'person' : 'parent'
     // An empty earlier slot has no profile to attach a parent to yet.
     if (!child) {
-      out += '<path class="gap" fill="#f0eee7" aria-hidden="true" d="' + ring(r, R, a, b) + '"/>'
+      out += '<path class="gap l' + line4 + ' d' + d + '" aria-hidden="true" d="' + ring(r, R, a, b) + '"/>'
       for (let k = 0; k < 2; k++) draw(null, d + 1, i * 2 + k, null)
       return
     }
@@ -123,10 +117,15 @@ export function fan(people, root, levels) {
       (id || child) +
       '" class="' +
       (q ? 'known' : 'unknown') +
+      (inferred ? ' inferred' : '') +
+      ' l' +
+      line4 +
+      ' d' +
+      d +
+      '" data-n="' +
+      (2 ** d + i) +
       '"><path d="' +
       ring(r, R, a, b) +
-      '" fill="' +
-      hue +
       '"/><g transform="translate(' +
       x +
       ' ' +
@@ -160,9 +159,9 @@ export function fan(people, root, levels) {
       const label = shared ? member.name.split(' ')[0] : member.name
       return `<g class="center" tabindex="0" role="button" data-do="person" data-id="${id}"
       aria-label="${esc(member.name)}" transform="translate(${dx} 0)">
-      <circle r="${radius}" fill="${i ? '#566c60' : '#354f42'}" cy="-6"/>
-      <circle r="${radius - 4}" cy="-6" fill="none" stroke="#c7d0ba"/>
-      <text y="3" fill="white" font-size="${shared ? 25 : 32}" font-style="italic">${esc(initials(member))}</text>
+      <circle class="disc" r="${radius}" cy="-6"/>
+      <circle r="${radius - 4}" cy="-6" class="rim"/>
+      <text y="3" class="mono" font-size="${shared ? 25 : 32}" font-style="italic">${esc(initials(member))}</text>
       <text y="${shared ? 57 : 73}" font-size="${shared ? 21 : 26}">${esc(label)}</text></g>`
     })
     .join('')
@@ -175,7 +174,7 @@ export function fan(people, root, levels) {
     center +
     (sameLast ? `<text y="84" font-size="23">${esc(surname)}</text>` : '') +
     (levels === 7
-      ? `<text y="173" font-size="25">Generation 7 · ${filled} of 64 placed</text><text y="209" font-size="21">Includes inferred links</text>`
+      ? `<text class="tally" y="173" font-size="25">Generation 7 · ${filled} of 64 placed</text><text class="tally" y="209" font-size="21">Includes inferred links</text>`
       : '') +
     '</svg>'
   )

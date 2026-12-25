@@ -410,3 +410,21 @@ test('the Hubert and Surprenant additions preserve user edits and the Palmer lea
     assert.ok(books[r.ledgerVolume - 1][r.ledgerPage - 1].includes(words))
   }
 })
+
+import { familyLines } from './model.mjs'
+test('every connected person takes one grandparent line and the brothers stay neutral', () => {
+  const { lines, heads } = familyLines(data.people, 'jacob')
+  assert.deepEqual(heads, ['bob', 'odie', 'frank', 'betty'])
+  assert.deepEqual(['bob', 'odie', 'frank', 'betty'].map((id) => lines.get(id)), [0, 1, 2, 3])
+  assert.deepEqual(['david', 'laura', 'carol', 'jacGuy'].map((id) => lines.get(id)), [0, 2, 2, 0])
+  assert.deepEqual([lines.get('jacob'), lines.get('shane')], [-1, -1])
+  assert.deepEqual([...familyLines(data.people, 'shane').lines], [...lines])
+  for (const id of Object.keys(data.people)) familyLines(data.people, id)
+  const extra = { ...data.people, extra: { name: 'New', parents: [] } }
+  assert.equal(familyLines(extra, 'jacob').lines.has('extra'), false)
+})
+test('every bundled image has a small copy for lists', () => {
+  for (const r of data.records)
+    if (r.image?.startsWith('assets/'))
+      assert.ok(readFileSync(new URL(r.image.replace(/^assets\/(.*)\.\w+$/, 'assets/thumbs/$1.webp'), import.meta.url)).length)
+})

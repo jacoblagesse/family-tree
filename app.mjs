@@ -1,25 +1,35 @@
-import { openLedger } from './ledgers.mjs?v=13'
-import { fullTree } from './full-tree.mjs'
-import { validate, withResearch, ancestry, ringProgress } from './model.mjs?v=13'
-import { fan, years, initials, esc } from './fan.mjs?v=8'
+import { openLedger } from './ledgers.mjs?v=14'
+import { fullTree } from './full-tree.mjs?v=14'
+import { validate, withResearch, ancestry, ringProgress, familyLines } from './model.mjs?v=14'
+import { fan, years, initials, esc } from './fan.mjs?v=14'
+import { panzoom, still } from './panzoom.mjs?v=14'
 const $ = (s) => document.querySelector(s),
   main = $('main'),
-  modal = $('dialog')
+  modal = $('dialog'),
+  lens = $('#lens'),
+  tip = $('#tip')
 const key = 'lagesse.archive.1'
-const va = await fetch('assets/va.json').then((r) => r.json())
-const base = await fetch('family.json?v=13', { cache: 'no-store' }).then((r) => r.json())
+const load = (url, options) => fetch(url, options).then((r) => r.json())
+const [va, base] = await Promise.all([
+  load('assets/va.json'),
+  load('family.json?v=14', { cache: 'no-store' }),
+])
 let data = withResearch(JSON.parse(localStorage.getItem(key)), base)
 let { people: P, records: R } = data
 let mode = new URLSearchParams(location.search).get('view') === 'list' ? 'list' : 'fan',
   chart,
+  pan,
   centerFull = true
+// Five rings stay legible on a phone. The slider still reaches seven.
 let root = 'jacob',
   view = 'Tree',
-  levels = 7,
-  zoom = innerWidth < 650 ? 1.5 : 1,
-  x = 0,
-  y = 0,
-  drag,
+  levels = innerWidth < 650 ? 5 : 7,
+  camera = { x: 0, y: 0, z: 1 },
+  paths = new Map(),
+  lines = new Map(),
+  heads = [],
+  line = null,
+  category = '',
   historyStack = []
 const views = ['Tree', 'Artifacts', 'Timeline', 'Places', 'Summary']
 const button = (action, text, id = '', cls = '') =>
@@ -32,37 +42,146 @@ const button = (action, text, id = '', cls = '') =>
   '">' +
   text +
   '</button>'
-const item = (action, id, title, note = '') =>
+const item = (action, id, title, note = '', lead = '') =>
   button(
     action,
-    '<span>' + esc(title) + '<small>' + esc(note) + '</small></span>',
+    lead + '<span>' + esc(title) + '<small>' + esc(note) + '</small></span>',
     id,
     'item',
   )
-const list = (ids) =>
-  ids
-    .map((id) =>
-      item(
-        'person',
-        id,
-        P[id].name,
-        [years(P[id]), P[id].alias || P[id].place].filter(Boolean).join(' · '),
-      ),
-    )
-    .join('')
+const hue = (id) => 'l' + (lines.get(id) ?? 'x')
+const face = (id) =>
+  '<i class="face ' + hue(id) + '" aria-hidden="true">' + esc(initials(P[id])) + '</i>'
+const person = (id, note) =>
+  item(
+    'person',
+    id,
+    P[id].name,
+    note ??
+      [years(P[id]), P[id].alias || P[id].place].filter(Boolean).join(' · '),
+    face(id),
+  )
+const list = (ids) => ids.map((id) => person(id)).join('')
+const normalize = (v) =>
+  v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
+const months = 'January February March April May June July August September October November December'.split(' ')
+const day = (date) => {
+  const [y, m, d] = date.split('-')
+  return m ? months[m - 1] + ' ' + Number(d) + ', ' + y : y
+}
+const surname = (name) =>
+  name.replace(/,?\s+(Sr\.?|Jr\.?|I{1,3}|IV)$/, '').split(' ').at(-1)
+function relation(id) {
+  const steps = (paths.get(id)?.length || 0) - 1
+  if (steps < 1) return ''
+  return (
+    (steps === 1
+      ? 'Parent'
+      : steps === 2
+        ? 'Grandparent'
+        : steps === 3
+          ? 'Great-grandparent'
+          : steps - 2 + '× great-grandparent') +
+    ' of ' +
+    P[root].name.split(' ')[0]
+  )
+}
 const linked = (id) => R.filter((r) => r.ids.includes(id))
 const related = (id) => Object.keys(P).filter((k) => P[k].parents.includes(id))
 const kinds = (r) =>
   r.kind || (r.rows ? 'Federal record' : r.quote ? 'Obituary' : 'Source')
+// Broad shelves for the many record kinds. The first match wins.
+const shelves = [
+  ['Photos & media', /photo|recording/i, 'M3 5h14v11H3zM3 13l4-4 4 4 2-2 4 3'],
+  ['Newspapers', /obituary|newspaper/i, 'M3 4h14v12H3zM6 8h8M6 11h8M6 13.5h5'],
+  ['Census', /census/i, 'M3 4h14v12H3zM3 8h14M3 12h14M8 4v12'],
+  ['Family papers', /ledger|journal|family (notes|collection|introduction)|anniversary/i, 'M10 5Q7 3 3 4v11q4-1 7 1 3-2 7-1V4q-4-1-7 1zM10 5v11'],
+  ['Genealogies', /genealogy|tree|lineage chart|family book/i, 'M10 17v-6M10 11 5 7M10 11l5-4M5 7V3M15 7V3'],
+  ['Parish registers', /baptism|marriage|parish|burial|family register|migration|dossier/i, 'M10 2v5M7.5 4.5h5M4 17V11l6-4 6 4v6z'],
+  ['Civil & federal', /certificate|vital|death|federal|draft|cemetery|map/i, 'M5 3h10v14H5zM8 7h4M8 10h4M8 13h2'],
+  ['Leads & guides', /./, 'M9 4a5 5 0 1 0 0 10A5 5 0 0 0 9 4zM13 13l4 4'],
+]
+const shelf = (r) => shelves.find(([, test]) => test.test(kinds(r)))
+const icon = (d) =>
+  '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="' + d + '"/></svg>'
+// Lists use small copies. The record viewer always opens the original scan.
+const small = (src, suffix = '') =>
+  src.startsWith('assets/')
+    ? src.replace(/^assets\/(.*)\.\w+$/, 'assets/thumbs/$1' + suffix + '.webp')
+    : src
+const picture = (src, alt, suffix) =>
+  '<img loading="lazy" decoding="async" alt="' + esc(alt) + '" src="' +
+  esc(small(src, suffix)) + '" data-full="' + esc(src) + '">'
 const rec = (r) =>
   item(
     'record',
     R.indexOf(r),
     r.title,
     [kinds(r), r.year].filter(Boolean).join(' · '),
+    '<i class="mini" aria-hidden="true">' +
+      (r.image ? picture(r.image, '') : icon(shelf(r)[2])) +
+      '</i>',
   )
 const head = (title, note = '') =>
   '<div class="eyebrow">' + esc(note) + '</div><h1>' + esc(title) + '</h1>'
+const lineChips = () =>
+  heads
+    .map((id, i) =>
+      id
+        ? '<button class="chip l' + i + '" data-line="' + i + '" aria-pressed="' +
+          (line === i) + '"><i></i>' + esc(surname(P[id].name)) + '</button>'
+        : '',
+    )
+    .join('')
+// Every filterable view shares one toolbar. Rows opt in with these attributes.
+const facets = (text, ids, kind) =>
+  ' data-text="' + esc(normalize(text)) + '" data-lines="' +
+  [...new Set(ids.map((id) => lines.get(id)))].join(' ') + '" data-kind="' + esc(kind) + '"'
+const toolbar = (label, choices = []) =>
+  '<div class="toolbar"><input type="search" id="filter" placeholder="' + label +
+  '" aria-label="' + label + '"><div class="chips" role="group" aria-label="Family line">' +
+  lineChips() + '</div>' +
+  (choices.length
+    ? '<div class="chips" role="group" aria-label="Type">' +
+      choices
+        .map((c) => '<button class="chip" data-kind-filter="' + esc(c) + '" aria-pressed="' + (category === c) + '">' + esc(c) + '</button>')
+        .join('') + '</div>'
+    : '') +
+  '<small id="count" aria-live="polite"></small></div>'
+function applyFilter() {
+  const stage = $('.stage')
+  if (stage) line === null ? delete stage.dataset.only : (stage.dataset.only = line)
+  for (const b of document.querySelectorAll('[data-line]'))
+    b.setAttribute('aria-pressed', String(line === Number(b.dataset.line)))
+  for (const b of document.querySelectorAll('[data-kind-filter]'))
+    b.setAttribute('aria-pressed', String(category === b.dataset.kindFilter))
+  const count = $('#count')
+  if (!count) return
+  const words = normalize($('#filter').value)
+  const rows = [...main.querySelectorAll('[data-text]')]
+  let shown = 0
+  for (const row of rows) {
+    const ok =
+      row.dataset.text.includes(words) &&
+      (line === null || row.dataset.lines.split(' ').includes(String(line))) &&
+      (!category || row.dataset.kind === category)
+    row.hidden = !ok
+    shown += ok
+  }
+  count.textContent = shown ? 'Showing ' + shown + ' of ' + rows.length : 'Nothing matches. Clear a filter or try another spelling.'
+  const decades = [...main.querySelectorAll('.decade')].map((el) => [
+    el,
+    el.querySelectorAll('[data-text]:not([hidden])').length,
+  ])
+  const most = Math.max(1, ...decades.map(([, n]) => n))
+  for (const [el, n] of decades) {
+    el.hidden = !n
+    const bar = main.querySelector('[data-decade="' + el.dataset.start + '"]')
+    bar.style.setProperty('--h', n / most)
+    bar.disabled = !n
+    bar.title = bar.ariaLabel = el.dataset.start + 's · ' + n + (n === 1 ? ' event' : ' events')
+  }
+}
 const placeGroups = [
   [
     'Québec',
@@ -90,9 +209,9 @@ const placeGroups = [
   ],
   [
     'France',
-
     null,
     null,
+    'France',
     'Saint-Hilaire-de-Riez',
     'La Rochelle',
     'Montalembert',
@@ -119,47 +238,89 @@ const placeGroups = [
   ['Sarasota', -82.4, 27.3],
   ['Waukesha', -88.2, 43],
 ]
+// France lies beyond this map, so its marker waits in the Atlantic.
+const offMap = { France: [96.5, 45] }
 function places() {
   const remaining = new Set(
     Object.values(P)
       .map((p) => p.place)
       .filter(Boolean),
   )
+  const spots = new Map(),
+    home = new Map()
   let markers = '',
     index = ''
   function add(name, places, lon, lat) {
     const ids = Object.keys(P).filter((id) => places.includes(P[id].place))
     places.forEach((n) => remaining.delete(n))
     if (!ids.length) return
-    if (lon)
-      markers +=
-        '<button class="pin" data-do="place" data-id="' +
-        ids +
-        '" style="left:' +
-        ((lon + 126) / 60) * 100 +
-        '%;top:' +
-        ((51 - lat) / 28) * 100 +
-        '%" aria-label="' +
-        name +
-        '">' +
-        ids.length +
-        '<span>' +
-        name +
-        '</span></button>'
-    index += item('place', ids, name, ids.length + ' associated')
+    const at = lon
+      ? [((lon + 126) / 60) * 100, ((51 - lat) / 28) * 100]
+      : offMap[name]
+    if (at) {
+      spots.set(name, at)
+      ids.forEach((id) => home.set(id, name))
+      markers += `<button class="pin ${offMap[name] ? 'beyond' : ''}" data-do="place" data-id="${ids}" data-spot="${esc(name)}" style="left:${at[0]}%;top:${at[1]}%;--size:${Math.round(24 + Math.sqrt(ids.length) * 4)}px" aria-label="${esc(name)}, ${ids.length} associated">${ids.length}<span>${esc(name)}${offMap[name] ? '<small>off the map</small>' : ''}</span></button>`
+    }
+    index += item('place', ids, name, ids.length + ' associated', '<i class="tally">' + ids.length + '</i>')
+      .replace('<button', '<button data-spot="' + esc(name) + '"')
   }
   placeGroups.forEach(([name, lon, lat, ...towns]) =>
     add(name, towns.length ? towns : [name], lon, lat),
   )
   remaining.forEach((n) => add(n, [n]))
+  const moves = new Map()
+  for (const [id, to] of home)
+    for (const parent of P[id].parents) {
+      const from = home.get(parent)
+      if (!from || from === to) continue
+      const k = JSON.stringify([from, to])
+      moves.set(k, (moves.get(k) || 0) + 1)
+    }
+  const arcs = [...moves]
+    .map(([k, n]) => {
+      const [from, to] = JSON.parse(k)
+      const [a, b] = [from, to].map((name) => [spots.get(name)[0] * 9.6, spots.get(name)[1] * 5.88])
+      const bend = Math.hypot(a[0] - b[0], a[1] - b[1]) * 0.24
+      return `<path data-from="${esc(from)}" data-to="${esc(to)}" stroke-width="${1.2 + Math.sqrt(n)}" d="M${a} Q${(a[0] + b[0]) / 2} ${(a[1] + b[1]) / 2 - bend} ${b}"/>`
+    })
+    .join('')
   return (
-    '<div class="map">' +
+    '<div class="places"><div class="map"><div class="states"></div><svg class="arcs" viewBox="0 0 960 588" aria-hidden="true">' +
+    arcs +
+    '</svg>' +
     markers +
-    '</div><section class="narrow">' +
+    '</div><section>' +
     head('Family places', 'Approximate locations') +
+    '<p class="muted">Lines run from a parent’s associated place to a child’s. Point to a place to follow its connections.</p><div class="index">' +
     index +
-    '<p>Includes family origins and burial places. New places appear in this index.</p></section>'
+    '</div><p>Includes family origins and burial places. New places appear in this index.</p></section></div>'
   )
+}
+let outline
+async function wirePlaces() {
+  const holder = $('.places')
+  const follow = (e) => {
+    const name = e.target.closest?.('[data-spot]')?.dataset.spot
+    holder.classList.toggle('following', !!name)
+    const near = new Set([name])
+    for (const arc of holder.querySelectorAll('.arcs path')) {
+      const on = arc.dataset.from === name || arc.dataset.to === name
+      arc.classList.toggle('on', on)
+      if (on) near.add(arc.dataset.from).add(arc.dataset.to)
+    }
+    for (const el of holder.querySelectorAll('[data-spot]'))
+      el.classList.toggle('on', near.has(el.dataset.spot))
+  }
+  holder.onpointerover = holder.onfocusin = follow
+  holder.onpointerleave = holder.onfocusout = () => follow({ target: holder })
+  try {
+    outline ??= fetch('assets/us.svg').then((r) => r.text())
+    const svg = await outline
+    if (holder.isConnected) $('.states').innerHTML = svg
+  } catch {
+    outline = undefined
+  }
 }
 function sourceByKey(key) {
   const r = R.find((r) => r.key === key)
@@ -173,20 +334,160 @@ function researchProgress() {
   return '<details><summary>Direct ancestors of ' + esc(P[root].name) +
     ' · ' + counts[6] + ' of 64 in generation seven</summary><p>' +
     totals.join('<br>') +
-    '</p><p>Counts include inferred links. Each row shows how many seventh-generation places depend on finding the missing parents. Select a person to review the evidence.</p>' +
+    '</p><div class="rings">' +
+    counts.slice(1).map((n, i) =>
+      '<i style="--h:' + n / 2 ** (i + 1) + '" title="Generation ' + (i + 2) + ' · ' + n + ' of ' + 2 ** (i + 1) + '"><b>' + (i + 2) + '</b></i>',
+    ).join('') +
+    '</div><p>Counts include inferred links. Each row shows how many seventh-generation places depend on finding the missing parents. Select a person to review the evidence.</p>' +
     gaps.map(([id, n]) => item('person', id, P[id].name,
       n + (n === 1 ? ' place' : ' places') + ' · ' + linked(id).length + ' sources',
     )).join('') + '</details>'
 }
+const navIcons = {
+  Tree: 'M10 18v-7M10 13 5 9M10 11l5-4M5 9V5M15 7V3M10 11V2',
+  Artifacts: 'M3 5h14v11H3zM3 13l4-4 4 4 2-2 4 3',
+  Timeline: 'M10 2v16M10 5h6M10 10H4M10 15h6',
+  Places: 'M10 18S4 12 4 8a6 6 0 0 1 12 0c0 4-6 10-6 10zM10 6v4M8 8h4',
+  Summary: 'M10 5Q7 3 3 4v11q4-1 7 1 3-2 7-1V4q-4-1-7 1zM10 5v11',
+}
+const zoomControls = () =>
+  '<div>' + button('minus', '−') + '<span class="percent"></span>' + button('plus', '+') + button('fit', '⛶') + '</div>'
+function nameControls() {
+  for (const [action, label] of [['minus', 'Zoom out'], ['plus', 'Zoom in'], ['fit', mode === 'full' ? 'Fit everyone' : 'Fit chart']]) {
+    const b = $('#controls [data-do=' + action + ']')
+    b.title = b.ariaLabel = label
+  }
+}
+const fitted = () => ({
+  x: 0,
+  y: 0,
+  z:
+    mode === 'full' && chart
+      ? Math.min((innerWidth - 35) / chart.width, (innerHeight - 260) / chart.height, 1)
+      : 1,
+})
+function centered() {
+  const pos = chart.positions.get(root)
+  const z = Math.min(
+    1,
+    innerWidth / 425,
+    Math.max(0.5, (innerHeight - (innerWidth <= 1080 ? 300 : 225)) / 610),
+  )
+  const sibling = chart.positions.get('shane')
+  const focusX =
+    root === 'jacob' && sibling.y === pos.y && Math.abs(sibling.x - pos.x) < 200
+      ? (pos.x + sibling.x) / 2
+      : pos.x
+  return {
+    x: (chart.width / 2 - focusX) * z,
+    y:
+      (chart.height / 2 - pos.y) * z +
+      (pos.y === chart.height - 55 ? Math.min(z * 262, innerHeight * (innerWidth <= 860 ? 0.17 : 0.27)) : 0),
+    z,
+  }
+}
+function mount(min) {
+  const stage = $('.stage')
+  const glass = $('.minimap .glass')
+  pan = panzoom(stage, $('.world'), camera, {
+    min,
+    max: 5,
+    onchange({ x, y, z }) {
+      hideTip()
+      $('#controls .percent').textContent = Math.round(z * 100) + '%'
+      if (!glass) return
+      const w = innerWidth / z,
+        h = innerHeight / z
+      glass.setAttribute('x', chart.width / 2 - x / z - w / 2)
+      glass.setAttribute('y', chart.height / 2 - y / z - h / 2)
+      glass.setAttribute('width', w)
+      glass.setAttribute('height', h)
+    },
+  })
+  nameControls()
+}
+// Light the way from a person back to the center, and quiet everyone else.
+function traceFan(e) {
+  const svg = $('.fan')
+  const n = Number(e.target.closest?.('[data-n]')?.dataset.n)
+  svg.classList.toggle('tracing', !!n)
+  const route = new Set()
+  for (let k = n; k > 1; k >>= 1) route.add(k)
+  for (const g of svg.querySelectorAll('[data-n]'))
+    g.classList.toggle('on', route.has(Number(g.dataset.n)))
+}
+function traceTree(e) {
+  const world = $('.world')
+  const id = e.target.closest?.('.relative')?.dataset.id
+  const route = paths.get(id) || []
+  const near = new Set(id ? [id, ...route] : [])
+  for (const group of world.querySelectorAll('[data-family]')) {
+    const ids = group.dataset.family.split(' ')
+    const family = ids.includes(id)
+    if (family) ids.forEach((k) => near.add(k))
+    group.classList.toggle(
+      'trace',
+      family || route.some((k, i) => i && ids.includes(k) && ids.includes(route[i - 1]) && P[route[i - 1]].parents.includes(k)),
+    )
+  }
+  world.classList.toggle('tracing', !!id)
+  for (const card of world.querySelectorAll('.relative'))
+    card.classList.toggle('on', near.has(card.dataset.id))
+}
+function drawFan(from) {
+  $('.world').innerHTML = fan(P, root, levels)
+  const svg = $('.fan')
+  if (from === undefined) svg.classList.add('bloom')
+  else if (levels > from)
+    svg.querySelectorAll('.d' + (levels - 1)).forEach((el) => el.classList.add('fresh'))
+  svg.onpointerover = svg.onfocusin = traceFan
+  svg.onpointerleave = svg.onfocusout = () => traceFan({ target: svg })
+}
+function minimap() {
+  let dots = ''
+  for (const [id, { x, y }] of chart.positions)
+    dots += `<rect class="${hue(id)}" x="${x - 83}" y="${y - 38}" width="166" height="76"/>`
+  return `<svg class="minimap" viewBox="0 0 ${chart.width} ${chart.height}" aria-hidden="true">${dots}<rect class="glass"/></svg>`
+}
+function wireMinimap() {
+  const map = $('.minimap')
+  const move = (e, ms) => {
+    const box = map.getBoundingClientRect()
+    pan.fly(
+      {
+        x: (0.5 - (e.clientX - box.left) / box.width) * chart.width * camera.z,
+        y: (0.5 - (e.clientY - box.top) / box.height) * chart.height * camera.z,
+      },
+      ms,
+    )
+  }
+  map.onpointerdown = (e) => {
+    map.setPointerCapture(e.pointerId)
+    move(e, 300)
+  }
+  map.onpointermove = (e) => {
+    if (e.buttons) move(e, 1)
+  }
+}
 function render() {
-  const paths = ancestry(P, root)
+  paths = ancestry(P, root)
+  ;({ lines, heads } = familyLines(P, root))
+  if (line !== null && !heads[line]) line = null
+  hideTip()
+  tip.dataset.for = ''
+  main.onscroll = null
+  pan?.stop()
   const depth = Math.max(...Array.from(paths.values(), (p) => p.length))
   $('#lineage').innerHTML = '<span>' + depth + ' generations · </span>Lineage'
   $('#lineage').title = 'Explore the ancestors of ' + P[root].name
   $('nav').innerHTML = views
-    .map((v) => button('view', v, v, v === view ? 'active' : ''))
+    .map((v) => button('view', icon(navIcons[v]) + v, v, v === view ? 'active' : ''))
     .join('')
+  $('nav .active').setAttribute('aria-current', 'page')
   $('#controls').innerHTML = ''
+  const charted = view === 'Tree' && mode !== 'list'
+  document.body.dataset.view = charted ? 'chart' : view === 'Tree' ? 'List' : view
+  $('#legend').innerHTML = charted ? lineChips() : ''
   main.scrollTop = 0
   $('#modes').innerHTML =
     view === 'Tree'
@@ -196,91 +497,45 @@ function render() {
           )
           .join('')
       : ''
+  for (const b of $('#modes').children) b.setAttribute('aria-pressed', String(b.dataset.id === mode))
   if (view === 'Tree' && mode === 'full') {
-    chart = fullTree(P)
-    main.innerHTML = `<div class="stage"><div class="world full" style="width:${chart.width}px;height:${chart.height}px">${chart.html}</div></div>`
-    $('#controls').innerHTML =
-      '<div>' +
-      button('center', 'Center') +
-      '</div><div>' +
-      button('minus', '−') +
-      '<span></span>' +
-      button('plus', '+') +
-      '</div><div>' +
-      button('fit', '⛶') +
-      '</div>'
-    $('[data-do="fit"]').title = 'Fit everyone'
-    const highlight = (e) => {
-      const id = e.target.closest('.relative')?.dataset.id
-      for (const group of main.querySelectorAll('[data-family]')) {
-        group.classList.toggle(
-          'trace',
-          group.dataset.family.split(' ').includes(id),
-        )
-      }
-    }
+    chart = fullTree(P, lines)
+    main.innerHTML = `<div class="stage"><div class="world full" style="width:${chart.width}px;height:${chart.height}px">${chart.html}</div></div>${minimap()}`
+    $('#controls').innerHTML = '<div>' + button('center', 'Center') + '</div>' + zoomControls()
     const world = $('.world')
-    world.onpointerover = world.onfocusin = highlight
-    world.onpointerleave = world.onfocusout = () => highlight({ target: world })
-    if (centerFull) {
-      const pos = chart.positions.get(root)
-      zoom = Math.min(
-        1,
-        innerWidth / 425,
-        Math.max(0.5, (innerHeight - (innerWidth <= 1080 ? 300 : 225)) / 610),
-      )
-      const sibling = chart.positions.get('shane')
-      const focusX =
-        root === 'jacob' &&
-        sibling.y === pos.y &&
-        Math.abs(sibling.x - pos.x) < 200
-          ? (pos.x + sibling.x) / 2
-          : pos.x
-      x = (chart.width / 2 - focusX) * zoom
-      y =
-        (chart.height / 2 - pos.y) * zoom +
-        (pos.y === chart.height - 55
-          ? Math.min(zoom * 262, innerHeight * 0.27)
-          : 0)
-      centerFull = false
-    }
-    transform()
+    world.onpointerover = world.onfocusin = traceTree
+    world.onpointerleave = world.onfocusout = () => traceTree({ target: world })
+    if (centerFull) Object.assign(camera, centered())
+    centerFull = false
+    mount(0.025)
+    wireMinimap()
   } else if (view === 'Tree' && mode === 'list') {
     main.innerHTML =
-      '<section class="narrow">' +
+      '<section>' +
       head('Family members', Object.keys(P).length + ' people') +
-      list(Object.keys(P).sort((a, b) => P[a].name.localeCompare(P[b].name))) +
-      '</section>'
-  } else if (view === 'Tree') {
-    main.innerHTML =
-      '<div class="stage"><div class="world">' +
-      fan(P, root, levels) +
-      '</div></div>'
-    $('#controls').innerHTML =
-      '<div><select aria-label="Generations">' +
-      [2, 3, 4, 5, 6, 7]
-        .map(
-          (n) =>
-            '<option ' +
-            (n === levels ? 'selected' : '') +
-            '>' +
-            n +
-            ' generations</option>',
+      toolbar('Filter by name, nickname or place') +
+      '<div class="people">' +
+      Object.keys(P)
+        .sort((a, b) => P[a].name.localeCompare(P[b].name))
+        .map((id) =>
+          person(id).replace('<button', '<button' + facets([P[id].name, P[id].alias, P[id].place, years(P[id])].join(' '), [id], '')),
         )
         .join('') +
-      '</select></div><div>' +
-      button('minus', '−') +
-      '<span></span>' +
-      button('plus', '+') +
-      '</div><div>' +
-      button('fit', '⛶') +
-      '</div>'
-    $('#controls select').onchange = (e) => {
-      levels = parseInt(e.target.value)
-      reset()
+      '</div></section>'
+  } else if (view === 'Tree') {
+    main.innerHTML = '<div class="stage"><div class="world"></div></div>'
+    $('#controls').innerHTML =
+      '<label class="gens"><output>' + levels + '</output> generations<input type="range" min="2" max="7" value="' + levels +
+      '" aria-label="Generations"></label>' + zoomControls()
+    $('#controls input').oninput = (e) => {
+      const from = levels
+      levels = Number(e.target.value)
+      $('#controls output').textContent = levels
+      drawFan(from)
+      pan.fly(fitted())
     }
-    $('[data-do="fit"]').title = 'Fit chart'
-    transform()
+    drawFan()
+    mount(0.35)
   } else if (view === 'Artifacts') {
     main.innerHTML =
       '<section>' +
@@ -291,24 +546,29 @@ function render() {
       sourceByKey('clanDiaries') +
       '</div>' +
       button('source', '+ Add source', '', 'pill') +
-      '<br><br><div class="grid">' +
+      toolbar(
+        'Filter artifacts',
+        shelves.map(([name]) => name).filter((name) => R.some((r) => shelf(r)[0] === name)),
+      ) +
+      '<div class="grid">' +
       R.map((r, i) => ({ r, i }))
         .sort((a, b) => Number(!!b.r.image) - Number(!!a.r.image))
         .map(
           ({ r, i }) =>
             '<article tabindex="0" role="button" data-do="record" data-id="' +
             i +
-            '"><div class="eyebrow">' +
+            '"' +
+            facets([r.title, kinds(r), r.year, r.by, r.note, ...r.ids.map((id) => P[id].name)].join(' '), r.ids, shelf(r)[0]) +
+            '>' +
+            (r.image ? '<figure>' + picture(r.image, r.title) + '</figure>' : '') +
+            '<div class="eyebrow">' +
+            icon(shelf(r)[2]) +
             esc(kinds(r) + '  ' + r.year) +
             '</div><h3>' +
             esc(r.title) +
             '</h3>' +
             (r.image
-              ? '<img loading="lazy" alt="' +
-                esc(r.title) +
-                '" src="' +
-                esc(r.image) +
-                '">'
+              ? ''
               : r.quote
                 ? '<blockquote>“' + esc(r.quote) + '”</blockquote>'
                 : '<p>' + esc(r.note.slice(0, 120)) + '…</p>') +
@@ -325,40 +585,71 @@ function render() {
     R.forEach((r, i) => {
       if (r.event) events.push([r.event, i, 'record'])
     })
+    events.sort(([a], [b]) => a.localeCompare(b))
+    const decades = Map.groupBy
+      ? Map.groupBy(events, ([date]) => Math.floor(date.slice(0, 4) / 10) * 10)
+      : events.reduce((m, e) => {
+          const k = Math.floor(e[0].slice(0, 4) / 10) * 10
+          return m.set(k, [...(m.get(k) || []), e])
+        }, new Map())
+    const first = Math.min(...decades.keys()),
+      last = Math.max(...decades.keys())
+    let bars = ''
+    for (let d = first; d <= last; d += 10)
+      bars += '<button ' + (decades.has(d) ? 'data-decade="' + d + '"' : 'disabled tabindex="-1"') + '><i></i>' +
+        (d % 50 ? '' : '<b>' + d + '</b>') + '</button>'
     main.innerHTML =
-      '<section class="narrow">' +
+      '<section class="timeline">' +
       head('Family timeline', 'Recorded life events') +
-      events
-        .sort(([a], [b]) => a.localeCompare(b))
-        .map(([date, id, k]) =>
-          k === 'record'
-            ? item('record', id, R[id].title, date + ' · ' + kinds(R[id]))
-            : item(
-                'person',
-                id,
-                P[id].name,
-                date + ' · ' + (k === 'born' ? 'Birth' : 'Death'),
-              ),
+      toolbar('Filter events', ['Birth', 'Death', 'Record']) +
+      '<div class="scrubber" role="group" aria-label="Events by decade">' + bars + '</div>' +
+      [...decades]
+        .map(([start, group]) =>
+          '<div class="decade" data-start="' + start + '"><h2>' + start + 's</h2><div>' +
+          group
+            .map(([date, id, k]) => {
+              const isRecord = k === 'record',
+                type = isRecord ? 'Record' : k === 'born' ? 'Birth' : 'Death',
+                title = isRecord ? R[id].title : P[id].name,
+                note = day(date) + ' · ' + (isRecord ? kinds(R[id]) : type),
+                ids = isRecord ? R[id].ids : [id]
+              return item(isRecord ? 'record' : 'person', id, title, note)
+                .replace('<button class="item"', '<button class="item event ' + hue(ids[0]) + ' ' + type.toLowerCase() + '"' + facets([title, date, note].join(' '), ids, type))
+            })
+            .join('') +
+          '</div></div>',
         )
         .join('') +
       '</section>'
-  } else if (view === 'Places') main.innerHTML = places()
-  else
+    wireTimeline()
+  } else if (view === 'Places') {
+    main.innerHTML = places()
+    wirePlaces()
+  } else {
     main.innerHTML =
-      '<section class="narrow">' +
+      '<section class="narrow story">' +
       head(
         'LaGesse & Stanton',
         Object.keys(P).length + ' people · ' + R.length + ' sources',
       ) +
-      '<div class="prose"><p>For Jacob and Shane, the two sides of the family meet in a pair of Missouri cities. Laura’s family comes from St. Louis. Across the Missouri River, David grew up in St. Charles, one of eight children.</p>' +
+      '<div class="stats">' +
+      [
+        [Object.keys(P).length, 'people'],
+        [R.length, 'sources'],
+        [depth, 'generations'],
+        [Math.min(...Object.values(P).map((p) => Number(p.born.slice(0, 4)) || 9999)), 'first recorded birth'],
+      ]
+        .map(([n, label]) => '<div><b>' + n + '</b>' + label + '</div>')
+        .join('') +
+      '</div><div class="prose"><p>For Jacob and Shane, the two sides of the family meet in a pair of Missouri cities. Laura’s family comes from St. Louis. Across the Missouri River, David grew up in St. Charles, one of eight children.</p>' +
       researchProgress() +
       rec(R[8]) +
-      '<h2>Bob and Dee’s family archive</h2><img loading="lazy" src="assets/bob-dee-wedding.jpg" alt="Bob and Dee’s wedding party in 1946"><p>Bob and Dee married in 1946. In the 1960s, Dee began keeping a record of daily life. In 1968 Bob captured his father Jake’s voice, with family members joining in.</p>' +
+      '<h2>Bob and Dee’s family archive</h2><img loading="lazy" data-do="enlarge" data-full="assets/bob-dee-wedding.jpg" src="assets/thumbs/bob-dee-wedding-wide.webp" alt="Bob and Dee’s wedding party in 1946"><p>Bob and Dee married in 1946. In the 1960s, Dee began keeping a record of daily life. In 1968 Bob captured his father Jake’s voice, with family members joining in.</p>' +
       sourceByKey('clanHome') +
       sourceByKey('clanJake') +
       sourceByKey('deeJournal0') +
       '<h2>From St. Louis to Ferguson</h2>' +
-      '<img src="assets/st-louis.jpg" alt="St. Louis in 1870">' +
+      '<img loading="lazy" data-do="enlarge" data-full="assets/st-louis.jpg" src="assets/thumbs/st-louis-wide.webp" alt="St. Louis in 1870">' +
       rec(R[6]) +
       '<p>Two family notices carry the story back another generation. Father Bill’s obituary names his brother and two nieces. Jean Kimpling’s family remembered her sister Betty. Together those notices suggest four great-grandparents.</p>' +
       rec(R[2]) +
@@ -404,7 +695,7 @@ function render() {
       sourceByKey('willNum') +
       sourceByKey('roseNumDeath') +
       '<h2>The Kansas families</h2><p>In this portrait, the girl at the far left in the back row is Louise Meitl. Her parents, Joseph and Eve, sit in front. Louise would marry George Schroer in Leoville. Their seventh child was Odelia Kathryn, known to the family as Dee.</p>' +
-      '<img src="assets/meitl-family.jpg" alt="The Meitl family with Louise at the upper left">' +
+      '<img loading="lazy" data-do="enlarge" data-full="assets/meitl-family.jpg" src="assets/thumbs/meitl-family-wide.webp" alt="The Meitl family with Louise at the upper left">' +
       sourceByKey('meitl') +
       '<h3>From Kansas to the Rhine</h3><p>Lawrence’s obituary calls Eve Meitl his sister. They appear together as children in the 1870 census. A baptism in Büdesheim gives the names of their likely father’s parents. On Joseph’s side, records disagree over his mother’s given name.</p>' +
       sourceByKey('lawrenceObit') +
@@ -474,7 +765,7 @@ function render() {
         ? button('lineage', 'Trace the proposed Guyon line', 'jacGuy', 'soft')
         : '') +
       '<h2>From La Rochelle to Chambly</h2><p>On April 29, 1665, a widowed farm worker named Jean Sabourin married Mathurine Renou in La Rochelle. Their names stand in the left margin of the parish register. The couple probably crossed the Atlantic around 1669.</p>' +
-      '<img loading="lazy" src="assets/rochelle-1665.png" alt="The 1665 wedding entry for Jean and Mathurine">' +
+      '<img loading="lazy" data-do="enlarge" data-full="assets/rochelle-1665.png" src="assets/thumbs/rochelle-1665-wide.webp" alt="The 1665 wedding entry for Jean and Mathurine">' +
       sourceByKey('rochelle') +
       sourceByKey('renouMigration') +
       '<p>In 1728, their granddaughter Angélique married a soldier at Fort Chambly. The priest recorded that Jean-Baptiste had obtained permission to marry. Their descendants appear under both Catudal and St-Jean.</p>' +
@@ -489,60 +780,148 @@ function render() {
       '</div><h2>Open questions</h2><p>Find the original 1940 Plainville household and the marriage application for Bob and Dee. Look for Joseph Meitl’s baptism to resolve the competing birth accounts. For Frank and Betty, seek marriage or baptismal records to check the sibling-based links.</p>' +
       rec(R[7]) +
       '</section>'
+    wireStory()
+  }
+  applyFilter()
 }
-function transform() {
-  $('.world').style.transform =
-    'translate(-50%,-50%) translate(' +
-    x +
-    'px,' +
-    y +
-    'px) scale(' +
-    zoom +
-    ')'
-  $('#controls span').textContent = Math.round(zoom * 100) + '%'
+// Glide to nearby spots, but don't make anyone sit through a long scroll.
+function jump(distance) {
+  main.scrollTo({
+    top: main.scrollTop + distance,
+    behavior: still() || Math.abs(distance) > innerHeight * 2 ? 'auto' : 'smooth',
+  })
 }
-function reset() {
-  zoom =
-    mode === 'full' && chart
-      ? Math.min(
-          (innerWidth - 35) / chart.width,
-          (innerHeight - 260) / chart.height,
-          1,
-        )
-      : 1
-  x = y = 0
-  render()
-}
-function scale(f) {
-  let z = Math.min(5, Math.max(mode === 'full' ? 0.025 : 0.35, zoom * f))
-  x *= z / zoom
-  y *= z / zoom
-  zoom = z
-  transform()
-}
-main.onwheel = (e) => {
-  if (view === 'Tree' && mode !== 'list') {
-    e.preventDefault()
-    scale(Math.exp(-e.deltaY * 0.002))
+function wireTimeline() {
+  const bar = $('.scrubber')
+  let picked
+  bar.onclick = (e) => {
+    const start = e.target.closest('[data-decade]')?.dataset.decade
+    const target = start && main.querySelector('.decade[data-start="' + start + '"]')
+    if (!target) return
+    picked = target
+    jump(target.getBoundingClientRect().top - parseFloat(getComputedStyle(bar).top) - bar.offsetHeight - 12)
+  }
+  let queued
+  main.onscroll = () => {
+    if (queued) return
+    queued = requestAnimationFrame(() => {
+      queued = 0
+      if (!bar.isConnected) return
+      const edge = bar.getBoundingClientRect().bottom + 40
+      const ended = main.scrollTop + main.clientHeight >= main.scrollHeight - 2
+      // The last decades can't reach the top, so trust the one that was chosen.
+      const now = ended && picked && !picked.hidden && picked.getBoundingClientRect().top < innerHeight ? picked
+        : [...main.querySelectorAll('.decade:not([hidden])')].findLast(
+        (el) => ended || el.getBoundingClientRect().top <= edge,
+      )
+      for (const b of bar.querySelectorAll('[data-decade]'))
+        b.classList.toggle('now', b.dataset.decade === now?.dataset.start)
+    })
   }
 }
-main.onpointerdown = (e) => {
-  if (view === 'Tree' && mode !== 'list')
-    drag = [e.clientX - x, e.clientY - y, e.clientX, e.clientY]
-}
-main.onpointermove = (e) => {
-  if (drag && e.buttons) {
-    x = e.clientX - drag[0]
-    y = e.clientY - drag[1]
-    transform()
+// Turn the written account into chapters without touching its wording.
+function wireStory() {
+  const story = $('.story'),
+    chapters = [...story.querySelectorAll('h2')]
+  for (const first of [...story.querySelectorAll('.prose > .item, .story > .item')]) {
+    if (first.previousElementSibling?.matches('.refs')) {
+      first.previousElementSibling.append(first)
+      continue
+    }
+    const refs = document.createElement('div')
+    refs.className = 'refs'
+    first.before(refs)
+    refs.append(first)
+  }
+  const contents = document.createElement('aside')
+  contents.className = 'contents'
+  contents.setAttribute('aria-label', 'Chapters')
+  contents.innerHTML =
+    '<i class="progress"></i>' +
+    chapters.map((h, i) => '<button data-chapter="' + i + '">' + h.innerHTML + '</button>').join('')
+  story.prepend(contents)
+  contents.onclick = (e) => {
+    const chapter = chapters[e.target.dataset.chapter]
+    if (chapter) jump(chapter.getBoundingClientRect().top - 80)
+  }
+  let queued
+  main.onscroll = () => {
+    if (queued) return
+    queued = requestAnimationFrame(() => {
+      queued = 0
+      if (!story.isConnected) return
+      contents.style.setProperty('--read', main.scrollTop / (main.scrollHeight - main.clientHeight || 1))
+      const now = chapters.findLastIndex((h) => h.getBoundingClientRect().top < innerHeight * 0.35)
+      contents.querySelectorAll('button').forEach((b, i) => b.classList.toggle('now', i === now))
+    })
   }
 }
-main.addEventListener(
-  'click',
+// Hover card shared by both charts. Labels on the buttons cover screen readers.
+function hideTip() {
+  tip.classList.remove('open')
+}
+function showTip(e) {
+  const el = e.target.closest?.('.stage [data-id]')
+  if (!el || (e.type === 'pointermove' && (e.pointerType !== 'mouse' || e.buttons))) return hideTip()
+  const id = el.dataset.id,
+    p = P[id]
+  if (tip.dataset.for !== el.dataset.do + id) {
+    tip.dataset.for = el.dataset.do + id
+    const n = linked(id).length
+    tip.innerHTML =
+      el.dataset.do === 'parent'
+        ? '<strong>Unknown parent</strong><small>Add a parent of ' + esc(p.name) + '</small>'
+        : '<strong>' + esc(p.name) + '</strong><small>' +
+          [
+            relation(id),
+            [years(p), p.place].filter(Boolean).join(' · '),
+            p.alias && 'Also ' + p.alias,
+            n + (n === 1 ? ' source' : ' sources') + (p.inferred?.length ? ' · parents inferred' : ''),
+          ].filter(Boolean).map(esc).join('<br>') + '</small>'
+    tip.className = hue(id)
+  }
+  const box = el.getBoundingClientRect()
+  const [px, py] = e.type === 'pointermove' ? [e.clientX, e.clientY] : [box.left + box.width / 2, box.top + box.height / 2]
+  tip.classList.add('open')
+  const w = tip.offsetWidth,
+    h = tip.offsetHeight
+  tip.style.translate =
+    Math.max(8, Math.min(innerWidth - w - 8, px + 18)) + 'px ' +
+    (py + h + 26 > innerHeight ? py - h - 14 : py + 18) + 'px'
+}
+main.addEventListener('pointermove', showTip)
+main.addEventListener('pointerleave', hideTip)
+main.addEventListener('focusin', (e) => {
+  if (e.target.matches(':focus-visible')) showTip(e)
+})
+main.addEventListener('focusout', hideTip)
+function swap(change) {
+  if (document.startViewTransition && !still()) document.startViewTransition(change)
+  else change()
+}
+function enlarge(img) {
+  const src = img.dataset.full || img.getAttribute('src')
+  lens.innerHTML =
+    '<div class="stage"><img class="world" draggable="false" alt="' + esc(img.alt) + '" src="' + esc(src) + '"></div>' +
+    '<div class="lensbar"><button data-lens="out" aria-label="Zoom out">−</button><button data-lens="in" aria-label="Zoom in">+</button><button data-lens="fit" aria-label="Fit scan">⛶</button><button data-lens="close" aria-label="Close scan">✕</button></div>'
+  const view = panzoom(lens.firstChild, lens.querySelector('img'), { x: 0, y: 0, z: 1 }, { min: 0.5, max: 14 })
+  lens.onclick = (e) => {
+    const action = e.target.dataset.lens
+    if (action === 'close') lens.close()
+    if (action === 'fit') view.fly({ x: 0, y: 0, z: 1 })
+    if (action === 'in' || action === 'out') view.zoom(action === 'in' ? 1.6 : 1 / 1.6)
+  }
+  lens.showModal()
+}
+lens.addEventListener('close', () => {
+  lens.innerHTML = ''
+})
+// Added photos may not have a small copy, so fall back to the original.
+document.addEventListener(
+  'error',
   (e) => {
-    if (drag && Math.hypot(e.clientX - drag[2], e.clientY - drag[3]) > 6)
-      e.stopPropagation()
-    drag = null
+    const { full } = e.target.dataset || {}
+    if (full && e.target.getAttribute('src') !== full) e.target.src = full
   },
   true,
 )
@@ -680,8 +1059,8 @@ function lineage(target) {
         .filter(Boolean)
         .join(' · ')
       return (
-        '<li>' +
-        item('person', id, P[id].name, details) +
+        '<li class="' + hue(id) + '">' +
+        person(id, details) +
         documents
           .map((r) => button('record', esc(r.title), R.indexOf(r), 'scan-link'))
           .join('') +
@@ -717,7 +1096,7 @@ function profile(id) {
   const inference = p.inferred?.length
   const path = ancestry(P, root).get(id)
   show(
-    '<div class="row"><div class="avatar">' +
+    '<div class="row"><div class="avatar ' + hue(id) + '">' +
       esc(initials(p)) +
       '</div><div><h2>' +
       esc(p.name) +
@@ -726,13 +1105,16 @@ function profile(id) {
       '</small></div></div><div class="actions row">' +
       button('focus', 'Show in tree', id, 'dark') +
       button('edit', 'Edit', id, 'soft') +
-      '</div><small>' +
-      esc(
-        [p.born && 'Born ' + p.born, p.died && 'Died ' + p.died]
-          .filter(Boolean)
-          .join(' · '),
-      ) +
-      '</small>' +
+      '</div><dl class="facts">' +
+      [
+        ['Born', p.born && day(p.born)],
+        ['Died', p.died && day(p.died)],
+        ['Relation', relation(id)],
+      ]
+        .filter(([, value]) => value)
+        .map(([label, value]) => '<div><dt>' + label + '</dt><dd>' + esc(value) + '</dd></div>')
+        .join('') +
+      '</dl>' +
       (path?.length > 1
         ? item(
             'lineage',
@@ -877,7 +1259,7 @@ function record(i) {
         : '') +
       (volume ? '<div class="ledger"></div>' : '') +
       (r.image
-        ? '<img data-do="enlarge" alt="Source image" src="' +
+        ? '<img data-do="enlarge" alt="Source image" title="Open the scan to zoom" style="background-image:url(' + esc(small(r.image)) + ')" src="' +
           esc(r.image) +
           '">'
         : '') +
@@ -1102,17 +1484,17 @@ function go(a, id = '') {
       break
     case 'view':
       view = id
-      render()
+      category = ''
+      swap(render)
       break
     case 'mode':
       mode = id
       centerFull = true
-      reset()
-      if (mode === 'fan' && innerWidth < 650) scale(1.5)
+      camera = { x: 0, y: 0, z: 1 }
+      swap(render)
       break
     case 'center':
-      centerFull = true
-      render()
+      pan.fly(centered())
       break
     case 'focus':
       if (mode === 'list') mode = 'full'
@@ -1120,16 +1502,17 @@ function go(a, id = '') {
       root = id
       view = 'Tree'
       modal.close()
-      reset()
+      camera = { x: 0, y: 0, z: 1 }
+      swap(render)
       break
     case 'plus':
-      scale(1.2)
+      pan.zoom(1.25)
       break
     case 'minus':
-      scale(1 / 1.2)
+      pan.zoom(1 / 1.25)
       break
     case 'fit':
-      reset()
+      pan.fly(fitted())
       break
     case 'lineage':
       lineage(id)
@@ -1142,7 +1525,7 @@ function go(a, id = '') {
         '<h2>People by place</h2>' +
           id
             .split(',')
-            .map((k) => item('person', k, P[k].name, P[k].place))
+            .map((k) => person(k, P[k].place))
             .join(''),
       )
       break
@@ -1161,21 +1544,21 @@ function go(a, id = '') {
     case 'search': {
       show(
         '<input type="search" placeholder="Search people, places and records" autofocus><div id="results"></div>',
+        'palette',
       )
       const input = $('dialog input')
       input.oninput = () => {
-        const normalize = (v) =>
-          v.normalize('NFD').replace(/\p{M}/gu, '').toLowerCase().trim()
-        const matches = (v) => normalize(v).includes(normalize(input.value))
+        const words = normalize(input.value)
+        const matches = (v) => normalize(v).includes(words)
+        const group = (title, rows) =>
+          rows.length
+            ? '<h3>' + title + ' <small>' + (rows.length > 40 ? 'first 40 of ' : '') + rows.length + '</small></h3>' +
+              rows.slice(0, 40).join('')
+            : ''
         $('#results').innerHTML =
-          list(
-            Object.keys(P).filter((k) =>
-              matches(Object.values(P[k]).join(' ')),
-            ),
-          ) +
-            R.filter((r) => matches([r.title, r.by, r.note].join(' ')))
-              .map(rec)
-              .join('') || '<p>No matches</p>'
+          group('People', Object.keys(P).filter((k) => matches(Object.values(P[k]).join(' '))).map((k) => person(k))) +
+            group('Records', R.filter((r) => matches([r.title, r.by, r.note].join(' '))).map(rec)) ||
+          '<p>No matches</p>'
       }
       input.oninput()
       input.focus()
@@ -1223,16 +1606,49 @@ function go(a, id = '') {
   }
 }
 document.addEventListener('click', (e) => {
+  const chip = e.target.closest('[data-line], [data-kind-filter]')
+  if (chip) {
+    const { line: n, kindFilter } = chip.dataset
+    if (n) line = line === Number(n) ? null : Number(n)
+    else category = category === kindFilter ? '' : kindFilter
+    return applyFilter()
+  }
   const el = e.target.closest('[data-do]')
-  if (el?.dataset.do === 'enlarge') el.classList.toggle('large')
-  else if (el) go(el.dataset.do, el.dataset.id)
+  if (el?.dataset.do === 'enlarge') enlarge(el)
+  else if (el?.dataset.do === 'theme') {
+    const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark'
+    document.documentElement.dataset.theme = next
+    localStorage.setItem('lagesse.theme', next)
+  } else if (el) go(el.dataset.do, el.dataset.id)
+})
+main.addEventListener('input', (e) => {
+  if (e.target.id === 'filter') applyFilter()
 })
 document.onkeydown = (e) => {
   if ((e.metaKey || e.ctrlKey) && e.key === 'k') {
     e.preventDefault()
+    if (lens.open) lens.close()
     go('search')
   }
-  if (e.key === 'Enter' && e.target.matches('[role=button]'))
+  if ((e.key === 'Enter' || e.key === ' ') && e.target.matches('[role=button]')) {
+    e.preventDefault()
     go(e.target.dataset.do, e.target.dataset.id)
+  }
+  // Arrow through search results, or steer the chart.
+  const step = { ArrowDown: 1, ArrowUp: -1 }[e.key]
+  if (modal.open && step && modal.matches('.palette')) {
+    e.preventDefault()
+    const stops = [...modal.querySelectorAll('input, .item')]
+    stops[Math.max(0, Math.min(stops.length - 1, stops.indexOf(document.activeElement) + step))].focus()
+  }
+  if (modal.open || lens.open || !$('.stage') || e.target.matches('input') || e.metaKey || e.ctrlKey || e.altKey) return
+  const push = { ArrowLeft: [120, 0], ArrowRight: [-120, 0], ArrowUp: [0, 120], ArrowDown: [0, -120] }[e.key]
+  if (push) {
+    e.preventDefault()
+    pan.fly({ x: camera.x + push[0], y: camera.y + push[1] }, 200)
+  }
+  if (e.key === '+' || e.key === '=') pan.zoom(1.25)
+  if (e.key === '-') pan.zoom(1 / 1.25)
+  if (e.key === '0') pan.fly(fitted())
 }
 openPage()

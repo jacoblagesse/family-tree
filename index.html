@@ -3,14 +3,20 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width,initial-scale=1" />
-    <link rel="icon" href="data:," />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath fill='%23bd7a00' d='M2 24A14 14 0 0 1 6 14l10 10z'/%3E%3Cpath fill='%230c6b45' d='M6 14A14 14 0 0 1 16 10v14z'/%3E%3Cpath fill='%233a82cf' d='M16 10a14 14 0 0 1 10 4L16 24z'/%3E%3Cpath fill='%23b34c88' d='M26 14a14 14 0 0 1 4 10H16z'/%3E%3C/svg%3E" />
+    <script>
+      document.documentElement.dataset.theme =
+        localStorage.getItem('lagesse.theme') ||
+        (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light')
+    </script>
     <title>LaGesse &amp; Stanton · Family Archive</title>
-    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="style.css?v=14" />
   </head>
   <body>
     <header>
       <button id="brand" data-do="menu">
-        <svg width="35" height="36" viewBox="0 0 40 40" fill="#3d5949">
+        <svg width="35" height="36" viewBox="0 0 40 40" fill="currentColor">
           <path
             d="M18 37Q21 29 10 21Q17 24 20 28L19 12L21 12V26L31 17Q24 26 22 29L23 37Z"
           />
@@ -23,6 +29,9 @@
       </button>
       <div class="tools">
         <button data-do="lineage" id="lineage">Lineage</button>
+        <button data-do="theme" class="round" id="theme" aria-label="Switch between light and dark">
+          <svg viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="6.5" /><path d="M10 3.5a6.5 6.5 0 0 1 0 13z" /></svg>
+        </button>
         <button data-do="search" aria-label="Search" id="search">
           <svg
             width="18"
@@ -39,13 +48,16 @@
         </button>
       </div>
     </header>
-    <div id="modes" role="group" aria-label="Tree view"></div>
+    <nav aria-label="Views"></nav>
     <main></main>
-    <footer>
-      <nav></nav>
+    <div id="dock">
+      <div id="modes" role="group" aria-label="Tree view"></div>
+      <div id="legend" role="group" aria-label="Highlight a family line"></div>
       <div id="controls"></div>
-    </footer>
+    </div>
+    <div id="tip" aria-hidden="true"></div>
     <dialog></dialog>
-    <script type="module" src="app.mjs?v=13"></script>
+    <dialog id="lens" aria-label="Scan viewer"></dialog>
+    <script type="module" src="app.mjs?v=14"></script>
   </body>
 </html>
